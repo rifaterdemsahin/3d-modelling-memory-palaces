@@ -11,6 +11,7 @@
       --ink: #1c1b18;
       --muted: #666158;
       --accent: #b85c38;
+      --accent-soft: rgba(184, 92, 56, 0.12);
       --border: rgba(28, 27, 24, 0.12);
       --radius: 12px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -39,8 +40,9 @@
     }
     .brand { font-weight: 800; font-size: 16px; }
     .brand span { color: var(--accent); }
-    .btn {
+    .btn, button {
       display: inline-block;
+      font-family: inherit;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
@@ -49,8 +51,10 @@
       border: 1px solid var(--border);
       color: var(--ink);
       background: #fff;
+      cursor: pointer;
     }
-    .btn.primary {
+    button:hover, .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary, button.primary {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
@@ -116,6 +120,77 @@
     .chapter audio {
       width: 100%;
       height: 36px;
+      margin-bottom: 12px;
+    }
+    .fb-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .fb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .fb-status {
+      font-size: 11.5px;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+    .fb-ratings {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .rate-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #faf8f3;
+    }
+    .rate-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #faf8f3;
+      color: var(--ink);
+      resize: vertical;
+      min-height: 54px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .bottom-feedback {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-top: 24px;
+    }
+    .bottom-feedback h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .bottom-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
     .chain-footer {
       background: #1c1b18;
@@ -142,7 +217,7 @@
       <div class="kicker">Memory Palace Story Document · 7 Words in Order</div>
       <h1>The House of Seven Echoes</h1>
       <p class="subtitle">
-        Read the complete 7-stage narrative as a single document, or listen to the DeepInfra Kokoro voice recordings hosted in Azure Storage (<code>deliverypilot-rg / dpprojects</code>).
+        Read the complete 7-stage narrative as a single document, listen to the DeepInfra Kokoro recordings hosted in Azure Storage (<code>deliverypilot-rg / dpprojects</code>), and leave feedback at every stage or in the bottom box.
       </p>
     </header>
 
@@ -154,60 +229,18 @@
       <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3"></audio>
     </div>
 
-    <section class="chapter">
-      <div class="chapter-meta">Stage 1 · Entry Foyer</div>
-      <h2>1. COMPASS</h2>
-      <div class="item-loc">Brass Compass on the Walnut Console Table</div>
-      <p>As the heavy oak door clicks shut behind you, the foyer falls silent. On the walnut console table, a trembling brass <strong>COMPASS</strong> spins wildly—until its crimson needle locks onto the west wall with an audible chime, daring you to follow.</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-1-compass.mp3"></audio>
-    </section>
+    <div id="chapters-container"></div>
 
-    <section class="chapter">
-      <div class="chapter-meta">Stage 2 · Fireplace Hearth</div>
-      <h2>2. LANTERN</h2>
-      <div class="item-loc">Amber Lantern on the Oak Fireplace Mantel</div>
-      <p>Following the compass's pull, you reach the limestone hearth. An amber <strong>LANTERN</strong> hangs on the oak mantel; as you approach, its flame flares gold and projects a warm beam across the living room straight onto the frosted north glass.</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-2-lantern.mp3"></audio>
-    </section>
-
-    <section class="chapter">
-      <div class="chapter-meta">Stage 3 · North Window Nook</div>
-      <h2>3. TELESCOPE</h2>
-      <div class="item-loc">Brass Telescope by the Panoramic Window</div>
-      <p>Where the lantern beam lands, a tall brass <strong>TELESCOPE</strong> stands guard by the panoramic window. Instead of looking out at the stars, its lens is aimed inward—magnifying a tiny shimmer in the very center of the dining table.</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-3-telescope.mp3"></audio>
-    </section>
-
-    <section class="chapter">
-      <div class="chapter-meta">Stage 4 · Dining Room</div>
-      <h2>4. HOURGLASS</h2>
-      <div class="item-loc">Sand Hourglass on the Solid Oak Dining Table</div>
-      <p>Through the telescope's eye, you see a crystal <strong>HOURGLASS</strong> on the solid oak table. Its golden sand races downward; the instant the last grain strikes the glass base, a piercing whistle erupts from the kitchen!</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-4-hourglass.mp3"></audio>
-    </section>
-
-    <section class="chapter">
-      <div class="chapter-meta">Stage 5 · Kitchen Island</div>
-      <h2>5. TEAPOT</h2>
-      <div class="item-loc">Copper Teapot on the Carrara Marble Island</div>
-      <p>On the cool Carrara marble island, a copper <strong>TEAPOT</strong> trembles and sings. A ribbon of fragrant steam curls upward from its spout, drifting across the room like a silver thread until it brushes against wooden strings.</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-5-teapot.mp3"></audio>
-    </section>
-
-    <section class="chapter">
-      <div class="chapter-meta">Stage 6 · Reading Alcove</div>
-      <h2>6. VIOLIN</h2>
-      <div class="item-loc">Mahogany Violin by the Tall Bookshelf</div>
-      <p>Touched by the teapot's steam, a mahogany <strong>VIOLIN</strong> beside the tall bookshelf vibrates with a single, deep chord. The low note rattles the floorboards and pops open a hidden brass latch on the study desk.</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-6-violin.mp3"></audio>
-    </section>
-
-    <section class="chapter">
-      <div class="chapter-meta">Stage 7 · Study Desk</div>
-      <h2>7. KEY</h2>
-      <div class="item-loc">Golden Key on the Writer's Study Desk</div>
-      <p>Inside the unlatched study desk rests a heavy golden <strong>KEY</strong>, warm to the touch. Holding it, you look back across the house and see the entire story glowing in order.</p>
-      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-7-key.mp3"></audio>
+    <section class="bottom-feedback">
+      <h3>Overall Story Feedback</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">
+        Add general notes about the story flow, pacing, or voice narration, then copy all stage + overall feedback to your clipboard.
+      </p>
+      <textarea id="overall-note" placeholder="Write your overall feedback about the 7-word Memory Palace story here..." style="min-height:84px;"></textarea>
+      <div class="bottom-actions">
+        <button id="btn-copy-all" class="primary">📋 Copy All Feedback to Clipboard</button>
+        <button id="btn-download-json">Download Feedback JSON</button>
+      </div>
     </section>
 
     <div class="chain-footer">
@@ -215,5 +248,160 @@
       1. Compass → 2. Lantern → 3. Telescope → 4. Hourglass → 5. Teapot → 6. Violin → 7. Key
     </div>
   </article>
+
+  <script>
+    const STAGES = [
+      {
+        num: 1,
+        word: "COMPASS",
+        zone: "Entry Foyer",
+        item: "Brass Compass on the Walnut Console Table",
+        slug: "compass",
+        story: "As the heavy oak door clicks shut behind you, the foyer falls silent. On the walnut console table, a trembling brass <strong>COMPASS</strong> spins wildly—until its crimson needle locks onto the west wall with an audible chime, daring you to follow."
+      },
+      {
+        num: 2,
+        word: "LANTERN",
+        zone: "Fireplace Hearth",
+        item: "Amber Lantern on the Oak Fireplace Mantel",
+        slug: "lantern",
+        story: "Following the compass's pull, you reach the limestone hearth. An amber <strong>LANTERN</strong> hangs on the oak mantel; as you approach, its flame flares gold and projects a warm beam across the living room straight onto the frosted north glass."
+      },
+      {
+        num: 3,
+        word: "TELESCOPE",
+        zone: "North Window Nook",
+        item: "Brass Telescope by the Panoramic Window",
+        slug: "telescope",
+        story: "Where the lantern beam lands, a tall brass <strong>TELESCOPE</strong> stands guard by the panoramic window. Instead of looking out at the stars, its lens is aimed inward—magnifying a tiny shimmer in the very center of the dining table."
+      },
+      {
+        num: 4,
+        word: "HOURGLASS",
+        zone: "Dining Room",
+        item: "Sand Hourglass on the Solid Oak Dining Table",
+        slug: "hourglass",
+        story: "Through the telescope's eye, you see a crystal <strong>HOURGLASS</strong> on the solid oak table. Its golden sand races downward; the instant the last grain strikes the glass base, a piercing whistle erupts from the kitchen!"
+      },
+      {
+        num: 5,
+        word: "TEAPOT",
+        zone: "Kitchen Island",
+        item: "Copper Teapot on the Carrara Marble Island",
+        slug: "teapot",
+        story: "On the cool Carrara marble island, a copper <strong>TEAPOT</strong> trembles and sings. A ribbon of fragrant steam curls upward from its spout, drifting across the room like a silver thread until it brushes against wooden strings."
+      },
+      {
+        num: 6,
+        word: "VIOLIN",
+        zone: "Reading Alcove",
+        item: "Mahogany Violin by the Tall Bookshelf",
+        slug: "violin",
+        story: "Touched by the teapot's steam, a mahogany <strong>VIOLIN</strong> beside the tall bookshelf vibrates with a single, deep chord. The low note rattles the floorboards and pops open a hidden brass latch on the study desk."
+      },
+      {
+        num: 7,
+        word: "KEY",
+        zone: "Study Desk",
+        item: "Golden Key on the Writer's Study Desk",
+        slug: "key",
+        story: "Inside the unlatched study desk rests a heavy golden <strong>KEY</strong>, warm to the touch. Holding it, you look back across the house and see the entire story glowing in order."
+      }
+    ];
+
+    const FB_KEY = 'memory_palace_feedback_v1';
+    const OVERALL_KEY = 'memory_palace_story_doc_notes_v1';
+    const AZURE_BASE = 'https://dpprojects.blob.core.windows.net/memory-palace-audio';
+
+    let feedbackData = {};
+    try { feedbackData = JSON.parse(localStorage.getItem(FB_KEY) || '{}'); } catch { feedbackData = {}; }
+
+    function saveFb() {
+      localStorage.setItem(FB_KEY, JSON.stringify(feedbackData));
+    }
+
+    const container = document.getElementById('chapters-container');
+    STAGES.forEach(st => {
+      const fb = feedbackData[st.num] || {};
+      const sec = document.createElement('section');
+      sec.className = 'chapter';
+      sec.innerHTML = `
+        <div class="chapter-meta">Stage ${st.num} · ${st.zone}</div>
+        <h2>${st.num}. ${st.word}</h2>
+        <div class="item-loc">${st.item}</div>
+        <p>${st.story}</p>
+        <audio controls src="${AZURE_BASE}/stage-${st.num}-${st.slug}.mp3"></audio>
+        <div class="fb-box">
+          <div class="fb-head">
+            <span>Stage ${st.num} Feedback (${st.word})</span>
+            <span class="fb-status" id="status-${st.num}">${fb.rating ? 'Saved · ' + fb.rating : (fb.note ? 'Saved · Note added' : 'Not rated yet')}</span>
+          </div>
+          <div class="fb-ratings" id="ratings-${st.num}">
+            <button type="button" class="rate-btn ${fb.rating === 'Vivid' ? 'selected' : ''}" data-rating="Vivid">🔥 Vivid</button>
+            <button type="button" class="rate-btn ${fb.rating === 'Clear' ? 'selected' : ''}" data-rating="Clear">👍 Clear</button>
+            <button type="button" class="rate-btn ${fb.rating === 'Needs Tweak' ? 'selected' : ''}" data-rating="Needs Tweak">✏️ Needs Tweak</button>
+          </div>
+          <textarea id="note-${st.num}" placeholder="Write your feedback for Stage ${st.num} (${st.word})...">${fb.note || ''}</textarea>
+        </div>
+      `;
+      container.appendChild(sec);
+
+      sec.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!feedbackData[st.num]) feedbackData[st.num] = {};
+          feedbackData[st.num].rating = btn.dataset.rating;
+          saveFb();
+          sec.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('selected', b === btn));
+          document.getElementById(`status-${st.num}`).textContent = `Saved · ${btn.dataset.rating}`;
+        });
+      });
+
+      document.getElementById(`note-${st.num}`).addEventListener('input', (e) => {
+        if (!feedbackData[st.num]) feedbackData[st.num] = {};
+        feedbackData[st.num].note = e.target.value;
+        saveFb();
+        const r = feedbackData[st.num].rating;
+        document.getElementById(`status-${st.num}`).textContent = r
+          ? `Saved · ${r}`
+          : (e.target.value.trim() ? 'Saved · Note added' : 'Not rated yet');
+      });
+    });
+
+    const overallEl = document.getElementById('overall-note');
+    overallEl.value = localStorage.getItem(OVERALL_KEY) || '';
+    overallEl.addEventListener('input', () => {
+      localStorage.setItem(OVERALL_KEY, overallEl.value);
+    });
+
+    document.getElementById('btn-copy-all').addEventListener('click', async () => {
+      const lines = STAGES.map(st => {
+        const fb = feedbackData[st.num] || {};
+        return `Stage ${st.num} (${st.word} - ${st.zone}): [${fb.rating || 'Unrated'}] ${fb.note || ''}`.trim();
+      });
+      const overall = overallEl.value.trim();
+      if (overall) lines.push('', `Overall Story Feedback: ${overall}`);
+      await navigator.clipboard.writeText(lines.join('\n'));
+      const btn = document.getElementById('btn-copy-all');
+      btn.textContent = '✓ Copied All Feedback!';
+      setTimeout(() => { btn.textContent = '📋 Copy All Feedback to Clipboard'; }, 1600);
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const payload = {
+        stages: STAGES.map(st => ({
+          stage: st.num,
+          word: st.word,
+          zone: st.zone,
+          ...(feedbackData[st.num] || { rating: null, note: '' })
+        })),
+        overallFeedback: overallEl.value.trim()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'memory-palace-story-feedback.json';
+      a.click();
+    });
+  </script>
 </body>
 </html>
