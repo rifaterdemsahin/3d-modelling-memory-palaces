@@ -356,6 +356,7 @@
       <button id="btn-feedback-summary">Feedback (0/7)</button>
       <button id="btn-copy-all-top">📋 Copy All Feedback</button>
       <button id="btn-tts-settings">⚙️ Voice / TTS</button>
+      <a href="/storyboard.html" class="pill" style="text-decoration:none;">Storyboard</a>
       <a href="/story.html" class="pill" style="text-decoration:none;">Read Story Doc</a>
       <a href="/why.html" class="pill" style="text-decoration:none;">Why Memory Palaces?</a>
       <button id="btn-how">How It Was Created</button>
@@ -553,41 +554,41 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // Memory Palace 7-Station Creative Storyline ("The House of Seven Echoes")
+    // Memory Palace 7-Station Extreme Storyline ("The Little Girl & The Hungry Wolf")
     const STATIONS = [
       {
         num: 1,
         word: "COMPASS",
         zone: "ENTRY FOYER",
-        item: "Brass Compass on the Walnut Console Table",
-        story: "As the heavy oak door clicks shut behind you, the foyer falls silent. On the walnut console table, a trembling brass COMPASS spins wildly—until its crimson needle locks onto the west wall with an audible chime, daring you to follow.",
-        camPos: [-2.1, 1.85, 3.35],
-        lookAt: [-3.4, 0.92, 2.7]
+        item: "Little Girl Fleeing Wolf with Brass Compass",
+        story: "A little girl sprints into the foyer running away from a hungry wolf lunging right behind her—clutching a spinning brass COMPASS to find a way out.",
+        camPos: [-1.85, 1.85, 3.65],
+        lookAt: [-3.3, 0.95, 2.85]
       },
       {
         num: 2,
         word: "LANTERN",
         zone: "FIREPLACE HEARTH",
-        item: "Amber Lantern on the Oak Fireplace Mantel",
-        story: "Following the compass's pull, you reach the limestone hearth. An amber LANTERN hangs on the oak mantel; as you approach, its flame flares gold and projects a warm beam across the living room straight onto the frosted north glass.",
-        camPos: [-2.3, 2.1, -0.9],
+        item: "Amber Lantern Inside the Wolf's Mouth",
+        story: "Swallowed into sudden darkness inside the wolf's mouth, she grabs the amber LANTERN on the hearth and sparks it ablaze to see through the jaws.",
+        camPos: [-2.2, 2.05, -0.85],
         lookAt: [-4.2, 1.72, -1.5]
       },
       {
         num: 3,
         word: "TELESCOPE",
         zone: "NORTH WINDOW NOOK",
-        item: "Brass Telescope by the Panoramic Window",
-        story: "Where the lantern beam lands, a tall brass TELESCOPE stands guard by the panoramic window. Instead of looking out at the stars, its lens is aimed inward—magnifying a tiny shimmer in the very center of the dining table.",
+        item: "Brass Telescope Aimed Into the Wolf's Stomach",
+        story: "Then she uses the brass TELESCOPE to look straight down inside the dark cavern of the wolf's stomach.",
         camPos: [-1.4, 1.8, -1.6],
-        lookAt: [-0.3, 1.1, -2.75]
+        lookAt: [-0.3, 0.95, -2.55]
       },
       {
         num: 4,
         word: "HOURGLASS",
         zone: "DINING ROOM",
         item: "Sand Hourglass on the Solid Oak Dining Table",
-        story: "Through the telescope's eye, you see a crystal HOURGLASS on the solid oak table. Its golden sand races downward; the instant the last grain strikes the glass base, a piercing whistle erupts from the kitchen!",
+        story: "Peering down, she sees the giant HOURGLASS on the oak table draining fast—and understands her time will soon be up.",
         camPos: [-0.9, 1.85, 1.5],
         lookAt: [0.2, 1.05, 0.2]
       },
@@ -595,17 +596,17 @@
         num: 5,
         word: "TEAPOT",
         zone: "KITCHEN ISLAND",
-        item: "Copper Teapot on the Carrara Marble Island",
-        story: "On the cool Carrara marble island, a copper TEAPOT trembles and sings. A ribbon of fragrant steam curls upward from its spout, drifting across the room like a silver thread until it brushes against wooden strings.",
+        item: "Copper Teapot & Tea on the Marble Island",
+        story: "Knowing her time is almost up, she calmly sets her copper TEAPOT with tea on the marble island, letting hot steam rise.",
         camPos: [1.5, 1.9, -1.2],
-        lookAt: [3.1, 1.15, -2.2]
+        lookAt: [3.15, 1.15, -2.2]
       },
       {
         num: 6,
         word: "VIOLIN",
         zone: "READING ALCOVE",
-        item: "Mahogany Violin by the Tall Bookshelf",
-        story: "Touched by the teapot's steam, a mahogany VIOLIN beside the tall bookshelf vibrates with a single, deep chord. The low note rattles the floorboards and pops open a hidden brass latch on the study desk.",
+        item: "Mahogany Violin with Sound Waves",
+        story: "A piercing VIOLIN sound erupts beside the bookshelf—so loud and resonant that it makes the wolf's stomach heave and vomit!",
         camPos: [2.2, 1.75, 1.2],
         lookAt: [3.95, 0.85, 1.4]
       },
@@ -613,8 +614,8 @@
         num: 7,
         word: "KEY",
         zone: "STUDY DESK",
-        item: "Golden Key on the Writer's Study Desk",
-        story: "Inside the unlatched study desk rests a heavy golden KEY, warm to the touch. Holding it, you look back across the house and see the entire story glowing in order: Compass → Lantern → Telescope → Hourglass → Teapot → Violin → Key.",
+        item: "Golden Survival Key on the Study Desk",
+        story: "Thrown free onto the study desk, she grabs the gleaming golden KEY—the key for her survival, sealing all 7 words: Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key.",
         camPos: [1.1, 1.65, 2.0],
         lookAt: [1.8, 0.86, 2.9]
       }
@@ -797,11 +798,11 @@
       ctx.roundRect(6, 6, 756, 128, 20);
       ctx.fill();
       ctx.fillStyle = '#f6f4ef';
-      ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText('THE HOUSE OF SEVEN ECHOES — MEMORY PALACE', 28, 56);
+      ctx.font = 'bold 26px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('THE LITTLE GIRL & THE HUNGRY WOLF — MEMORY PALACE', 24, 56);
       ctx.fillStyle = '#e89b35';
       ctx.font = '600 22px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText('Fly Stages 1–7 inside · Leave your feedback at every stop', 28, 98);
+      ctx.fillText('Fly Stages 1–7 inside · Leave your feedback at every stop', 24, 98);
       const tex = new THREE.CanvasTexture(canvas);
       const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
       const sprite = new THREE.Sprite(mat);
@@ -937,6 +938,91 @@
       return group;
     }
 
+    let violinWaveGroup = null;
+
+    function addStoryProps() {
+      // Stage 1: Stylized Little Girl (red cloak) + Hungry Wolf lunging behind her
+      const girl = new THREE.Group();
+      const cloakMat = new THREE.MeshStandardMaterial({ color: '#b83227', roughness: 0.7 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: '#f0c8a8', roughness: 0.6 });
+      const cloak = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.72, 14), cloakMat);
+      cloak.position.y = 0.36;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), skinMat);
+      head.position.y = 0.82;
+      girl.add(cloak, head);
+      girl.position.set(-3.0, 0.04, 2.95);
+      girl.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+      scene.add(girl);
+
+      const wolf = new THREE.Group();
+      const furMat = new THREE.MeshStandardMaterial({ color: '#2b2927', roughness: 0.9 });
+      const eyeMat = new THREE.MeshStandardMaterial({ color: '#ff3b30', emissive: '#ff2a1a', emissiveIntensity: 1.2 });
+      const wBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.36, 0.7), furMat);
+      wBody.position.y = 0.36;
+      const wHead = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.36, 6), furMat);
+      wHead.rotation.x = Math.PI / 2;
+      wHead.position.set(0, 0.52, -0.42);
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 8), eyeMat);
+      eyeL.position.set(-0.06, 0.56, -0.48);
+      const eyeR = eyeL.clone();
+      eyeR.position.x = 0.06;
+      wolf.add(wBody, wHead, eyeL, eyeR);
+      wolf.position.set(-3.55, 0.04, 3.45);
+      wolf.rotation.y = -0.45;
+      wolf.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+      scene.add(wolf);
+
+      // Stage 2: Wolf Jaws framing the Amber Lantern on the Mantel
+      const jaws = new THREE.Group();
+      const jawMat = new THREE.MeshStandardMaterial({ color: '#2e2a28', roughness: 0.85 });
+      const toothMat = new THREE.MeshStandardMaterial({ color: '#ece6d8', roughness: 0.35 });
+      const upperJaw = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.06, 0.65), jawMat);
+      upperJaw.position.y = 0.32;
+      const lowerJaw = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.06, 0.65), jawMat);
+      lowerJaw.position.y = -0.26;
+      jaws.add(upperJaw, lowerJaw);
+      for (let i = -2; i <= 2; i++) {
+        const tTop = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.09, 6), toothMat);
+        tTop.rotation.x = Math.PI;
+        tTop.position.set(0.14, 0.25, i * 0.11);
+        const tBot = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.09, 6), toothMat);
+        tBot.position.set(0.14, -0.19, i * 0.11);
+        jaws.add(tTop, tBot);
+      }
+      jaws.position.set(-4.2, 1.71, -1.5);
+      scene.add(jaws);
+
+      // Stage 3: Dark Wolf Stomach Vortex below Telescope
+      const stomach = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42, 0.06, 12, 32),
+        new THREE.MeshStandardMaterial({ color: '#5c1a22', emissive: '#380b10', emissiveIntensity: 0.6, roughness: 0.7 })
+      );
+      stomach.rotation.x = Math.PI / 2;
+      stomach.position.set(-0.3, 0.08, -2.15);
+      scene.add(stomach);
+
+      // Stage 5: White Porcelain Teacup & Saucer beside Copper Teapot
+      const cupMat = new THREE.MeshStandardMaterial({ color: '#f7f4ee', roughness: 0.2 });
+      const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.07, 0.02, 20), cupMat);
+      saucer.position.set(3.42, 0.99, -2.2);
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.045, 0.08, 20), cupMat);
+      cup.position.set(3.42, 1.04, -2.2);
+      scene.add(saucer, cup);
+
+      // Stage 6: Violin Sound Wave Rings
+      violinWaveGroup = new THREE.Group();
+      for (let i = 0; i < 3; i++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(0.28 + i * 0.16, 0.012, 8, 32),
+          new THREE.MeshStandardMaterial({ color: '#e89b35', emissive: '#b85c38', emissiveIntensity: 0.7, transparent: true, opacity: 0.7 - i * 0.18 })
+        );
+        ring.rotation.y = Math.PI / 2;
+        violinWaveGroup.add(ring);
+      }
+      violinWaveGroup.position.set(3.95, 0.85, 1.4);
+      scene.add(violinWaveGroup);
+    }
+
     // Load parts.json and build the 3D scene
     async function initHouse() {
       const res = await fetch('./parts.json');
@@ -1023,9 +1109,12 @@
       }
 
       createEntryBanner();
+      addStoryProps();
       applyRoofVisibility();
       updateFeedbackSummaryBadge();
-      goToStation(0, true);
+      const urlStage = Number(new URLSearchParams(window.location.search).get('stage'));
+      const startIdx = (urlStage >= 1 && urlStage <= STATIONS.length) ? urlStage - 1 : 0;
+      goToStation(startIdx, true);
     }
 
     function applyRoofVisibility() {
@@ -1684,6 +1773,10 @@
       const activeObj = stationObjects[activeStation + 1];
       if (activeObj && buildProgress > 0.96) {
         activeObj.rotation.y += dt * 0.45;
+      }
+      if (violinWaveGroup) {
+        const pulse = 1 + Math.sin(elapsed * 5.0) * 0.08;
+        violinWaveGroup.scale.setScalar(pulse);
       }
       lanternLight.intensity = 1.25 + Math.sin(elapsed * 4.2) * 0.18;
 

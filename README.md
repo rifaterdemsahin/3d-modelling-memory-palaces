@@ -1,9 +1,11 @@
 # 3D Modelling Memory Palaces — 7-Word Proof of Concept
 
 **Live Demo on Fly.io:** [https://memory-palace-3d.fly.dev](https://memory-palace-3d.fly.dev)  
+**Storyboard:** [https://memory-palace-3d.fly.dev/storyboard.html](https://memory-palace-3d.fly.dev/storyboard.html)  
 **Read Story Document:** [https://memory-palace-3d.fly.dev/story.html](https://memory-palace-3d.fly.dev/story.html)  
 **Why We Use Memory Palaces:** [https://memory-palace-3d.fly.dev/why.html](https://memory-palace-3d.fly.dev/why.html)  
-**Full Story Audio (Azure Storage):** [full-story.mp3](https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3)
+**Full Story Audio (Azure Storage):** [full-story.mp3](https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3)  
+**Project Specification:** [SPECIFICATION.md](SPECIFICATION.md)
 
 An interactive 3D Memory Palace (Method of Loci) proof of concept built inside a furnished architectural house, following the workflow in [`SKILL.md`](SKILL.md).
 
