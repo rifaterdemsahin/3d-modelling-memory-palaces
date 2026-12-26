@@ -315,6 +315,8 @@
       <button id="btn-mode-build">Build Order (<span id="part-count-label">56</span> Parts)</button>
     </div>
     <div class="topbar-group">
+      <button id="btn-zoom-in" title="Zoom In (+)">+</button>
+      <button id="btn-zoom-out" title="Zoom Out (-)">−</button>
       <button id="btn-roof">Roof: Lifted</button>
       <button id="btn-quiz">Quiz Mode: Off</button>
       <button id="btn-feedback-summary">Feedback (0/7)</button>
@@ -1083,10 +1085,35 @@
       goToStation((activeStation + 1) % STATIONS.length, true);
     });
 
-    // Left / Right keyboard arrows move between the 7 words
+    function zoomCamera(factor) {
+      isFlying = false;
+      const offset = camera.position.clone().sub(controls.target);
+      const dist = offset.length();
+      const nextDist = THREE.MathUtils.clamp(dist * factor, controls.minDistance, controls.maxDistance);
+      offset.setLength(nextDist);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    }
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => zoomCamera(0.8));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => zoomCamera(1.25));
+
+    // Left / Right keyboard arrows move between the 7 words; + / - zoom in and out
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        zoomCamera(0.8);
+        return;
+      }
+      if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        zoomCamera(1.25);
+        return;
+      }
+
       if (mode !== 'story') return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
