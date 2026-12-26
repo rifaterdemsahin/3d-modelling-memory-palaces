@@ -318,6 +318,7 @@
       <button id="btn-roof">Roof: Lifted</button>
       <button id="btn-quiz">Quiz Mode: Off</button>
       <button id="btn-feedback-summary">Feedback (0/7)</button>
+      <button id="btn-copy-all-top">📋 Copy All Feedback</button>
       <button id="btn-how">How It Was Created</button>
     </div>
   </header>
@@ -349,6 +350,9 @@
           <button class="rate-btn" data-rating="Needs Tweak">✏️ Needs Tweak</button>
         </div>
         <textarea class="feedback-input" id="fb-note" placeholder="Write your feedback or memory tweak for Stage 1..."></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+          <button id="btn-copy-all-inline" class="rate-btn">📋 Copy All Feedback to Clipboard</button>
+        </div>
       </div>
     </div>
 
@@ -1104,14 +1108,26 @@
       document.getElementById('feedback-modal').classList.remove('open');
     });
 
-    document.getElementById('btn-copy-fb').addEventListener('click', async () => {
+    async function copyAllFeedbackToClipboard(btnEl, defaultLabel) {
       const text = STATIONS.map(st => {
         const fb = feedbackData[st.num] || {};
-        return `Stage ${st.num} (${st.word}): [${fb.rating || 'Unrated'}] ${fb.note || ''}`.trim();
+        return `Stage ${st.num} (${st.word} - ${st.zone}): [${fb.rating || 'Unrated'}] ${fb.note || ''}`.trim();
       }).join('\n');
       await navigator.clipboard.writeText(text);
-      document.getElementById('btn-copy-fb').textContent = 'Copied!';
-      setTimeout(() => { document.getElementById('btn-copy-fb').textContent = 'Copy Feedback'; }, 1500);
+      btnEl.textContent = '✓ Copied All!';
+      setTimeout(() => { btnEl.textContent = defaultLabel; }, 1500);
+    }
+
+    document.getElementById('btn-copy-fb').addEventListener('click', () => {
+      copyAllFeedbackToClipboard(document.getElementById('btn-copy-fb'), 'Copy Feedback');
+    });
+
+    document.getElementById('btn-copy-all-top').addEventListener('click', () => {
+      copyAllFeedbackToClipboard(document.getElementById('btn-copy-all-top'), '📋 Copy All Feedback');
+    });
+
+    document.getElementById('btn-copy-all-inline').addEventListener('click', () => {
+      copyAllFeedbackToClipboard(document.getElementById('btn-copy-all-inline'), '📋 Copy All Feedback to Clipboard');
     });
 
     document.getElementById('btn-download-fb').addEventListener('click', () => {
