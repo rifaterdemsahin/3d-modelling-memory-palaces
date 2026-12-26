@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why We Use Memory Palaces — Method of Loci</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #faf8f3;
+      --ink: #1c1b18;
+      --muted: #666158;
+      --accent: #b85c38;
+      --border: rgba(28, 27, 24, 0.12);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.65;
+      padding: 32px 18px 64px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 16px; }
+    .brand span { color: var(--accent); }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #fff;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    p + p { margin-top: 10px; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    li { margin-bottom: 6px; }
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .audio-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .audio-card a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .audio-card a:hover { text-decoration: underline; }
+    audio { width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">Memory Palace <span>3D</span></div>
+      <div style="display:flex; gap:8px;">
+        <a class="btn primary" href="/">← Back to 3D House</a>
+        <a class="btn" href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank">Listen Full Story (MP3)</a>
+      </div>
+    </nav>
+
+    <h1>Why We Use the Memory Palace Technique</h1>
+    <p class="lead">
+      Human brains evolved to navigate physical spaces—not abstract lists. The <strong>Method of Loci</strong> (Memory Palace) turns any ordered list into a walk through a familiar 3D house.
+    </p>
+
+    <section>
+      <h2>1. Spatial Memory Is Hardwired</h2>
+      <p>
+        Your hippocampus contains specialized place cells and grid cells that automatically map rooms, doorways, and furniture. When you place a vivid object—like a spinning brass <strong>Compass</strong> on an entryway console table—you piggyback on a spatial system that effortlessly remembers locations for years.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Sensory Stories Beat Rote Repetition</h2>
+      <p>
+        Instead of repeating seven disconnected words, we link each station with cause-and-effect motion, sound, and light:
+      </p>
+      <ul>
+        <li><strong>1. COMPASS</strong> (Entry Foyer) — snaps toward the hearth.</li>
+        <li><strong>2. LANTERN</strong> (Fireplace Mantel) — beams light onto the north window.</li>
+        <li><strong>3. TELESCOPE</strong> (Window Nook) — zooms onto the dining table.</li>
+        <li><strong>4. HOURGLASS</strong> (Dining Table) — drops its last grain, triggering a kitchen whistle.</li>
+        <li><strong>5. TEAPOT</strong> (Kitchen Island) — sends steam curling to vibrate strings.</li>
+        <li><strong>6. VIOLIN</strong> (Reading Alcove) — hums a chord that pops open a desk latch.</li>
+        <li><strong>7. KEY</strong> (Study Desk) — unlocks and seals the entire 7-word sequence.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Why a 3D Interactive House Works Better Than Static Notes</h2>
+      <p>
+        In this proof of concept, you can <strong>fly between the 7 items</strong> in order, toggle <strong>Quiz Mode</strong> to test active recall, use <strong>Left / Right arrow keys</strong> to step room-by-room, listen to narrated audio, and even inspect all 56 architectural parts in build order.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Azure Storage Audio Recordings</h2>
+      <p>
+        Listen to the full narrated story directly or download any individual stage recording hosted on Azure Blob Storage:
+      </p>
+      <audio controls src="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3"></audio>
+      <div class="audio-grid">
+        <div class="audio-card"><strong>Full Story</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank">full-story.mp3</a></div>
+        <div class="audio-card"><strong>Stage 1 · Compass</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-1-compass.mp3" target="_blank">stage-1-compass.mp3</a></div>
+        <div class="audio-card"><strong>Stage 2 · Lantern</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-2-lantern.mp3" target="_blank">stage-2-lantern.mp3</a></div>
+        <div class="audio-card"><strong>Stage 3 · Telescope</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-3-telescope.mp3" target="_blank">stage-3-telescope.mp3</a></div>
+        <div class="audio-card"><strong>Stage 4 · Hourglass</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-4-hourglass.mp3" target="_blank">stage-4-hourglass.mp3</a></div>
+        <div class="audio-card"><strong>Stage 5 · Teapot</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-5-teapot.mp3" target="_blank">stage-5-teapot.mp3</a></div>
+        <div class="audio-card"><strong>Stage 6 · Violin</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-6-violin.mp3" target="_blank">stage-6-violin.mp3</a></div>
+        <div class="audio-card"><strong>Stage 7 · Key</strong><br><a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-7-key.mp3" target="_blank">stage-7-key.mp3</a></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

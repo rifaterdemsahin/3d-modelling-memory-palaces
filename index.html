@@ -319,6 +319,8 @@
       <button id="btn-quiz">Quiz Mode: Off</button>
       <button id="btn-feedback-summary">Feedback (0/7)</button>
       <button id="btn-copy-all-top">📋 Copy All Feedback</button>
+      <button id="btn-tts-settings">⚙️ Voice / TTS</button>
+      <a href="/why.html" class="pill" style="text-decoration:none;">Why Memory Palaces?</a>
       <button id="btn-how">How It Was Created</button>
     </div>
   </header>
@@ -336,7 +338,12 @@
         <button id="btn-play" class="active">▶ Play Story Flight</button>
         <button id="btn-prev">← Prev</button>
         <button id="btn-next">Next →</button>
+        <button id="btn-read-stage">🔊 Read Stage</button>
+        <button id="btn-read-full">🔊 Read Full Story</button>
         <button id="btn-overview" class="secondary">House Overview</button>
+      </div>
+      <div id="tts-status" style="font-size:11.5px; color:var(--muted); margin-top:8px;">
+        Tip: Use ← / → arrow keys to move between words. Audio hosted on <a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank" style="color:var(--accent);">Azure Storage</a>.
       </div>
 
       <div class="feedback-box" id="feedback-box">
@@ -395,6 +402,38 @@
         <button id="btn-copy-fb" class="active">Copy Feedback</button>
         <button id="btn-download-fb">Download JSON</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="tts-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2>Story Narration &amp; TTS Fallback</h2>
+        <button id="btn-close-tts-modal">Close</button>
+      </div>
+      <p style="margin-bottom:10px; color:var(--muted);">
+        Fallback order when clicking <strong>Read Stage</strong> or <strong>Read Full Story</strong>:
+        <strong>1. Fish Audio</strong> → <strong>2. OpenRouter Audio</strong> → <strong>3. DeepInfra Kokoro</strong> → <strong>4. Azure Storage MP3</strong> → <strong>5. Browser Speech</strong>.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+        <label style="font-size:12.5px; font-weight:600;">Fish Audio API Key (optional)
+          <input id="key-fish" type="password" placeholder="fish_..." style="width:100%; margin-top:4px; padding:7px 10px; border:1px solid var(--border); border-radius:8px;" />
+        </label>
+        <label style="font-size:12.5px; font-weight:600;">OpenRouter API Key (optional)
+          <input id="key-openrouter" type="password" placeholder="sk-or-v1-..." style="width:100%; margin-top:4px; padding:7px 10px; border:1px solid var(--border); border-radius:8px;" />
+        </label>
+        <label style="font-size:12.5px; font-weight:600;">DeepInfra Kokoro API Key (optional)
+          <input id="key-deepinfra" type="password" placeholder="DeepInfra token..." style="width:100%; margin-top:4px; padding:7px 10px; border:1px solid var(--border); border-radius:8px;" />
+        </label>
+      </div>
+      <div class="story-actions" style="margin-bottom:12px;">
+        <button id="btn-save-tts-keys" class="active">Save Keys Locally</button>
+      </div>
+      <h3>Azure Storage Recordings</h3>
+      <p style="font-size:13px;">
+        Direct MP3 archive: <a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank" style="color:var(--accent);">full-story.mp3</a> ·
+        <a href="/why.html" style="color:var(--accent);">Why Memory Palaces &amp; All 7 Stage MP3 Links</a>
+      </p>
     </div>
   </div>
 
@@ -1042,6 +1081,150 @@
     document.getElementById('btn-next').addEventListener('click', () => {
       stopPlay();
       goToStation((activeStation + 1) % STATIONS.length, true);
+    });
+
+    // Left / Right keyboard arrows move between the 7 words
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+      if (mode !== 'story') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stopPlay();
+        goToStation((activeStation + 1) % STATIONS.length, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopPlay();
+        goToStation((activeStation - 1 + STATIONS.length) % STATIONS.length, true);
+      }
+    });
+
+    // TTS Engine: Fish Audio -> OpenRouter -> DeepInfra Kokoro -> Azure Storage MP3 -> Browser Speech
+    const AZURE_AUDIO_BASE = 'https://dpprojects.blob.core.windows.net/memory-palace-audio';
+    const STAGE_SLUGS = ['compass', 'lantern', 'telescope', 'hourglass', 'teapot', 'violin', 'key'];
+    let currentAudio = null;
+
+    function stopCurrentAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function setTtsStatus(msg) {
+      document.getElementById('tts-status').innerHTML = msg;
+    }
+
+    async function tryFishTTS(text, apiKey) {
+      const res = await fetch('https://api.fish.audio/v1/tts', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, format: 'mp3' })
+      });
+      if (!res.ok) throw new Error(`Fish ${res.status}`);
+      return URL.createObjectURL(await res.blob());
+    }
+
+    async function tryOpenRouterTTS(text, apiKey) {
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'openai/gpt-4o-audio-preview',
+          modalities: ['text', 'audio'],
+          audio: { voice: 'alloy', format: 'mp3' },
+          messages: [
+            { role: 'system', content: 'Read the text aloud verbatim.' },
+            { role: 'user', content: text }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error(`OpenRouter ${res.status}`);
+      const data = await res.json();
+      const b64 = data?.choices?.[0]?.message?.audio?.data;
+      if (!b64) throw new Error('OpenRouter missing audio');
+      return `data:audio/mp3;base64,${b64}`;
+    }
+
+    async function tryDeepInfraKokoroTTS(text, apiKey) {
+      const res = await fetch('https://api.deepinfra.com/v1/inference/hexgrad/Kokoro-82M', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      if (!res.ok) throw new Error(`DeepInfra ${res.status}`);
+      const data = await res.json();
+      if (data.audio) return data.audio.startsWith('data:') ? data.audio : `data:audio/wav;base64,${data.audio}`;
+      throw new Error('DeepInfra missing audio');
+    }
+
+    async function speakStory(text, azureUrl) {
+      stopCurrentAudio();
+      const keys = JSON.parse(localStorage.getItem('memory_palace_tts_keys') || '{}');
+
+      const playUrl = (url, label) => new Promise((resolve, reject) => {
+        const audio = new Audio(url);
+        currentAudio = audio;
+        setTtsStatus(`🔊 Playing via <strong>${label}</strong> · <a href="${azureUrl}" target="_blank" style="color:var(--accent);">Azure MP3</a>`);
+        audio.onended = () => resolve();
+        audio.onerror = () => reject(new Error('Audio playback failed'));
+        audio.play().catch(reject);
+      });
+
+      if (keys.fish) {
+        try { return await playUrl(await tryFishTTS(text, keys.fish), 'Fish Audio'); } catch {}
+      }
+      if (keys.openrouter) {
+        try { return await playUrl(await tryOpenRouterTTS(text, keys.openrouter), 'OpenRouter Audio'); } catch {}
+      }
+      if (keys.deepinfra) {
+        try { return await playUrl(await tryDeepInfraKokoroTTS(text, keys.deepinfra), 'DeepInfra Kokoro'); } catch {}
+      }
+      try {
+        return await playUrl(azureUrl, 'Azure Storage Recording');
+      } catch {
+        if ('speechSynthesis' in window) {
+          setTtsStatus('🔊 Playing via <strong>Browser Speech Fallback</strong>');
+          const u = new SpeechSynthesisUtterance(text);
+          window.speechSynthesis.speak(u);
+        }
+      }
+    }
+
+    document.getElementById('btn-read-stage').addEventListener('click', () => {
+      const st = STATIONS[activeStation];
+      const slug = STAGE_SLUGS[activeStation];
+      const azureUrl = `${AZURE_AUDIO_BASE}/stage-${st.num}-${slug}.mp3`;
+      speakStory(`Stage ${st.num}: ${st.word}. ${st.story}`, azureUrl);
+    });
+
+    document.getElementById('btn-read-full').addEventListener('click', () => {
+      const fullText = STATIONS.map(s => `Stage ${s.num}: ${s.word}. ${s.story}`).join(' ');
+      speakStory(fullText, `${AZURE_AUDIO_BASE}/full-story.mp3`);
+    });
+
+    document.getElementById('btn-tts-settings').addEventListener('click', () => {
+      const keys = JSON.parse(localStorage.getItem('memory_palace_tts_keys') || '{}');
+      document.getElementById('key-fish').value = keys.fish || '';
+      document.getElementById('key-openrouter').value = keys.openrouter || '';
+      document.getElementById('key-deepinfra').value = keys.deepinfra || '';
+      document.getElementById('tts-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-tts-modal').addEventListener('click', () => {
+      document.getElementById('tts-modal').classList.remove('open');
+    });
+    document.getElementById('btn-save-tts-keys').addEventListener('click', () => {
+      localStorage.setItem('memory_palace_tts_keys', JSON.stringify({
+        fish: document.getElementById('key-fish').value.trim(),
+        openrouter: document.getElementById('key-openrouter').value.trim(),
+        deepinfra: document.getElementById('key-deepinfra').value.trim(),
+      }));
+      document.getElementById('btn-save-tts-keys').textContent = '✓ Saved';
+      setTimeout(() => {
+        document.getElementById('btn-save-tts-keys').textContent = 'Save Keys Locally';
+        document.getElementById('tts-modal').classList.remove('open');
+      }, 900);
     });
 
     document.getElementById('btn-overview').addEventListener('click', () => {
