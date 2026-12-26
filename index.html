@@ -58,6 +58,12 @@
       pointer-events: auto;
       flex-wrap: wrap;
     }
+    .topbar.collapsed .topbar-group:not(:first-child) {
+      display: none;
+    }
+    .topbar.collapsed .topbar-group:first-child > :not(.brand):not(#btn-collapse-topbar) {
+      display: none;
+    }
     .brand {
       font-weight: 700;
       font-size: 14px;
@@ -335,9 +341,10 @@
 <body>
   <div id="canvas-wrap"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-group">
       <div class="brand">Memory Palace <span>3D</span></div>
+      <button id="btn-collapse-topbar" class="collapse-btn" title="Collapse Top Bar">▾</button>
       <button id="btn-mode-story" class="active">Story Flight (7 Words)</button>
       <button id="btn-mode-build">Build Order (<span id="part-count-label">56</span> Parts)</button>
     </div>
@@ -362,7 +369,12 @@
     <div class="panel-body">
     <!-- Story Flight UI -->
     <div id="story-ui">
-      <div class="station-pills" id="station-pills"></div>
+      <div id="story-section" style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.06em;">STORY &amp; NAVIGATION</span>
+          <button id="btn-collapse-story" class="collapse-btn" title="Collapse Story">▾</button>
+        </div>
+        <div class="station-pills" id="station-pills"></div>
       <div class="station-kicker" id="station-kicker">STATION 1 OF 7 · ENTRY FOYER</div>
       <div class="station-word" id="station-word">COMPASS</div>
       <div class="station-item" id="station-item">Brass Compass on the Walnut Console Table</div>
@@ -377,7 +389,8 @@
         <button id="btn-overview" class="secondary">House Overview</button>
       </div>
       <div id="tts-status" style="font-size:11.5px; color:var(--muted); margin-top:8px;">
-        Tip: Use ← / → arrow keys to move between words. Audio hosted on <a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank" style="color:var(--accent);">Azure Storage</a>.
+        Tip: Use <strong>W A S D</strong> to move camera, <strong>← / →</strong> between words, <strong>+ / -</strong> to zoom. Audio on <a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank" style="color:var(--accent);">Azure Storage</a>.
+      </div>
       </div>
 
       <div class="feedback-box" id="feedback-box">
@@ -1138,10 +1151,20 @@
     document.getElementById('btn-zoom-in').addEventListener('click', () => zoomCamera(0.8));
     document.getElementById('btn-zoom-out').addEventListener('click', () => zoomCamera(1.25));
 
-    // Left / Right keyboard arrows move between the 7 words; + / - zoom in and out
+    // Left / Right keyboard arrows move between the 7 words; + / - zoom in and out; WASD moves camera
+    const keysPressed = new Set();
+
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+
+      const lower = e.key.toLowerCase();
+      if (lower === 'w' || lower === 'a' || lower === 's' || lower === 'd') {
+        keysPressed.add(lower);
+        isFlying = false;
+        if (isPlaying) stopPlay();
+        return;
+      }
 
       if (e.key === '+' || e.key === '=') {
         e.preventDefault();
@@ -1165,6 +1188,11 @@
         goToStation((activeStation - 1 + STATIONS.length) % STATIONS.length, true);
       }
     });
+
+    window.addEventListener('keyup', (e) => {
+      keysPressed.delete(e.key.toLowerCase());
+    });
+    window.addEventListener('blur', () => keysPressed.clear());
 
     // TTS Engine: Fish Audio -> OpenRouter -> DeepInfra Kokoro -> Azure Storage MP3 -> Browser Speech
     const AZURE_AUDIO_BASE = 'https://dpprojects.blob.core.windows.net/memory-palace-audio';
@@ -1331,6 +1359,16 @@
     });
 
     // Collapsible Panel Controls
+    document.getElementById('btn-collapse-topbar').addEventListener('click', () => {
+      const bar = document.getElementById('topbar');
+      const collapsed = bar.classList.toggle('collapsed');
+      document.getElementById('btn-collapse-topbar').textContent = collapsed ? '▸ Menu' : '▾';
+    });
+    document.getElementById('btn-collapse-story').addEventListener('click', () => {
+      const sec = document.getElementById('story-section');
+      const collapsed = sec.classList.toggle('subpanel-collapsed');
+      document.getElementById('btn-collapse-story').textContent = collapsed ? '▸' : '▾';
+    });
     document.getElementById('btn-collapse-main').addEventListener('click', () => {
       const panel = document.getElementById('story-panel');
       const collapsed = panel.classList.toggle('collapsed');
@@ -1536,10 +1574,33 @@
 
     // Animation loop
     const clock = new THREE.Clock();
+    const moveForward = new THREE.Vector3();
+    const moveRight = new THREE.Vector3();
+
     function animate() {
       requestAnimationFrame(animate);
       const dt = clock.getDelta();
       const elapsed = clock.getElapsedTime();
+
+      // Smooth WASD / ASDW camera movement
+      if (keysPressed.size > 0) {
+        camera.getWorldDirection(moveForward);
+        moveForward.y = 0;
+        if (moveForward.lengthSq() > 0.0001) moveForward.normalize();
+        moveRight.crossVectors(moveForward, camera.up).normalize();
+
+        const speed = 3.8 * dt;
+        const deltaMove = new THREE.Vector3();
+        if (keysPressed.has('w')) deltaMove.addScaledVector(moveForward, speed);
+        if (keysPressed.has('s')) deltaMove.addScaledVector(moveForward, -speed);
+        if (keysPressed.has('d')) deltaMove.addScaledVector(moveRight, speed);
+        if (keysPressed.has('a')) deltaMove.addScaledVector(moveRight, -speed);
+
+        if (deltaMove.lengthSq() > 0) {
+          camera.position.add(deltaMove);
+          controls.target.add(deltaMove);
+        }
+      }
 
       if (isFlying) {
         camera.position.lerp(camTargetPos, 1 - Math.exp(-3.2 * dt));
