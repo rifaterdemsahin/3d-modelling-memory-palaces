@@ -356,6 +356,7 @@
       <button id="btn-feedback-summary">Feedback (0/7)</button>
       <button id="btn-copy-all-top">📋 Copy All Feedback</button>
       <button id="btn-tts-settings">⚙️ Voice / TTS</button>
+      <a href="/story.html" class="pill" style="text-decoration:none;">Read Story Doc</a>
       <a href="/why.html" class="pill" style="text-decoration:none;">Why Memory Palaces?</a>
       <button id="btn-how">How It Was Created</button>
     </div>
@@ -451,6 +452,20 @@
       <p style="margin-bottom:12px; color:var(--muted);">
         Your feedback for each of the 7 Memory Palace stages is saved locally in your browser.
       </p>
+      <div style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="font-size:12.5px; font-weight:700; margin-bottom:6px; color:var(--accent);">BULK FEEDBACK (ALL 7 STAGES)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <select id="bulk-rating" style="font-family:inherit; font-size:12.5px; padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:#faf8f3;">
+            <option value="">Keep existing ratings</option>
+            <option value="Vivid">Set all: 🔥 Vivid</option>
+            <option value="Clear">Set all: 👍 Clear</option>
+            <option value="Needs Tweak">Set all: ✏️ Needs Tweak</option>
+          </select>
+          <button id="btn-apply-bulk" class="active" style="font-size:12px; padding:5px 10px;">Apply Bulk Feedback</button>
+          <button id="btn-clear-all-fb" class="secondary" style="font-size:12px; padding:5px 10px;">Clear All</button>
+        </div>
+        <textarea id="bulk-note" class="feedback-input" placeholder="Paste bulk feedback: either one note for all 7 stages, or numbered lines like:&#10;1: Compass looks great&#10;2: Make lantern brighter"></textarea>
+      </div>
       <div id="fb-summary-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
       <div class="story-actions">
         <button id="btn-copy-fb" class="active">Copy Feedback</button>
@@ -1428,7 +1443,7 @@
         : (e.target.value.trim() ? 'Saved · Note added' : 'Not rated yet');
     });
 
-    document.getElementById('btn-feedback-summary').addEventListener('click', () => {
+    function renderFeedbackModalList() {
       const list = document.getElementById('fb-summary-list');
       list.innerHTML = STATIONS.map(st => {
         const fb = feedbackData[st.num] || {};
@@ -1442,7 +1457,53 @@
           <div style="color:var(--muted);">${note}</div>
         </div>`;
       }).join('');
+    }
+
+    document.getElementById('btn-feedback-summary').addEventListener('click', () => {
+      renderFeedbackModalList();
       document.getElementById('feedback-modal').classList.add('open');
+    });
+
+    document.getElementById('btn-apply-bulk').addEventListener('click', () => {
+      const bulkRating = document.getElementById('bulk-rating').value;
+      const rawNote = document.getElementById('bulk-note').value.trim();
+      const lines = rawNote ? rawNote.split('\n').map(l => l.trim()).filter(Boolean) : [];
+      const numbered = {};
+      let hasNumbered = false;
+      for (const line of lines) {
+        const m = line.match(/^(?:stage\s*)?([1-7])\s*[:.\-)]\s*(.+)$/i);
+        if (m) {
+          numbered[Number(m[1])] = m[2].trim();
+          hasNumbered = true;
+        }
+      }
+
+      STATIONS.forEach(st => {
+        if (!feedbackData[st.num]) feedbackData[st.num] = {};
+        if (bulkRating) feedbackData[st.num].rating = bulkRating;
+        if (hasNumbered) {
+          if (numbered[st.num]) feedbackData[st.num].note = numbered[st.num];
+        } else if (rawNote) {
+          feedbackData[st.num].note = rawNote;
+        }
+        refreshPlaque(st.num);
+      });
+
+      saveFeedback();
+      renderFeedbackModalList();
+      goToStation(activeStation, false);
+      document.getElementById('btn-apply-bulk').textContent = '✓ Applied!';
+      setTimeout(() => { document.getElementById('btn-apply-bulk').textContent = 'Apply Bulk Feedback'; }, 1400);
+    });
+
+    document.getElementById('btn-clear-all-fb').addEventListener('click', () => {
+      feedbackData = {};
+      saveFeedback();
+      STATIONS.forEach(st => refreshPlaque(st.num));
+      document.getElementById('bulk-note').value = '';
+      document.getElementById('bulk-rating').value = '';
+      renderFeedbackModalList();
+      goToStation(activeStation, false);
     });
 
     document.getElementById('btn-close-fb-modal').addEventListener('click', () => {

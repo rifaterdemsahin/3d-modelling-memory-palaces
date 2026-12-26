@@ -1,6 +1,7 @@
 # 3D Modelling Memory Palaces — 7-Word Proof of Concept
 
 **Live Demo on Fly.io:** [https://memory-palace-3d.fly.dev](https://memory-palace-3d.fly.dev)  
+**Read Story Document:** [https://memory-palace-3d.fly.dev/story.html](https://memory-palace-3d.fly.dev/story.html)  
 **Why We Use Memory Palaces:** [https://memory-palace-3d.fly.dev/why.html](https://memory-palace-3d.fly.dev/why.html)  
 **Full Story Audio (Azure Storage):** [full-story.mp3](https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3)
 
