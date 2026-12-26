@@ -1,0 +1,1745 @@
+[
+  {
+    "id": "site-plot",
+    "name": "Garden Lawn & Plot",
+    "group": "site",
+    "buildOrder": 1,
+    "material": "turf",
+    "colorHex": "#5d7052",
+    "realSizeMm": [
+      16000,
+      120,
+      14000
+    ],
+    "positionMm": [
+      0,
+      -260,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "earth",
+    "arrivesFrom": [
+      0,
+      -1500,
+      0
+    ],
+    "whatItDoes": "The leveled residential plot that anchors the memory palace.",
+    "shape": "box"
+  },
+  {
+    "id": "site-walkway",
+    "name": "Limestone Entry Path",
+    "group": "site",
+    "buildOrder": 2,
+    "material": "stone",
+    "colorHex": "#c9c2b5",
+    "realSizeMm": [
+      1600,
+      60,
+      2800
+    ],
+    "positionMm": [
+      -3200,
+      -170,
+      5400
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "site-plot",
+    "arrivesFrom": [
+      0,
+      1200,
+      2000
+    ],
+    "whatItDoes": "Leads visitors up to the front door of the memory palace.",
+    "shape": "box"
+  },
+  {
+    "id": "foundation-slab",
+    "name": "Concrete Foundation Slab",
+    "group": "foundation",
+    "buildOrder": 3,
+    "material": "concrete",
+    "colorHex": "#9c9a94",
+    "realSizeMm": [
+      10200,
+      200,
+      8200
+    ],
+    "positionMm": [
+      0,
+      -100,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "site-plot",
+    "arrivesFrom": [
+      0,
+      2500,
+      0
+    ],
+    "whatItDoes": "Reinforced concrete slab carrying the entire house weight.",
+    "shape": "box"
+  },
+  {
+    "id": "floor-plank-1",
+    "name": "White Oak Floor Bay 1",
+    "group": "ground_floor",
+    "buildOrder": 4,
+    "material": "wood",
+    "colorHex": "#b58d63",
+    "realSizeMm": [
+      9800,
+      40,
+      1580
+    ],
+    "positionMm": [
+      0,
+      20,
+      -3200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      -3000,
+      1200,
+      0
+    ],
+    "whatItDoes": "Warm white oak flooring spanning the interior living space.",
+    "shape": "box"
+  },
+  {
+    "id": "floor-plank-2",
+    "name": "White Oak Floor Bay 2",
+    "group": "ground_floor",
+    "buildOrder": 5,
+    "material": "wood",
+    "colorHex": "#ab8259",
+    "realSizeMm": [
+      9800,
+      40,
+      1580
+    ],
+    "positionMm": [
+      0,
+      20,
+      -1600
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      -3000,
+      1200,
+      0
+    ],
+    "whatItDoes": "Warm white oak flooring spanning the interior living space.",
+    "shape": "box"
+  },
+  {
+    "id": "floor-plank-3",
+    "name": "White Oak Floor Bay 3",
+    "group": "ground_floor",
+    "buildOrder": 6,
+    "material": "wood",
+    "colorHex": "#b58d63",
+    "realSizeMm": [
+      9800,
+      40,
+      1580
+    ],
+    "positionMm": [
+      0,
+      20,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      -3000,
+      1200,
+      0
+    ],
+    "whatItDoes": "Warm white oak flooring spanning the interior living space.",
+    "shape": "box"
+  },
+  {
+    "id": "floor-plank-4",
+    "name": "White Oak Floor Bay 4",
+    "group": "ground_floor",
+    "buildOrder": 7,
+    "material": "wood",
+    "colorHex": "#ab8259",
+    "realSizeMm": [
+      9800,
+      40,
+      1580
+    ],
+    "positionMm": [
+      0,
+      20,
+      1600
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      -3000,
+      1200,
+      0
+    ],
+    "whatItDoes": "Warm white oak flooring spanning the interior living space.",
+    "shape": "box"
+  },
+  {
+    "id": "floor-plank-5",
+    "name": "White Oak Floor Bay 5",
+    "group": "ground_floor",
+    "buildOrder": 8,
+    "material": "wood",
+    "colorHex": "#b58d63",
+    "realSizeMm": [
+      9800,
+      40,
+      1580
+    ],
+    "positionMm": [
+      0,
+      20,
+      3200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      -3000,
+      1200,
+      0
+    ],
+    "whatItDoes": "Warm white oak flooring spanning the interior living space.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-back-left",
+    "name": "North-West Stucco Wall",
+    "group": "ground_floor",
+    "buildOrder": 9,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      3400,
+      3200,
+      200
+    ],
+    "positionMm": [
+      -3300,
+      1640,
+      -3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      3500,
+      -1500
+    ],
+    "whatItDoes": "Insulated exterior wall behind the fireplace and hearth.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-back-right",
+    "name": "North-East Stucco Wall",
+    "group": "ground_floor",
+    "buildOrder": 10,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      3400,
+      3200,
+      200
+    ],
+    "positionMm": [
+      3300,
+      1640,
+      -3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      3500,
+      -1500
+    ],
+    "whatItDoes": "Exterior wall behind the kitchen counter and island.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-back-sill",
+    "name": "North Window Sill Wall",
+    "group": "ground_floor",
+    "buildOrder": 11,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      3200,
+      800,
+      200
+    ],
+    "positionMm": [
+      0,
+      440,
+      -3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      2500,
+      -1000
+    ],
+    "whatItDoes": "Lower wall supporting the tall panoramic window.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-back-header",
+    "name": "North Window Header",
+    "group": "ground_floor",
+    "buildOrder": 12,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      3200,
+      500,
+      200
+    ],
+    "positionMm": [
+      0,
+      2990,
+      -3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-left",
+    "arrivesFrom": [
+      0,
+      3500,
+      -1000
+    ],
+    "whatItDoes": "Structural lintel above the panoramic glass window.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-west",
+    "name": "West Stucco Wall",
+    "group": "ground_floor",
+    "buildOrder": 13,
+    "material": "stucco",
+    "colorHex": "#e6e0d5",
+    "realSizeMm": [
+      200,
+      3200,
+      7600
+    ],
+    "positionMm": [
+      -4900,
+      1640,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      -2500,
+      3500,
+      0
+    ],
+    "whatItDoes": "Full-height west wall anchoring the stone fireplace.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-east-south",
+    "name": "East-South Stucco Wall",
+    "group": "ground_floor",
+    "buildOrder": 14,
+    "material": "stucco",
+    "colorHex": "#e6e0d5",
+    "realSizeMm": [
+      200,
+      3200,
+      3000
+    ],
+    "positionMm": [
+      4900,
+      1640,
+      2300
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      2500,
+      3500,
+      0
+    ],
+    "whatItDoes": "East wall framing the reading alcove and bookshelf.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-east-north",
+    "name": "East-North Stucco Wall",
+    "group": "ground_floor",
+    "buildOrder": 15,
+    "material": "stucco",
+    "colorHex": "#e6e0d5",
+    "realSizeMm": [
+      200,
+      3200,
+      2600
+    ],
+    "positionMm": [
+      4900,
+      1640,
+      -2500
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      2500,
+      3500,
+      0
+    ],
+    "whatItDoes": "East wall beside the kitchen island.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-east-sill",
+    "name": "East Window Sill Wall",
+    "group": "ground_floor",
+    "buildOrder": 16,
+    "material": "stucco",
+    "colorHex": "#e6e0d5",
+    "realSizeMm": [
+      200,
+      900,
+      2000
+    ],
+    "positionMm": [
+      4900,
+      490,
+      -200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      2500,
+      2500,
+      0
+    ],
+    "whatItDoes": "Lower wall beneath the east side window.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-east-header",
+    "name": "East Window Header",
+    "group": "ground_floor",
+    "buildOrder": 17,
+    "material": "stucco",
+    "colorHex": "#e6e0d5",
+    "realSizeMm": [
+      200,
+      500,
+      2000
+    ],
+    "positionMm": [
+      4900,
+      2990,
+      -200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-east-south",
+    "arrivesFrom": [
+      2500,
+      3500,
+      0
+    ],
+    "whatItDoes": "Lintel spanning above the east side window.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-front-left",
+    "name": "Front Entry Pier",
+    "group": "ground_floor",
+    "buildOrder": 18,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      1200,
+      3200,
+      200
+    ],
+    "positionMm": [
+      -4400,
+      1640,
+      3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      3500,
+      1500
+    ],
+    "whatItDoes": "Front corner pier beside the oak entrance door.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-front-door-header",
+    "name": "Front Door Header",
+    "group": "ground_floor",
+    "buildOrder": 19,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      1200,
+      900,
+      200
+    ],
+    "positionMm": [
+      -3200,
+      2790,
+      3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-front-left",
+    "arrivesFrom": [
+      0,
+      3500,
+      1500
+    ],
+    "whatItDoes": "Wall header directly above the main entrance door.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-front-center",
+    "name": "Front Center Wall",
+    "group": "ground_floor",
+    "buildOrder": 20,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      3600,
+      3200,
+      200
+    ],
+    "positionMm": [
+      -800,
+      1640,
+      3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      3500,
+      1500
+    ],
+    "whatItDoes": "South wall separating the foyer from the garden.",
+    "shape": "box"
+  },
+  {
+    "id": "wall-front-right",
+    "name": "Front Study Wall",
+    "group": "ground_floor",
+    "buildOrder": 21,
+    "material": "stucco",
+    "colorHex": "#ebe6dc",
+    "realSizeMm": [
+      4000,
+      3200,
+      200
+    ],
+    "positionMm": [
+      3000,
+      1640,
+      3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      3500,
+      1500
+    ],
+    "whatItDoes": "South wall behind the study desk.",
+    "shape": "box"
+  },
+  {
+    "id": "door-front-oak",
+    "name": "Solid Oak Entry Door",
+    "group": "outside_finish",
+    "buildOrder": 22,
+    "material": "wood",
+    "colorHex": "#6b4423",
+    "realSizeMm": [
+      1160,
+      2280,
+      90
+    ],
+    "positionMm": [
+      -3200,
+      1180,
+      3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "foundation-slab",
+    "arrivesFrom": [
+      0,
+      1500,
+      3000
+    ],
+    "whatItDoes": "The welcoming oak door where the memory palace journey begins.",
+    "shape": "box"
+  },
+  {
+    "id": "window-north-glass",
+    "name": "North Panoramic Glass",
+    "group": "outside_finish",
+    "buildOrder": 23,
+    "material": "glass",
+    "colorHex": "#a8cde0",
+    "realSizeMm": [
+      3160,
+      1860,
+      40
+    ],
+    "positionMm": [
+      0,
+      1790,
+      -3900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-sill",
+    "arrivesFrom": [
+      0,
+      2000,
+      -2500
+    ],
+    "whatItDoes": "Double-glazed window framing the telescope station.",
+    "shape": "box"
+  },
+  {
+    "id": "window-east-glass",
+    "name": "East Side Window Glass",
+    "group": "outside_finish",
+    "buildOrder": 24,
+    "material": "glass",
+    "colorHex": "#a8cde0",
+    "realSizeMm": [
+      40,
+      1760,
+      1960
+    ],
+    "positionMm": [
+      4900,
+      1820,
+      -200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-east-sill",
+    "arrivesFrom": [
+      2500,
+      2000,
+      0
+    ],
+    "whatItDoes": "Brings natural morning light into the dining and kitchen area.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-beam-1",
+    "name": "Exposed Timber Beam 1",
+    "group": "roof",
+    "buildOrder": 25,
+    "material": "wood",
+    "colorHex": "#5c3e26",
+    "realSizeMm": [
+      180,
+      220,
+      8000
+    ],
+    "positionMm": [
+      -4000,
+      3350,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-left",
+    "arrivesFrom": [
+      0,
+      4500,
+      0
+    ],
+    "whatItDoes": "Heavy timber tie beam spanning the ceiling.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-beam-2",
+    "name": "Exposed Timber Beam 2",
+    "group": "roof",
+    "buildOrder": 26,
+    "material": "wood",
+    "colorHex": "#5c3e26",
+    "realSizeMm": [
+      180,
+      220,
+      8000
+    ],
+    "positionMm": [
+      -2000,
+      3350,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-left",
+    "arrivesFrom": [
+      0,
+      4500,
+      0
+    ],
+    "whatItDoes": "Heavy timber tie beam spanning the ceiling.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-beam-3",
+    "name": "Exposed Timber Beam 3",
+    "group": "roof",
+    "buildOrder": 27,
+    "material": "wood",
+    "colorHex": "#5c3e26",
+    "realSizeMm": [
+      180,
+      220,
+      8000
+    ],
+    "positionMm": [
+      0,
+      3350,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-left",
+    "arrivesFrom": [
+      0,
+      4500,
+      0
+    ],
+    "whatItDoes": "Heavy timber tie beam spanning the ceiling.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-beam-4",
+    "name": "Exposed Timber Beam 4",
+    "group": "roof",
+    "buildOrder": 28,
+    "material": "wood",
+    "colorHex": "#5c3e26",
+    "realSizeMm": [
+      180,
+      220,
+      8000
+    ],
+    "positionMm": [
+      2000,
+      3350,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-left",
+    "arrivesFrom": [
+      0,
+      4500,
+      0
+    ],
+    "whatItDoes": "Heavy timber tie beam spanning the ceiling.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-beam-5",
+    "name": "Exposed Timber Beam 5",
+    "group": "roof",
+    "buildOrder": 29,
+    "material": "wood",
+    "colorHex": "#5c3e26",
+    "realSizeMm": [
+      180,
+      220,
+      8000
+    ],
+    "positionMm": [
+      4000,
+      3350,
+      0
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "wall-back-left",
+    "arrivesFrom": [
+      0,
+      4500,
+      0
+    ],
+    "whatItDoes": "Heavy timber tie beam spanning the ceiling.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-slope-north",
+    "name": "North Slate Roof Slope",
+    "group": "roof",
+    "buildOrder": 30,
+    "material": "tile",
+    "colorHex": "#47525e",
+    "realSizeMm": [
+      10600,
+      160,
+      4800
+    ],
+    "positionMm": [
+      0,
+      4050,
+      -2100
+    ],
+    "rotationDeg": [
+      20,
+      0,
+      0
+    ],
+    "sitsOn": "roof-beam-1",
+    "arrivesFrom": [
+      0,
+      5000,
+      -2000
+    ],
+    "whatItDoes": "Pitched slate roof panel shielding the north side.",
+    "shape": "box"
+  },
+  {
+    "id": "roof-slope-south",
+    "name": "South Slate Roof Slope",
+    "group": "roof",
+    "buildOrder": 31,
+    "material": "tile",
+    "colorHex": "#4e5a66",
+    "realSizeMm": [
+      10600,
+      160,
+      4800
+    ],
+    "positionMm": [
+      0,
+      4050,
+      2100
+    ],
+    "rotationDeg": [
+      -20,
+      0,
+      0
+    ],
+    "sitsOn": "roof-beam-1",
+    "arrivesFrom": [
+      0,
+      5000,
+      2000
+    ],
+    "whatItDoes": "Pitched slate roof panel shielding the south side.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-console-table",
+    "name": "Walnut Entry Console Table",
+    "group": "interior",
+    "buildOrder": 32,
+    "material": "wood",
+    "colorHex": "#634128",
+    "realSizeMm": [
+      1300,
+      820,
+      480
+    ],
+    "positionMm": [
+      -3400,
+      450,
+      2700
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-5",
+    "arrivesFrom": [
+      0,
+      2000,
+      1500
+    ],
+    "whatItDoes": "Sleek walnut table in the foyer holding Station 1 (Compass).",
+    "shape": "box"
+  },
+  {
+    "id": "furn-fireplace-hearth",
+    "name": "Limestone Fireplace Hearth",
+    "group": "interior",
+    "buildOrder": 33,
+    "material": "stone",
+    "colorHex": "#8c867c",
+    "realSizeMm": [
+      900,
+      180,
+      2200
+    ],
+    "positionMm": [
+      -4350,
+      130,
+      -1500
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-2",
+    "arrivesFrom": [
+      -2000,
+      1500,
+      0
+    ],
+    "whatItDoes": "Raised stone hearth base in front of the fireplace.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-fireplace-chimney",
+    "name": "Stone Fireplace Mantel & Chimney",
+    "group": "interior",
+    "buildOrder": 34,
+    "material": "stone",
+    "colorHex": "#757067",
+    "realSizeMm": [
+      650,
+      3100,
+      1800
+    ],
+    "positionMm": [
+      -4475,
+      1640,
+      -1500
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-fireplace-hearth",
+    "arrivesFrom": [
+      -2000,
+      3500,
+      0
+    ],
+    "whatItDoes": "Tall stone chimney breast with mantel ledge for Station 2 (Lantern).",
+    "shape": "box"
+  },
+  {
+    "id": "furn-fireplace-mantel",
+    "name": "Oak Fireplace Mantel Shelf",
+    "group": "interior",
+    "buildOrder": 35,
+    "material": "wood",
+    "colorHex": "#593922",
+    "realSizeMm": [
+      360,
+      100,
+      1900
+    ],
+    "positionMm": [
+      -4200,
+      1450,
+      -1500
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-fireplace-chimney",
+    "arrivesFrom": [
+      -1000,
+      2000,
+      0
+    ],
+    "whatItDoes": "Thick oak mantel shelf supporting the glowing amber lantern.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-living-rug",
+    "name": "Woven Wool Living Room Rug",
+    "group": "interior",
+    "buildOrder": 36,
+    "material": "fabric",
+    "colorHex": "#9e4b3c",
+    "realSizeMm": [
+      2600,
+      20,
+      3200
+    ],
+    "positionMm": [
+      -2200,
+      50,
+      -1300
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-2",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Warm terracotta wool rug anchoring the fireside seating.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-sofa",
+    "name": "Linen Lounge Sofa",
+    "group": "interior",
+    "buildOrder": 37,
+    "material": "fabric",
+    "colorHex": "#cfc7ba",
+    "realSizeMm": [
+      900,
+      780,
+      2200
+    ],
+    "positionMm": [
+      -1800,
+      440,
+      -1300
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-living-rug",
+    "arrivesFrom": [
+      0,
+      2000,
+      0
+    ],
+    "whatItDoes": "Comfortable linen sofa facing the stone fireplace.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-window-bench",
+    "name": "Oak Window Nook Bench",
+    "group": "interior",
+    "buildOrder": 38,
+    "material": "wood",
+    "colorHex": "#8a623f",
+    "realSizeMm": [
+      1800,
+      460,
+      600
+    ],
+    "positionMm": [
+      -300,
+      270,
+      -3400
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-1",
+    "arrivesFrom": [
+      0,
+      2000,
+      -1500
+    ],
+    "whatItDoes": "Built-in bench below the north panoramic window.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-dining-table",
+    "name": "Solid Oak Dining Table",
+    "group": "interior",
+    "buildOrder": 39,
+    "material": "wood",
+    "colorHex": "#7c5434",
+    "realSizeMm": [
+      2200,
+      760,
+      1100
+    ],
+    "positionMm": [
+      200,
+      420,
+      200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-3",
+    "arrivesFrom": [
+      0,
+      2500,
+      0
+    ],
+    "whatItDoes": "Central oak dining table holding Station 4 (Hourglass).",
+    "shape": "box"
+  },
+  {
+    "id": "furn-dining-chair-1",
+    "name": "Dining Chair 1",
+    "group": "interior",
+    "buildOrder": 40,
+    "material": "wood",
+    "colorHex": "#614026",
+    "realSizeMm": [
+      460,
+      820,
+      460
+    ],
+    "positionMm": [
+      -500,
+      450,
+      950
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-3",
+    "arrivesFrom": [
+      0,
+      1800,
+      0
+    ],
+    "whatItDoes": "Handcrafted oak dining chair around the central table.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-dining-chair-2",
+    "name": "Dining Chair 2",
+    "group": "interior",
+    "buildOrder": 41,
+    "material": "wood",
+    "colorHex": "#614026",
+    "realSizeMm": [
+      460,
+      820,
+      460
+    ],
+    "positionMm": [
+      900,
+      450,
+      950
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-3",
+    "arrivesFrom": [
+      0,
+      1800,
+      0
+    ],
+    "whatItDoes": "Handcrafted oak dining chair around the central table.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-dining-chair-3",
+    "name": "Dining Chair 3",
+    "group": "interior",
+    "buildOrder": 42,
+    "material": "wood",
+    "colorHex": "#614026",
+    "realSizeMm": [
+      460,
+      820,
+      460
+    ],
+    "positionMm": [
+      -500,
+      450,
+      -550
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-3",
+    "arrivesFrom": [
+      0,
+      1800,
+      0
+    ],
+    "whatItDoes": "Handcrafted oak dining chair around the central table.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-dining-chair-4",
+    "name": "Dining Chair 4",
+    "group": "interior",
+    "buildOrder": 43,
+    "material": "wood",
+    "colorHex": "#614026",
+    "realSizeMm": [
+      460,
+      820,
+      460
+    ],
+    "positionMm": [
+      900,
+      450,
+      -550
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-3",
+    "arrivesFrom": [
+      0,
+      1800,
+      0
+    ],
+    "whatItDoes": "Handcrafted oak dining chair around the central table.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-kitchen-island-base",
+    "name": "Sage Kitchen Island Cabinet",
+    "group": "interior",
+    "buildOrder": 44,
+    "material": "wood",
+    "colorHex": "#5f6e62",
+    "realSizeMm": [
+      2200,
+      880,
+      950
+    ],
+    "positionMm": [
+      3100,
+      480,
+      -2200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-1",
+    "arrivesFrom": [
+      1500,
+      2000,
+      -1500
+    ],
+    "whatItDoes": "Cabinetry base of the kitchen island.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-kitchen-island-top",
+    "name": "Carrara Marble Countertop",
+    "group": "interior",
+    "buildOrder": 45,
+    "material": "stone",
+    "colorHex": "#f2efe9",
+    "realSizeMm": [
+      2300,
+      60,
+      1050
+    ],
+    "positionMm": [
+      3100,
+      950,
+      -2200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-kitchen-island-base",
+    "arrivesFrom": [
+      0,
+      2200,
+      0
+    ],
+    "whatItDoes": "Cool marble countertop holding Station 5 (Teapot).",
+    "shape": "box"
+  },
+  {
+    "id": "furn-bookshelf",
+    "name": "Tall Mahogany Bookshelf",
+    "group": "interior",
+    "buildOrder": 46,
+    "material": "wood",
+    "colorHex": "#542d1e",
+    "realSizeMm": [
+      450,
+      2200,
+      1800
+    ],
+    "positionMm": [
+      4450,
+      1140,
+      1400
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-4",
+    "arrivesFrom": [
+      2000,
+      2500,
+      0
+    ],
+    "whatItDoes": "Floor-to-ceiling mahogany library shelf beside Station 6 (Violin).",
+    "shape": "box"
+  },
+  {
+    "id": "furn-violin-stand",
+    "name": "Oak Instrument Stand",
+    "group": "interior",
+    "buildOrder": 47,
+    "material": "wood",
+    "colorHex": "#6b4423",
+    "realSizeMm": [
+      400,
+      380,
+      400
+    ],
+    "positionMm": [
+      3950,
+      230,
+      1400
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-4",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Low wooden stand cradling the violin in front of the bookshelf.",
+    "shape": "box"
+  },
+  {
+    "id": "furn-study-desk",
+    "name": "Writer's Oak Study Desk",
+    "group": "interior",
+    "buildOrder": 48,
+    "material": "wood",
+    "colorHex": "#6e472b",
+    "realSizeMm": [
+      1600,
+      760,
+      800
+    ],
+    "positionMm": [
+      1800,
+      420,
+      2900
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-5",
+    "arrivesFrom": [
+      0,
+      2000,
+      1500
+    ],
+    "whatItDoes": "Quiet study desk near the exit holding Station 7 (Key).",
+    "shape": "box"
+  },
+  {
+    "id": "furn-study-chair",
+    "name": "Leather Study Chair",
+    "group": "interior",
+    "buildOrder": 49,
+    "material": "fabric",
+    "colorHex": "#4a3326",
+    "realSizeMm": [
+      540,
+      860,
+      540
+    ],
+    "positionMm": [
+      1800,
+      470,
+      2200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "floor-plank-5",
+    "arrivesFrom": [
+      0,
+      1800,
+      0
+    ],
+    "whatItDoes": "Tufted leather chair tucked in front of the study desk.",
+    "shape": "box"
+  },
+  {
+    "id": "mem-1-compass",
+    "name": "1. Brass Compass (COMPASS)",
+    "group": "memory_items",
+    "buildOrder": 50,
+    "material": "brass",
+    "colorHex": "#d4a843",
+    "realSizeMm": [
+      280,
+      90,
+      280
+    ],
+    "positionMm": [
+      -3400,
+      905,
+      2700
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-console-table",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Word 1: COMPASS \u2014 Spins on the entry table and points toward the fireplace.",
+    "shape": "cylinder",
+    "memoryStation": 1
+  },
+  {
+    "id": "mem-2-lantern",
+    "name": "2. Amber Lantern (LANTERN)",
+    "group": "memory_items",
+    "buildOrder": 51,
+    "material": "brass",
+    "colorHex": "#e89b35",
+    "realSizeMm": [
+      240,
+      420,
+      240
+    ],
+    "positionMm": [
+      -4200,
+      1710,
+      -1500
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-fireplace-mantel",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Word 2: LANTERN \u2014 Casts an amber beam across the room to the window nook.",
+    "shape": "cylinder",
+    "memoryStation": 2
+  },
+  {
+    "id": "mem-3-telescope",
+    "name": "3. Brass Telescope (TELESCOPE)",
+    "group": "memory_items",
+    "buildOrder": 52,
+    "material": "brass",
+    "colorHex": "#c99e38",
+    "realSizeMm": [
+      360,
+      1350,
+      750
+    ],
+    "positionMm": [
+      -300,
+      715,
+      -2750
+    ],
+    "rotationDeg": [
+      25,
+      160,
+      0
+    ],
+    "sitsOn": "floor-plank-1",
+    "arrivesFrom": [
+      0,
+      1800,
+      0
+    ],
+    "whatItDoes": "Word 3: TELESCOPE \u2014 Aims across the house toward the dining table.",
+    "shape": "telescope",
+    "memoryStation": 3
+  },
+  {
+    "id": "mem-4-hourglass",
+    "name": "4. Sand Hourglass (HOURGLASS)",
+    "group": "memory_items",
+    "buildOrder": 53,
+    "material": "glass",
+    "colorHex": "#d9c398",
+    "realSizeMm": [
+      220,
+      440,
+      220
+    ],
+    "positionMm": [
+      200,
+      1020,
+      200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-dining-table",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Word 4: HOURGLASS \u2014 Counts down on the dining table until the kitchen whistles.",
+    "shape": "hourglass",
+    "memoryStation": 4
+  },
+  {
+    "id": "mem-5-teapot",
+    "name": "5. Copper Teapot (TEAPOT)",
+    "group": "memory_items",
+    "buildOrder": 54,
+    "material": "copper",
+    "colorHex": "#c76d44",
+    "realSizeMm": [
+      320,
+      280,
+      260
+    ],
+    "positionMm": [
+      3100,
+      1120,
+      -2200
+    ],
+    "rotationDeg": [
+      0,
+      0,
+      0
+    ],
+    "sitsOn": "furn-kitchen-island-top",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Word 5: TEAPOT \u2014 Whistles on the marble island, sending steam to the bookshelf.",
+    "shape": "teapot",
+    "memoryStation": 5
+  },
+  {
+    "id": "mem-6-violin",
+    "name": "6. Mahogany Violin (VIOLIN)",
+    "group": "memory_items",
+    "buildOrder": 55,
+    "material": "wood",
+    "colorHex": "#8f3b1e",
+    "realSizeMm": [
+      260,
+      740,
+      120
+    ],
+    "positionMm": [
+      3950,
+      790,
+      1400
+    ],
+    "rotationDeg": [
+      0,
+      -90,
+      10
+    ],
+    "sitsOn": "furn-violin-stand",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Word 6: VIOLIN \u2014 Plays a resonant chord that unlocks the study desk drawer.",
+    "shape": "violin",
+    "memoryStation": 6
+  },
+  {
+    "id": "mem-7-key",
+    "name": "7. Golden Key (KEY)",
+    "group": "memory_items",
+    "buildOrder": 56,
+    "material": "brass",
+    "colorHex": "#e6be45",
+    "realSizeMm": [
+      360,
+      70,
+      160
+    ],
+    "positionMm": [
+      1800,
+      835,
+      2900
+    ],
+    "rotationDeg": [
+      0,
+      25,
+      0
+    ],
+    "sitsOn": "furn-study-desk",
+    "arrivesFrom": [
+      0,
+      1500,
+      0
+    ],
+    "whatItDoes": "Word 7: KEY \u2014 Rests on the study desk, completing the 7-word memory chain.",
+    "shape": "key",
+    "memoryStation": 7
+  }
+]

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Palace 3D — 7-Word House Proof of Concept</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: rgba(250, 248, 243, 0.94);
+      --ink: #1c1b18;
+      --muted: #666158;
+      --accent: #b85c38;
+      --accent-soft: rgba(184, 92, 56, 0.12);
+      --border: rgba(28, 27, 24, 0.12);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      padding: 0 6px;
+    }
+    .brand span { color: var(--accent); }
+
+    button, .pill {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.secondary {
+      background: transparent;
+    }
+
+    /* Left Story Panel */
+    .story-panel {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: min(390px, calc(100vw - 32px));
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      z-index: 10;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .station-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .station-pill {
+      width: 34px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .station-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .station-word {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+    .station-word.hidden-word {
+      filter: blur(8px);
+      user-select: none;
+    }
+    .station-item {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .station-story {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 14px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .chain-preview {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(28, 27, 24, 0.04);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .chain-preview strong { color: var(--ink); }
+    .story-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Build Order Controls */
+    .build-panel {
+      display: none;
+      margin-top: 8px;
+    }
+    .build-panel.visible { display: block; }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+    .part-inspector {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .part-inspector .title { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
+    .part-inspector .meta { color: var(--muted); font-size: 11.5px; margin-bottom: 4px; }
+
+    /* Modal for "How It Was Created" */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(28, 27, 24, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #faf8f3;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal h2 { font-size: 20px; margin-bottom: 10px; }
+    .modal h3 { font-size: 14px; margin-top: 14px; margin-bottom: 6px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .modal p, .modal li { font-size: 14px; line-height: 1.6; color: var(--ink); }
+    .modal ul { padding-left: 18px; margin-bottom: 10px; }
+    .modal code { background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+
+    /* Fallback if no WebGL */
+    #fallback {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg);
+      padding: 40px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .story-panel {
+        padding: 14px;
+        max-height: 46vh;
+      }
+      .station-word { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <header class="topbar">
+    <div class="topbar-group">
+      <div class="brand">Memory Palace <span>3D</span></div>
+      <button id="btn-mode-story" class="active">Story Flight (7 Words)</button>
+      <button id="btn-mode-build">Build Order (<span id="part-count-label">56</span> Parts)</button>
+    </div>
+    <div class="topbar-group">
+      <button id="btn-roof">Roof: Lifted</button>
+      <button id="btn-quiz">Quiz Mode: Off</button>
+      <button id="btn-how">How It Was Created</button>
+    </div>
+  </header>
+
+  <aside class="story-panel">
+    <!-- Story Flight UI -->
+    <div id="story-ui">
+      <div class="station-pills" id="station-pills"></div>
+      <div class="station-kicker" id="station-kicker">STATION 1 OF 7 · ENTRY FOYER</div>
+      <div class="station-word" id="station-word">COMPASS</div>
+      <div class="station-item" id="station-item">Brass Compass on the Walnut Console Table</div>
+      <div class="station-story" id="station-story"></div>
+      <div class="chain-preview" id="chain-preview"></div>
+      <div class="story-actions">
+        <button id="btn-play" class="active">▶ Play Story Flight</button>
+        <button id="btn-prev">← Prev</button>
+        <button id="btn-next">Next →</button>
+        <button id="btn-overview" class="secondary">House Overview</button>
+      </div>
+    </div>
+
+    <!-- Build Order UI (SKILL.md) -->
+    <div id="build-ui" class="build-panel">
+      <div class="station-kicker">SKILL.MD · BUILD SCHEDULE</div>
+      <div class="station-word" style="font-size: 20px;">Explode &amp; Rebuild</div>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+        Scrub the timeline or scroll the mouse wheel to watch all <strong id="parts-match-text">56</strong> parts arrive in true build order from <code>parts.json</code>.
+      </p>
+      <div class="slider-row">
+        <span style="font-size: 12px; font-weight: 600;">0%</span>
+        <input type="range" id="build-slider" min="0" max="100" value="100" />
+        <span id="build-pct" style="font-size: 12px; font-weight: 700; min-width: 36px;">100%</span>
+      </div>
+      <div class="story-actions">
+        <button id="btn-animate-build" class="active">Animate Build</button>
+        <button id="btn-explode">Explode Plot</button>
+      </div>
+    </div>
+
+    <div class="part-inspector" id="part-inspector">
+      <div class="title" id="insp-title">Click any 3D object in the house</div>
+      <div class="meta" id="insp-meta">Drag to orbit · Scroll to zoom (or scrub build in Build Mode)</div>
+      <div id="insp-desc">Every wall, beam, table, and memory item is defined in <code>parts.json</code> with millimeter dimensions.</div>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="how-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2>How This Memory Palace Was Created</h2>
+        <button id="btn-close-modal">Close</button>
+      </div>
+      <p>
+        Built using the <code>SKILL.md</code> 3D-house workflow, adapted into an interactive <strong>Method of Loci (Memory Palace)</strong> proof of concept.
+      </p>
+      <h3>1. Millimeter-Accurate Blueprint (<code>parts.json</code>)</h3>
+      <ul>
+        <li>Every structural element (plot, concrete foundation, 5 white oak floor bays, stucco walls, glass windows, timber roof beams, slate roof slopes), interior furniture piece, and the 7 memory items is defined in <code>parts.json</code>.</li>
+        <li>Each entry specifies <code>id</code>, <code>group</code>, <code>buildOrder</code>, <code>material</code>, <code>colorHex</code>, <code>realSizeMm</code>, <code>positionMm</code>, <code>sitsOn</code>, <code>arrivesFrom</code>, and <code>whatItDoes</code>.</li>
+        <li>Count check: <strong>56 entries in <code>parts.json</code> = 56 3D objects in the scene</strong>.</li>
+      </ul>
+      <h3>2. Realistic Materials &amp; Custom 3D Items</h3>
+      <ul>
+        <li>Rendered in <strong>Three.js</strong> with physically-based materials (matte stucco, warm white oak, slate tile, transparent glass, brushed brass, copper, and glowing lantern light).</li>
+        <li>Each of the 7 memory words has a custom multi-part 3D sculpture sitting flush on its furniture anchor, connected by a golden spline flight path inside the house.</li>
+      </ul>
+      <h3>3. Guided Camera Flight &amp; 7-Word Storyline</h3>
+      <ul>
+        <li>A smooth damped camera flight moves through the interior from Station 1 to Station 7 in order: <strong>Compass → Lantern → Telescope → Hourglass → Teapot → Violin → Key</strong>.</li>
+        <li>Toggle <strong>Build Order</strong> to watch the house disassemble and rebuild piece-by-piece in <code>buildOrder</code>, or click any part to inspect its real-world dimensions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="fallback">
+    <h2>WebGL is required for the 3D Memory Palace</h2>
+    <p>Please open this page in a modern browser such as Google Chrome with hardware acceleration enabled.</p>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // Memory Palace 7-Station Storyline Data
+    const STATIONS = [
+      {
+        num: 1,
+        word: "COMPASS",
+        zone: "ENTRY FOYER",
+        item: "Brass Compass on the Walnut Console Table",
+        story: "You step through the oak front door. On the console table, a spinning brass COMPASS snaps its needle sharply toward the west wall—pulling you toward the fireplace.",
+        camPos: [-2.1, 1.85, 3.35],
+        lookAt: [-3.4, 0.92, 2.7]
+      },
+      {
+        num: 2,
+        word: "LANTERN",
+        zone: "FIREPLACE HEARTH",
+        item: "Amber Lantern on the Oak Fireplace Mantel",
+        story: "Following the compass needle, you reach the stone hearth where a warm amber LANTERN glows. Its beam sweeps across the room to illuminate the north window.",
+        camPos: [-2.3, 2.1, -0.9],
+        lookAt: [-4.2, 1.72, -1.5]
+      },
+      {
+        num: 3,
+        word: "TELESCOPE",
+        zone: "NORTH WINDOW NOOK",
+        item: "Brass Telescope by the Panoramic Window",
+        story: "At the window nook, a brass TELESCOPE is aimed back into the room—zooming straight onto the center of the oak dining table.",
+        camPos: [-1.4, 1.8, -1.6],
+        lookAt: [-0.3, 1.1, -2.75]
+      },
+      {
+        num: 4,
+        word: "HOURGLASS",
+        zone: "DINING ROOM",
+        item: "Sand Hourglass on the Solid Oak Dining Table",
+        story: "In the middle of the dining table, a glass HOURGLASS is pouring golden sand. As the final grain drops, a sharp whistle echoes from the kitchen!",
+        camPos: [-0.9, 1.85, 1.5],
+        lookAt: [0.2, 1.05, 0.2]
+      },
+      {
+        num: 5,
+        word: "TEAPOT",
+        zone: "KITCHEN ISLAND",
+        item: "Copper Teapot on the Carrara Marble Island",
+        story: "A copper TEAPOT on the marble island is whistling with steam. Its ribbon of steam curls across the air and vibrates wooden strings in the alcove.",
+        camPos: [1.5, 1.9, -1.2],
+        lookAt: [3.1, 1.15, -2.2]
+      },
+      {
+        num: 6,
+        word: "VIOLIN",
+        zone: "READING ALCOVE",
+        item: "Mahogany Violin by the Tall Bookshelf",
+        story: "Leaning on its stand beside the mahogany bookshelf, a VIOLIN hums a single resonant chord—popping open a secret latch on the study desk.",
+        camPos: [2.2, 1.75, 1.2],
+        lookAt: [3.95, 0.85, 1.4]
+      },
+      {
+        num: 7,
+        word: "KEY",
+        zone: "STUDY DESK",
+        item: "Golden Key on the Writer's Study Desk",
+        story: "Resting on the writer's study desk gleams a heavy golden KEY, locking the entire 7-word sequence into place: Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key.",
+        camPos: [1.1, 1.65, 2.0],
+        lookAt: [1.8, 0.86, 2.9]
+      }
+    ];
+
+    const OVERVIEW_CAM = { pos: [8.5, 8.2, 10.5], target: [0, 1.2, 0] };
+
+    // State
+    let mode = 'story'; // 'story' | 'build'
+    let activeStation = 0;
+    let isPlaying = false;
+    let playTimer = null;
+    let roofLifted = true;
+    let quizMode = false;
+    let buildProgress = 1.0; // 0..1
+    let animatingBuild = false;
+
+    const partMeshes = [];
+    const stationObjects = {};
+    let pathLine = null;
+    let selectedMesh = null;
+
+    // Camera Flight Target
+    const camTargetPos = new THREE.Vector3(...STATIONS[0].camPos);
+    const camTargetLook = new THREE.Vector3(...STATIONS[0].lookAt);
+    let isFlying = true;
+
+    // Init Renderer
+    const wrap = document.getElementById('canvas-wrap');
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      document.getElementById('fallback').style.display = 'block';
+      throw e;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    wrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#efeae1');
+    scene.fog = new THREE.Fog('#efeae1', 18, 42);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.05, 100);
+    camera.position.set(...OVERVIEW_CAM.pos);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.maxPolarAngle = Math.PI / 2 - 0.03;
+    controls.minDistance = 0.6;
+    controls.maxDistance = 24;
+    controls.target.set(...OVERVIEW_CAM.target);
+
+    // Stop auto-flight if user grabs the camera
+    controls.addEventListener('start', () => {
+      isFlying = false;
+      if (isPlaying) stopPlay();
+    });
+
+    // Lighting
+    const hemiLight = new THREE.HemisphereLight('#fff8eb', '#8c8375', 0.85);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight('#fff2dc', 1.6);
+    sunLight.position.set(10, 14, 9);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 1;
+    sunLight.shadow.camera.far = 35;
+    const d = 9;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    // Warm interior fill light
+    const interiorFill = new THREE.PointLight('#ffdfba', 0.9, 14);
+    interiorFill.position.set(0, 2.8, 0);
+    scene.add(interiorFill);
+
+    // Lantern accent light
+    const lanternLight = new THREE.PointLight('#ff9c38', 1.4, 5.5);
+    lanternLight.position.set(-4.2, 1.75, -1.5);
+    scene.add(lanternLight);
+
+    function makeMaterial(part) {
+      const color = new THREE.Color(part.colorHex);
+      if (part.material === 'glass') {
+        return new THREE.MeshPhysicalMaterial({
+          color,
+          transparent: true,
+          opacity: 0.38,
+          roughness: 0.08,
+          metalness: 0.05,
+          reflectivity: 0.9
+        });
+      }
+      if (part.material === 'brass' || part.material === 'copper') {
+        return new THREE.MeshStandardMaterial({
+          color,
+          roughness: 0.28,
+          metalness: 0.85
+        });
+      }
+      if (part.material === 'wood') {
+        return new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.04 });
+      }
+      if (part.material === 'stone' || part.material === 'concrete' || part.material === 'stucco') {
+        return new THREE.MeshStandardMaterial({ color, roughness: 0.88, metalness: 0.02 });
+      }
+      return new THREE.MeshStandardMaterial({ color, roughness: 0.78, metalness: 0.05 });
+    }
+
+    function createCustomMemoryMesh(part, baseMat) {
+      const group = new THREE.Group();
+      const brassMat = new THREE.MeshStandardMaterial({ color: '#d4a843', roughness: 0.25, metalness: 0.88 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: '#2b2622', roughness: 0.5, metalness: 0.2 });
+
+      if (part.shape === 'cylinder' && part.memoryStation === 1) {
+        // Compass
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.05, 28), brassMat);
+        const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.054, 24), new THREE.MeshStandardMaterial({ color: '#f5efe2', roughness: 0.4 }));
+        const needle = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.16, 4), new THREE.MeshStandardMaterial({ color: '#b83227', roughness: 0.3 }));
+        needle.rotation.x = Math.PI / 2;
+        needle.rotation.z = -0.6;
+        needle.position.y = 0.032;
+        group.add(body, dial, needle);
+      } else if (part.shape === 'cylinder' && part.memoryStation === 2) {
+        // Lantern
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.05, 16), darkMat);
+        base.position.y = -0.16;
+        const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 16), new THREE.MeshStandardMaterial({
+          color: '#ffbe55', emissive: '#ff8c1a', emissiveIntensity: 0.85, roughness: 0.2, transparent: true, opacity: 0.85
+        }));
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.1, 16), darkMat);
+        cap.position.y = 0.18;
+        group.add(base, glass, cap);
+      } else if (part.shape === 'telescope') {
+        // Telescope on tripod
+        for (let i = 0; i < 3; i++) {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.012, 1.15, 8), new THREE.MeshStandardMaterial({ color: '#5c3c22', roughness: 0.7 }));
+          const angle = (i * Math.PI * 2) / 3;
+          leg.position.set(Math.cos(angle) * 0.16, -0.14, Math.sin(angle) * 0.16);
+          leg.rotation.z = Math.cos(angle) * 0.24;
+          leg.rotation.x = -Math.sin(angle) * 0.24;
+          group.add(leg);
+        }
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.032, 0.78, 18), brassMat);
+        tube.rotation.x = Math.PI / 2 - 0.18;
+        tube.position.y = 0.45;
+        group.add(tube);
+      } else if (part.shape === 'hourglass') {
+        // Hourglass
+        const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 20), darkMat);
+        bot.position.y = -0.2;
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 20), darkMat);
+        top.position.y = 0.2;
+        const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.18, 18), new THREE.MeshPhysicalMaterial({ color: '#e6d8bd', transparent: true, opacity: 0.65, roughness: 0.1 }));
+        c1.position.y = -0.09;
+        const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.18, 18), new THREE.MeshPhysicalMaterial({ color: '#e6d8bd', transparent: true, opacity: 0.65, roughness: 0.1 }));
+        c2.rotation.x = Math.PI;
+        c2.position.y = 0.09;
+        group.add(bot, top, c1, c2);
+      } else if (part.shape === 'teapot') {
+        // Copper Teapot
+        const pot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 22, 16), baseMat);
+        pot.scale.set(1, 0.82, 1);
+        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), brassMat);
+        lid.position.y = 0.11;
+        const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.028, 0.15, 12), baseMat);
+        spout.position.set(0.12, 0.04, 0);
+        spout.rotation.z = -0.9;
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.014, 10, 20, Math.PI), baseMat);
+        handle.position.set(-0.11, 0.02, 0);
+        handle.rotation.z = Math.PI / 2;
+        group.add(pot, lid, spout, handle);
+      } else if (part.shape === 'violin') {
+        // Mahogany Violin
+        const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.055, 20), baseMat);
+        lower.rotation.x = Math.PI / 2;
+        lower.position.y = -0.14;
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.055, 20), baseMat);
+        upper.rotation.x = Math.PI / 2;
+        upper.position.y = 0.02;
+        const neck = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.34, 0.03), darkMat);
+        neck.position.y = 0.24;
+        group.add(lower, upper, neck);
+      } else if (part.shape === 'key') {
+        // Golden Key
+        const bow = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.018, 12, 24), brassMat);
+        bow.rotation.x = Math.PI / 2;
+        bow.position.x = -0.11;
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.24, 12), brassMat);
+        shaft.rotation.z = Math.PI / 2;
+        shaft.position.x = 0.05;
+        const tooth1 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.016, 0.055), brassMat);
+        tooth1.position.set(0.13, 0, 0.03);
+        const tooth2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.016, 0.04), brassMat);
+        tooth2.position.set(0.09, 0, 0.022);
+        group.add(bow, shaft, tooth1, tooth2);
+      }
+
+      group.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          child.userData.part = part;
+        }
+      });
+      return group;
+    }
+
+    // Load parts.json and build the 3D scene
+    async function initHouse() {
+      const res = await fetch('./parts.json');
+      const parts = await res.json();
+
+      document.getElementById('part-count-label').textContent = parts.length;
+      document.getElementById('parts-match-text').textContent = parts.length;
+
+      const maxOrder = Math.max(...parts.map(p => p.buildOrder));
+      const splinePoints = [];
+
+      for (const part of parts) {
+        const mat = makeMaterial(part);
+        let obj;
+
+        if (part.memoryStation) {
+          obj = createCustomMemoryMesh(part, mat);
+          stationObjects[part.memoryStation] = obj;
+          splinePoints.push(new THREE.Vector3(
+            part.positionMm[0] / 1000,
+            part.positionMm[1] / 1000 + 0.25,
+            part.positionMm[2] / 1000
+          ));
+        } else {
+          const [w, h, d] = part.realSizeMm.map(v => v / 1000);
+          const geo = new THREE.BoxGeometry(w, h, d);
+          obj = new THREE.Mesh(geo, mat);
+          obj.castShadow = part.material !== 'glass' && part.group !== 'site';
+          obj.receiveShadow = true;
+        }
+
+        const targetPos = new THREE.Vector3(
+          part.positionMm[0] / 1000,
+          part.positionMm[1] / 1000,
+          part.positionMm[2] / 1000
+        );
+        const arrivesOffset = new THREE.Vector3(
+          part.arrivesFrom[0] / 1000,
+          part.arrivesFrom[1] / 1000,
+          part.arrivesFrom[2] / 1000
+        );
+
+        obj.position.copy(targetPos);
+        obj.rotation.set(
+          THREE.MathUtils.degToRad(part.rotationDeg[0]),
+          THREE.MathUtils.degToRad(part.rotationDeg[1]),
+          THREE.MathUtils.degToRad(part.rotationDeg[2])
+        );
+
+        obj.userData = {
+          part,
+          targetPos,
+          arrivesOffset,
+          normStart: (part.buildOrder - 1) / maxOrder,
+          normEnd: part.buildOrder / maxOrder
+        };
+
+        scene.add(obj);
+        partMeshes.push(obj);
+      }
+
+      // Golden Memory Path connecting stations 1 -> 7 inside the house
+      if (splinePoints.length === 7) {
+        const curve = new THREE.CatmullRomCurve3(splinePoints, false, 'catmullrom', 0.35);
+        const tubeGeo = new THREE.TubeGeometry(curve, 96, 0.018, 8, false);
+        const tubeMat = new THREE.MeshStandardMaterial({
+          color: '#d4862a',
+          emissive: '#b85c38',
+          emissiveIntensity: 0.45,
+          transparent: true,
+          opacity: 0.72
+        });
+        pathLine = new THREE.Mesh(tubeGeo, tubeMat);
+        scene.add(pathLine);
+      }
+
+      applyRoofVisibility();
+      goToStation(0, true);
+    }
+
+    function applyRoofVisibility() {
+      for (const m of partMeshes) {
+        if (m.userData.part.group === 'roof') {
+          m.visible = !roofLifted;
+        }
+      }
+      document.getElementById('btn-roof').textContent = roofLifted ? 'Roof: Lifted' : 'Roof: Shown';
+    }
+
+    function updateBuildTransforms(progress) {
+      buildProgress = THREE.MathUtils.clamp(progress, 0, 1);
+      document.getElementById('build-slider').value = Math.round(buildProgress * 100);
+      document.getElementById('build-pct').textContent = `${Math.round(buildProgress * 100)}%`;
+
+      if (pathLine) pathLine.visible = buildProgress > 0.96;
+
+      for (const m of partMeshes) {
+        const { targetPos, arrivesOffset, normStart, normEnd, part } = m.userData;
+        if (part.group === 'roof' && roofLifted && mode === 'story') {
+          m.visible = false;
+          continue;
+        }
+        const span = Math.max(0.05, normEnd - normStart + 0.04);
+        const localT = THREE.MathUtils.clamp((buildProgress - normStart) / span, 0, 1);
+        const eased = 1 - Math.pow(1 - localT, 3);
+
+        m.visible = localT > 0.005 && !(part.group === 'roof' && roofLifted);
+        m.position.lerpVectors(
+          targetPos.clone().add(arrivesOffset),
+          targetPos,
+          eased
+        );
+        m.scale.setScalar(0.6 + 0.4 * eased);
+      }
+    }
+
+    // Story UI Rendering
+    const pillsContainer = document.getElementById('station-pills');
+    STATIONS.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'station-pill';
+      btn.textContent = st.num;
+      btn.title = `${st.num}. ${st.word}`;
+      btn.addEventListener('click', () => {
+        stopPlay();
+        goToStation(idx, true);
+      });
+      pillsContainer.appendChild(btn);
+    });
+
+    function goToStation(idx, fly = true) {
+      activeStation = idx;
+      const st = STATIONS[idx];
+
+      document.querySelectorAll('.station-pill').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+
+      document.getElementById('station-kicker').textContent = `STATION ${st.num} OF 7 · ${st.zone}`;
+      const wordEl = document.getElementById('station-word');
+      wordEl.textContent = st.word;
+      wordEl.classList.toggle('hidden-word', quizMode);
+
+      document.getElementById('station-item').textContent = st.item;
+      document.getElementById('station-story').textContent = st.story;
+
+      const chainText = STATIONS.map((s, i) => {
+        const label = quizMode && i > idx ? '••••' : s.word;
+        return i === idx ? `<strong>${i + 1}. ${label}</strong>` : `${i + 1}. ${label}`;
+      }).join(' → ');
+      document.getElementById('chain-preview').innerHTML = chainText;
+
+      if (fly) {
+        camTargetPos.set(...st.camPos);
+        camTargetLook.set(...st.lookAt);
+        isFlying = true;
+      }
+    }
+
+    function startPlay() {
+      isPlaying = true;
+      document.getElementById('btn-play').textContent = '❚❚ Pause Flight';
+      goToStation(activeStation, true);
+      clearInterval(playTimer);
+      playTimer = setInterval(() => {
+        const next = (activeStation + 1) % STATIONS.length;
+        goToStation(next, true);
+      }, 5500);
+    }
+
+    function stopPlay() {
+      isPlaying = false;
+      clearInterval(playTimer);
+      document.getElementById('btn-play').textContent = '▶ Play Story Flight';
+    }
+
+    // Event Listeners
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (isPlaying) stopPlay();
+      else startPlay();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      stopPlay();
+      goToStation((activeStation - 1 + STATIONS.length) % STATIONS.length, true);
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      stopPlay();
+      goToStation((activeStation + 1) % STATIONS.length, true);
+    });
+
+    document.getElementById('btn-overview').addEventListener('click', () => {
+      stopPlay();
+      camTargetPos.set(...OVERVIEW_CAM.pos);
+      camTargetLook.set(...OVERVIEW_CAM.target);
+      isFlying = true;
+    });
+
+    document.getElementById('btn-roof').addEventListener('click', () => {
+      roofLifted = !roofLifted;
+      applyRoofVisibility();
+    });
+
+    document.getElementById('btn-quiz').addEventListener('click', () => {
+      quizMode = !quizMode;
+      document.getElementById('btn-quiz').textContent = quizMode ? 'Quiz Mode: On' : 'Quiz Mode: Off';
+      document.getElementById('btn-quiz').classList.toggle('active', quizMode);
+      goToStation(activeStation, false);
+    });
+
+    document.getElementById('btn-mode-story').addEventListener('click', () => {
+      mode = 'story';
+      document.getElementById('btn-mode-story').classList.add('active');
+      document.getElementById('btn-mode-build').classList.remove('active');
+      document.getElementById('story-ui').style.display = 'block';
+      document.getElementById('build-ui').classList.remove('visible');
+      updateBuildTransforms(1.0);
+      goToStation(activeStation, true);
+    });
+
+    document.getElementById('btn-mode-build').addEventListener('click', () => {
+      mode = 'build';
+      stopPlay();
+      document.getElementById('btn-mode-build').classList.add('active');
+      document.getElementById('btn-mode-story').classList.remove('active');
+      document.getElementById('story-ui').style.display = 'none';
+      document.getElementById('build-ui').classList.add('visible');
+      roofLifted = false;
+      applyRoofVisibility();
+      camTargetPos.set(...OVERVIEW_CAM.pos);
+      camTargetLook.set(...OVERVIEW_CAM.target);
+      isFlying = true;
+    });
+
+    document.getElementById('build-slider').addEventListener('input', (e) => {
+      animatingBuild = false;
+      updateBuildTransforms(Number(e.target.value) / 100);
+    });
+
+    document.getElementById('btn-explode').addEventListener('click', () => {
+      animatingBuild = false;
+      updateBuildTransforms(0.0);
+    });
+
+    document.getElementById('btn-animate-build').addEventListener('click', () => {
+      buildProgress = 0.0;
+      animatingBuild = true;
+    });
+
+    document.getElementById('btn-how').addEventListener('click', () => {
+      document.getElementById('how-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      document.getElementById('how-modal').classList.remove('open');
+    });
+
+    // Click to inspect any part from parts.json
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+
+      const hits = raycaster.intersectObjects(partMeshes, true);
+      if (hits.length > 0) {
+        const hitObj = hits[0].object;
+        const part = hitObj.userData.part;
+        if (part) {
+          document.getElementById('insp-title').textContent = part.name;
+          document.getElementById('insp-meta').textContent =
+            `Group: ${part.group} · Material: ${part.material} · Size: ${part.realSizeMm.join('×')} mm · #${part.buildOrder}`;
+          document.getElementById('insp-desc').textContent = part.whatItDoes;
+
+          if (part.memoryStation && mode === 'story') {
+            stopPlay();
+            goToStation(part.memoryStation - 1, true);
+          }
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      if (isFlying) {
+        camera.position.lerp(camTargetPos, 1 - Math.exp(-3.2 * dt));
+        controls.target.lerp(camTargetLook, 1 - Math.exp(-3.8 * dt));
+        if (camera.position.distanceTo(camTargetPos) < 0.02 && controls.target.distanceTo(camTargetLook) < 0.02) {
+          isFlying = false;
+        }
+      }
+
+      if (animatingBuild) {
+        buildProgress += dt * 0.18;
+        if (buildProgress >= 1.0) {
+          buildProgress = 1.0;
+          animatingBuild = false;
+        }
+        updateBuildTransforms(buildProgress);
+      }
+
+      // Subtle living motion on active memory item
+      const activeObj = stationObjects[activeStation + 1];
+      if (activeObj && buildProgress > 0.96) {
+        activeObj.rotation.y += dt * 0.45;
+      }
+      lanternLight.intensity = 1.25 + Math.sin(elapsed * 4.2) * 0.18;
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    initHouse();
+    animate();
+  </script>
+</body>
+</html>
