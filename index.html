@@ -167,6 +167,67 @@
       flex-wrap: wrap;
     }
 
+    /* Per-Stage Feedback Box */
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .feedback-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+    .feedback-ratings {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .rate-btn {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #faf8f3;
+    }
+    .rate-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .feedback-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+      min-height: 54px;
+      background: #faf8f3;
+      color: var(--ink);
+    }
+    .feedback-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .station-pill.has-fb {
+      box-shadow: inset 0 -3px 0 #2e7d32;
+    }
+
     /* Build Order Controls */
     .build-panel {
       display: none;
@@ -256,6 +317,7 @@
     <div class="topbar-group">
       <button id="btn-roof">Roof: Lifted</button>
       <button id="btn-quiz">Quiz Mode: Off</button>
+      <button id="btn-feedback-summary">Feedback (0/7)</button>
       <button id="btn-how">How It Was Created</button>
     </div>
   </header>
@@ -274,6 +336,19 @@
         <button id="btn-prev">← Prev</button>
         <button id="btn-next">Next →</button>
         <button id="btn-overview" class="secondary">House Overview</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-header">
+          <span id="fb-stage-title">Stage 1 Feedback</span>
+          <span class="feedback-status" id="fb-status">Not rated yet</span>
+        </div>
+        <div class="feedback-ratings">
+          <button class="rate-btn" data-rating="Vivid">🔥 Vivid</button>
+          <button class="rate-btn" data-rating="Clear">👍 Clear</button>
+          <button class="rate-btn" data-rating="Needs Tweak">✏️ Needs Tweak</button>
+        </div>
+        <textarea class="feedback-input" id="fb-note" placeholder="Write your feedback or memory tweak for Stage 1..."></textarea>
       </div>
     </div>
 
@@ -301,6 +376,23 @@
       <div id="insp-desc">Every wall, beam, table, and memory item is defined in <code>parts.json</code> with millimeter dimensions.</div>
     </div>
   </aside>
+
+  <div class="modal-backdrop" id="feedback-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2>Stage-by-Stage Feedback</h2>
+        <button id="btn-close-fb-modal">Close</button>
+      </div>
+      <p style="margin-bottom:12px; color:var(--muted);">
+        Your feedback for each of the 7 Memory Palace stages is saved locally in your browser.
+      </p>
+      <div id="fb-summary-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;"></div>
+      <div class="story-actions">
+        <button id="btn-copy-fb" class="active">Copy Feedback</button>
+        <button id="btn-download-fb">Download JSON</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="how-modal">
     <div class="modal">
@@ -348,14 +440,14 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // Memory Palace 7-Station Storyline Data
+    // Memory Palace 7-Station Creative Storyline ("The House of Seven Echoes")
     const STATIONS = [
       {
         num: 1,
         word: "COMPASS",
         zone: "ENTRY FOYER",
         item: "Brass Compass on the Walnut Console Table",
-        story: "You step through the oak front door. On the console table, a spinning brass COMPASS snaps its needle sharply toward the west wall—pulling you toward the fireplace.",
+        story: "As the heavy oak door clicks shut behind you, the foyer falls silent. On the walnut console table, a trembling brass COMPASS spins wildly—until its crimson needle locks onto the west wall with an audible chime, daring you to follow.",
         camPos: [-2.1, 1.85, 3.35],
         lookAt: [-3.4, 0.92, 2.7]
       },
@@ -364,7 +456,7 @@
         word: "LANTERN",
         zone: "FIREPLACE HEARTH",
         item: "Amber Lantern on the Oak Fireplace Mantel",
-        story: "Following the compass needle, you reach the stone hearth where a warm amber LANTERN glows. Its beam sweeps across the room to illuminate the north window.",
+        story: "Following the compass's pull, you reach the limestone hearth. An amber LANTERN hangs on the oak mantel; as you approach, its flame flares gold and projects a warm beam across the living room straight onto the frosted north glass.",
         camPos: [-2.3, 2.1, -0.9],
         lookAt: [-4.2, 1.72, -1.5]
       },
@@ -373,7 +465,7 @@
         word: "TELESCOPE",
         zone: "NORTH WINDOW NOOK",
         item: "Brass Telescope by the Panoramic Window",
-        story: "At the window nook, a brass TELESCOPE is aimed back into the room—zooming straight onto the center of the oak dining table.",
+        story: "Where the lantern beam lands, a tall brass TELESCOPE stands guard by the panoramic window. Instead of looking out at the stars, its lens is aimed inward—magnifying a tiny shimmer in the very center of the dining table.",
         camPos: [-1.4, 1.8, -1.6],
         lookAt: [-0.3, 1.1, -2.75]
       },
@@ -382,7 +474,7 @@
         word: "HOURGLASS",
         zone: "DINING ROOM",
         item: "Sand Hourglass on the Solid Oak Dining Table",
-        story: "In the middle of the dining table, a glass HOURGLASS is pouring golden sand. As the final grain drops, a sharp whistle echoes from the kitchen!",
+        story: "Through the telescope's eye, you see a crystal HOURGLASS on the solid oak table. Its golden sand races downward; the instant the last grain strikes the glass base, a piercing whistle erupts from the kitchen!",
         camPos: [-0.9, 1.85, 1.5],
         lookAt: [0.2, 1.05, 0.2]
       },
@@ -391,7 +483,7 @@
         word: "TEAPOT",
         zone: "KITCHEN ISLAND",
         item: "Copper Teapot on the Carrara Marble Island",
-        story: "A copper TEAPOT on the marble island is whistling with steam. Its ribbon of steam curls across the air and vibrates wooden strings in the alcove.",
+        story: "On the cool Carrara marble island, a copper TEAPOT trembles and sings. A ribbon of fragrant steam curls upward from its spout, drifting across the room like a silver thread until it brushes against wooden strings.",
         camPos: [1.5, 1.9, -1.2],
         lookAt: [3.1, 1.15, -2.2]
       },
@@ -400,7 +492,7 @@
         word: "VIOLIN",
         zone: "READING ALCOVE",
         item: "Mahogany Violin by the Tall Bookshelf",
-        story: "Leaning on its stand beside the mahogany bookshelf, a VIOLIN hums a single resonant chord—popping open a secret latch on the study desk.",
+        story: "Touched by the teapot's steam, a mahogany VIOLIN beside the tall bookshelf vibrates with a single, deep chord. The low note rattles the floorboards and pops open a hidden brass latch on the study desk.",
         camPos: [2.2, 1.75, 1.2],
         lookAt: [3.95, 0.85, 1.4]
       },
@@ -409,7 +501,7 @@
         word: "KEY",
         zone: "STUDY DESK",
         item: "Golden Key on the Writer's Study Desk",
-        story: "Resting on the writer's study desk gleams a heavy golden KEY, locking the entire 7-word sequence into place: Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key.",
+        story: "Inside the unlatched study desk rests a heavy golden KEY, warm to the touch. Holding it, you look back across the house and see the entire story glowing in order: Compass → Lantern → Telescope → Hourglass → Teapot → Violin → Key.",
         camPos: [1.1, 1.65, 2.0],
         lookAt: [1.8, 0.86, 2.9]
       }
@@ -429,8 +521,34 @@
 
     const partMeshes = [];
     const stationObjects = {};
+    const stationPlaques = {};
     let pathLine = null;
     let selectedMesh = null;
+
+    // Feedback storage
+    const FB_STORAGE_KEY = 'memory_palace_feedback_v1';
+    let feedbackData = {};
+    try {
+      feedbackData = JSON.parse(localStorage.getItem(FB_STORAGE_KEY) || '{}');
+    } catch { feedbackData = {}; }
+
+    function saveFeedback() {
+      localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(feedbackData));
+      updateFeedbackSummaryBadge();
+    }
+
+    function updateFeedbackSummaryBadge() {
+      const count = STATIONS.filter(s => {
+        const fb = feedbackData[s.num];
+        return fb && (fb.rating || (fb.note && fb.note.trim()));
+      }).length;
+      document.getElementById('btn-feedback-summary').textContent = `Feedback (${count}/7)`;
+      document.querySelectorAll('.station-pill').forEach((el, i) => {
+        const fb = feedbackData[i + 1];
+        const has = fb && (fb.rating || (fb.note && fb.note.trim()));
+        el.classList.toggle('has-fb', Boolean(has));
+      });
+    }
 
     // Camera Flight Target
     const camTargetPos = new THREE.Vector3(...STATIONS[0].camPos);
@@ -502,6 +620,82 @@
     const lanternLight = new THREE.PointLight('#ff9c38', 1.4, 5.5);
     lanternLight.position.set(-4.2, 1.75, -1.5);
     scene.add(lanternLight);
+
+    function drawPlaqueCanvas(canvas, station, fb) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Rounded card background
+      ctx.fillStyle = 'rgba(250, 248, 243, 0.94)';
+      ctx.strokeStyle = fb && (fb.rating || fb.note) ? '#2e7d32' : '#b85c38';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(8, 8, w - 16, h - 16, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#b85c38';
+      ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(`STAGE ${station.num} · ${station.zone}`, 28, 44);
+
+      ctx.fillStyle = '#1c1b18';
+      ctx.font = '800 38px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(quizMode ? '••••••' : station.word, 28, 90);
+
+      ctx.fillStyle = fb && (fb.rating || fb.note) ? '#2e7d32' : '#666158';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, sans-serif';
+      const statusTxt = fb && fb.rating
+        ? `✓ Feedback: ${fb.rating}`
+        : '✎ Share your feedback for this stage';
+      ctx.fillText(statusTxt, 28, 126);
+    }
+
+    function createFloatingPlaque(station) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 152;
+      drawPlaqueCanvas(canvas, station, feedbackData[station.num]);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(1.15, 0.34, 1);
+      sprite.userData = { canvas, tex, station };
+      return sprite;
+    }
+
+    function refreshPlaque(stationNum) {
+      const sprite = stationPlaques[stationNum];
+      if (!sprite) return;
+      const { canvas, tex, station } = sprite.userData;
+      drawPlaqueCanvas(canvas, station, feedbackData[stationNum]);
+      tex.needsUpdate = true;
+    }
+
+    function createEntryBanner() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 768;
+      canvas.height = 140;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'rgba(28, 27, 24, 0.88)';
+      ctx.beginPath();
+      ctx.roundRect(6, 6, 756, 128, 20);
+      ctx.fill();
+      ctx.fillStyle = '#f6f4ef';
+      ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('THE HOUSE OF SEVEN ECHOES — MEMORY PALACE', 28, 56);
+      ctx.fillStyle = '#e89b35';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText('Fly Stages 1–7 inside · Leave your feedback at every stop', 28, 98);
+      const tex = new THREE.CanvasTexture(canvas);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(2.2, 0.4, 1);
+      sprite.position.set(-2.6, 2.35, 3.6);
+      scene.add(sprite);
+    }
 
     function makeMaterial(part) {
       const color = new THREE.Color(part.colorHex);
@@ -653,6 +847,15 @@
             part.positionMm[1] / 1000 + 0.25,
             part.positionMm[2] / 1000
           ));
+          const st = STATIONS[part.memoryStation - 1];
+          const plaque = createFloatingPlaque(st);
+          plaque.position.set(
+            part.positionMm[0] / 1000,
+            part.positionMm[1] / 1000 + 0.56,
+            part.positionMm[2] / 1000
+          );
+          scene.add(plaque);
+          stationPlaques[part.memoryStation] = plaque;
         } else {
           const [w, h, d] = part.realSizeMm.map(v => v / 1000);
           const geo = new THREE.BoxGeometry(w, h, d);
@@ -706,7 +909,9 @@
         scene.add(pathLine);
       }
 
+      createEntryBanner();
       applyRoofVisibility();
+      updateFeedbackSummaryBadge();
       goToStation(0, true);
     }
 
@@ -782,6 +987,19 @@
       }).join(' → ');
       document.getElementById('chain-preview').innerHTML = chainText;
 
+      // Render Stage Feedback UI
+      const fb = feedbackData[st.num] || {};
+      document.getElementById('fb-stage-title').textContent = `Stage ${st.num} Feedback (${st.word})`;
+      document.getElementById('fb-status').textContent = fb.rating
+        ? `Saved · ${fb.rating}`
+        : (fb.note && fb.note.trim() ? 'Saved · Note added' : 'Not rated yet');
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.rating === fb.rating);
+      });
+      const noteEl = document.getElementById('fb-note');
+      noteEl.value = fb.note || '';
+      noteEl.placeholder = `Write your feedback or memory tweak for Stage ${st.num} (${st.word})...`;
+
       if (fly) {
         camTargetPos.set(...st.camPos);
         camTargetLook.set(...st.lookAt);
@@ -838,7 +1056,76 @@
       quizMode = !quizMode;
       document.getElementById('btn-quiz').textContent = quizMode ? 'Quiz Mode: On' : 'Quiz Mode: Off';
       document.getElementById('btn-quiz').classList.toggle('active', quizMode);
+      STATIONS.forEach(s => refreshPlaque(s.num));
       goToStation(activeStation, false);
+    });
+
+    // Per-stage feedback listeners
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const stNum = STATIONS[activeStation].num;
+        if (!feedbackData[stNum]) feedbackData[stNum] = {};
+        feedbackData[stNum].rating = btn.dataset.rating;
+        saveFeedback();
+        refreshPlaque(stNum);
+        goToStation(activeStation, false);
+      });
+    });
+
+    document.getElementById('fb-note').addEventListener('input', (e) => {
+      const stNum = STATIONS[activeStation].num;
+      if (!feedbackData[stNum]) feedbackData[stNum] = {};
+      feedbackData[stNum].note = e.target.value;
+      saveFeedback();
+      refreshPlaque(stNum);
+      document.getElementById('fb-status').textContent = feedbackData[stNum].rating
+        ? `Saved · ${feedbackData[stNum].rating}`
+        : (e.target.value.trim() ? 'Saved · Note added' : 'Not rated yet');
+    });
+
+    document.getElementById('btn-feedback-summary').addEventListener('click', () => {
+      const list = document.getElementById('fb-summary-list');
+      list.innerHTML = STATIONS.map(st => {
+        const fb = feedbackData[st.num] || {};
+        const rating = fb.rating ? `<strong>${fb.rating}</strong>` : '<span style="color:#666158">Unrated</span>';
+        const note = fb.note && fb.note.trim() ? fb.note.trim() : '<em>No notes yet</em>';
+        return `<div style="padding:10px 12px; background:#fff; border:1px solid var(--border); border-radius:8px; font-size:13px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong>Stage ${st.num}: ${st.word} (${st.zone})</strong>
+            <span>${rating}</span>
+          </div>
+          <div style="color:var(--muted);">${note}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('feedback-modal').classList.add('open');
+    });
+
+    document.getElementById('btn-close-fb-modal').addEventListener('click', () => {
+      document.getElementById('feedback-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-copy-fb').addEventListener('click', async () => {
+      const text = STATIONS.map(st => {
+        const fb = feedbackData[st.num] || {};
+        return `Stage ${st.num} (${st.word}): [${fb.rating || 'Unrated'}] ${fb.note || ''}`.trim();
+      }).join('\n');
+      await navigator.clipboard.writeText(text);
+      document.getElementById('btn-copy-fb').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('btn-copy-fb').textContent = 'Copy Feedback'; }, 1500);
+    });
+
+    document.getElementById('btn-download-fb').addEventListener('click', () => {
+      const payload = STATIONS.map(st => ({
+        stage: st.num,
+        word: st.word,
+        zone: st.zone,
+        ...(feedbackData[st.num] || { rating: null, note: '' })
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'memory-palace-feedback.json';
+      a.click();
     });
 
     document.getElementById('btn-mode-story').addEventListener('click', () => {
