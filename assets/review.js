@@ -573,4 +573,30 @@
 
   applyTheme(currentTheme);
   renderThemeUI();
+
+  // Global deployment footer (version, last commit link, deployed timestamp)
+  if (!document.getElementById('canvas-wrap')) {
+    const buildInfoUrl = location.pathname.includes('/palaces/seven-objects/methodology/')
+      ? '../../../assets/build-info.json'
+      : (location.pathname.includes('/palaces/seven-objects/') ? '../../assets/build-info.json' : 'assets/build-info.json');
+    const artifactsUrl = location.pathname.includes('/palaces/seven-objects/methodology/')
+      ? '../artifacts.html'
+      : (location.pathname.includes('/palaces/seven-objects/') ? 'artifacts.html' : 'palaces/seven-objects/artifacts.html');
+
+    fetch(buildInfoUrl)
+      .then(r => (r.ok ? r.json() : null))
+      .then(info => {
+        if (!info) return;
+        const footer = document.createElement('footer');
+        footer.id = 'palace-deploy-footer';
+        const shortSha = String(info.commit || 'main').slice(0, 7);
+        const deployed = info.deployedAt ? new Date(info.deployedAt).toLocaleString() : 'Local';
+        footer.innerHTML = `
+          <span>🏷️ Version <strong>v${info.version}</strong> · <a href="${artifactsUrl}">📦 Artifacts</a></span>
+          <span>🔗 Last commit: <a href="${info.commitUrl}" target="_blank" rel="noopener">${shortSha}</a> · 🕒 Deployed: ${deployed}</span>
+        `;
+        document.body.append(footer);
+      })
+      .catch(() => {});
+  }
 })();
