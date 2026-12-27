@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wolf &amp; the Girl · Storyboard</title>
+<style>
+:root{--ink:#172f34;--muted:#53676b;--line:#d6dfdc;--teal:#145c55;--paper:#faf9f5;--rust:#a63f28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{width:min(100% - 5vw,1680px);margin:auto;padding:42px 0}
+header,.tools,.actions,.progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;align-items:flex-end}
+h1{font:normal clamp(2.4rem,5vw,4.9rem)/1 Georgia,serif;letter-spacing:-.045em;margin:8px 0}
+.kicker{color:var(--rust);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+p{margin:0 0 .65em}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,.upload{background:white;border:1px solid #b6c7c2;border-radius:7px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:.88rem}
+button:hover,.upload:hover{background:#e4f0e9}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#0b433e}
+:focus-visible,.upload:focus-within{outline:3px solid #d88035;outline-offset:3px}
+.tools{margin:24px 0 16px;padding-top:17px;border-top:1px solid var(--line);justify-content:space-between;color:var(--muted);font-size:.9rem}
+progress{width:105px;accent-color:var(--teal)}
+table{width:100%;border-spacing:0;table-layout:fixed;background:white;border-radius:12px}
+th,td{text-align:left;vertical-align:top;padding:18px 15px;overflow-wrap:anywhere}
+thead th{position:sticky;top:0;background:var(--ink);color:white;z-index:2;padding-block:13px;font-size:.86rem;letter-spacing:.04em}
+thead th:first-child{border-radius:10px 0 0 0}
+thead th:last-child{border-radius:0 10px 0 0}
+tbody tr:nth-child(even){background:#f0f5f2}
+tbody tr:hover{background:#fff5e5}
+tbody th,td{border-bottom:1px solid var(--line)}
+.word{font:normal clamp(1.16rem,1.48vw,1.65rem)/1.18 Georgia,serif;display:block;margin:8px 0}
+.place,.filename,.helper,output{color:var(--muted);font-weight:400;font-size:.8rem}
+.number{font-size:.71rem;letter-spacing:.1em;color:var(--rust)}
+.scene{font:1.09rem/1.5 Georgia,serif}
+.prompt{font-size:.87rem;line-height:1.55}
+details{margin-top:9px;color:var(--muted)}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+details p{margin:8px 0}
+.frame{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#142b30;border:1px solid #294a49;border-radius:9px}
+.filename{margin:6px 0}
+.upload{display:inline-block;position:relative;overflow:hidden;vertical-align:middle}
+.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.copy{margin-top:10px;color:var(--teal)}
+textarea,select{width:100%;border:1px solid #bdcbc6;border-radius:7px;background:white}
+textarea{resize:vertical;padding:10px;min-height:130px;margin:9px 0 0;font-size:.9rem}
+select[data-state="Approved"]{color:#165d3e;background:#dcf5e5}
+select[data-state="Needs Edit"]{color:#913916;background:#ffead9}
+.print-only{display:none}
+footer{padding-top:18px}
+@media(max-width:1050px){
+main{width:94%;padding-top:24px}
+table,tbody{display:block}
+colgroup{display:none}
+thead{position:sticky;top:0;z-index:3;display:block}
+thead tr{display:flex;background:var(--ink);border-radius:7px}
+thead th{position:static;flex:1;padding:9px 1px;text-align:center;font-size:clamp(.68rem,2.6vw,.85rem)}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:15px 0;border-radius:10px}
+tbody th,td{display:block;border:0;padding:13px}
+tbody th{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.word{display:inline-block;font-size:1.65rem;margin:0 10px}
+td:before{content:attr(data-column);display:block;color:var(--rust);font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+}
+@media(max-width:620px){tbody tr{grid-template-columns:1fr}.place{display:block;margin-top:5px}.actions{margin-top:10px}}
+@page{size:landscape;margin:10mm}
+@media print{
+body{color:#111;background:white;font-size:9pt}
+main{width:100%;padding:0}
+h1{font-size:23pt}.tools{margin:6pt 0;padding:4pt 0}
+button,.actions,.upload,.helper,textarea,select,details,progress,output,footer{display:none!important}
+.print-only{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+table{display:table}colgroup{display:table-column-group}thead{display:table-header-group;position:static}tbody{display:table-row-group}
+thead tr,tbody tr{display:table-row;break-inside:avoid}
+thead th,tbody th,td{display:table-cell;position:static;background:white;color:black;text-align:left;padding:5pt;font-size:9pt;border-bottom:1px solid #aaa}
+td:before{display:none}.word{display:block;font-size:12pt;margin:3pt 0}.scene{font-size:10pt}.prompt{font-size:8pt}.frame{max-height:30mm}.filename,.place{font-size:8pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">Memory palace · Storyboard review</div>
+<h1>The Wolf &amp; the Girl</h1>
+<p>Follow the last light home, from the cottage door to the moonlit study.</p></div>
+<div class="actions"><button id="save" class="primary">Save HTML copy</button><button id="print">Print / Save PDF</button></div>
+</header>
+<div class="tools">
+<div class="progress"><progress id="progress" value="0" max="7" aria-label="Scenes approved"></progress><span id="count"></span></div>
+<span class="helper">Choose a picture in each row. Save an HTML copy to keep your pictures, decisions and notes together.</span>
+</div>
+<table aria-label="Seven scenes from The Wolf and the Girl">
+<colgroup><col style="width:14%"><col style="width:20%"><col style="width:21%"><col style="width:27%"><col style="width:18%"></colgroup>
+<thead><tr><th scope="col">Word</th><th scope="col">Image</th><th scope="col">Story</th><th scope="col">Prompt</th><th scope="col">Feedback</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<footer><output id="message" role="status"></output><p class="helper">Review states record your decisions locally. Copy prompt includes the character and camera directions for that scene.</p></footer>
+</main>
+<!-- EDIT HERE: Replace each "word", "place", "story" and "shot" below.
+     Paste your own relative filename, HTTPS image URL or data URL in "image".
+     For example, "image":"images/compass.png". Leave it empty for the placeholder.
+     The "file" value is the suggested filename shown underneath an empty frame.
+     Keep each id unique. Change the shared "style" once to update every prompt. -->
+<script type="application/json" id="story-data">
+{
+  "style": "Cinematic hand-painted 3D storybook animation, widescreen 16:9, soft gouache textures. The same small girl with brown skin, two black braids, a vermilion wool cape, matching mittens and ochre boots travels beside a charcoal-gray wolf with amber eyes, a white left forepaw and a silver-tipped tail. Keep their proportions and clothing fixed. One oak-beamed cottage at dusk, teal shadows, warm amber practical light and copper highlights. Child-height 35 mm lens, smooth left-to-right tracking, gentle push-in, no cuts, captions or lettering.",
+  "scenes": [
+    {
+      "id": "arrival",
+      "word": "Compass",
+      "place": "Entrance · Walnut console",
+      "file": "01-compass.png",
+      "image": "",
+      "alt": "The girl leans over a brass compass as the wolf touches the console with his white paw.",
+      "story": "The cottage door snaps shut behind the girl and the wolf, trapping the last ray of sunlight inside a brass compass on the walnut console. The wolf taps the glass with his white paw, and the red needle stretches like a glowing finger toward the fireplace.",
+      "shot": "Begin just inside the open oak door, looking down the walnut console. Track right as the door swings shut and the girl catches the last shaft of sun in the compass. Push close to the wolf’s white paw touching the glass. Rack focus along the glowing red needle to an unlit iron lantern on the stone hearth."
+    },
+    {
+      "id": "hearth",
+      "word": "Lantern",
+      "place": "Fireplace · Stone hearth",
+      "file": "02-lantern.png",
+      "image": "",
+      "alt": "At the hearth, the girl holds the compass beside a lantern while the wolf follows a beam of light.",
+      "story": "The girl tips the compass over the lantern on the stone hearth, pouring the sunlight inside like honey. The wolf sneezes, blowing a bright beam across the room and straight into the brass telescope by the north window.",
+      "shot": "Match the previous view of the black iron lantern on pale stone. Glide right into a low three-quarter view as the kneeling girl pours a thread of liquid gold from the compass. The wolf sneezes, his ears bouncing. Follow the amber beam to a brass telescope on a dark wooden tripod beside the north window. End on the lens glowing gold."
+    },
+    {
+      "id": "window",
+      "word": "Telescope",
+      "place": "North window · Tripod",
+      "file": "03-telescope.png",
+      "image": "",
+      "alt": "The girl peers into a brass telescope while the wolf turns its tripod toward the dining table.",
+      "story": "The girl squints through the telescope at the north window while the wolf nudges the tripod around with his nose. A single grain of sand fills the lens like a golden moon, then rolls down into an hourglass on the dining table.",
+      "shot": "Begin on the glowing brass lens beside the diamond-paned north window. Track right around the dark tripod as the wolf nudges it and the girl leans into the eyepiece. Follow the turning barrel toward the oak table. Push through a circular view of one huge golden grain until the walnut-framed hourglass fills the frame."
+    },
+    {
+      "id": "dining",
+      "word": "Hourglass",
+      "place": "Dining room · Oak table",
+      "file": "04-hourglass.png",
+      "image": "",
+      "alt": "The wolf watches the last grain fall as the girl turns a glowing hourglass on the oak table.",
+      "story": "On the oak dining table, the girl flips the hourglass and the wolf presses his nose to the falling sand. The last grain lands with a clang so loud that a copper lid starts dancing on the kitchen island.",
+      "shot": "Pull back from the magnified golden grain to reveal the same walnut-framed hourglass at the center of the oak tabletop. Track right past the girl’s hands turning it, then push in on the wolf’s nose reflected in the lower bulb. As the last grain drops, pan right through the kitchen opening and settle on a bouncing lid above white marble."
+    },
+    {
+      "id": "kitchen",
+      "word": "Teapot",
+      "place": "Kitchen · Marble island",
+      "file": "05-teapot.png",
+      "image": "",
+      "alt": "The girl steadies a copper teapot while the wolf watches steam curl toward the violin beside the bookshelf.",
+      "story": "The girl plants both mittens on the rattling copper teapot while the wolf braces his white paw against the cold marble island. The spout whistles three times, then sends a ribbon of steam curling around the bow of a violin beside the bookshelf.",
+      "shot": "Match the bouncing lid, then widen enough to show the round copper teapot, black handle, right-facing spout, broad white marble edge and sage drawers together. Hold this composition as the girl steadies the lid with her mittens and the wolf plants his white paw. Track one white ribbon of steam to the reading alcove on the right. Keep the copper spout at the left edge as the steam lifts a bow beside a red-brown violin on an oak stand."
+    },
+    {
+      "id": "alcove",
+      "word": "Violin",
+      "place": "Reading alcove · Bookshelf",
+      "file": "06-violin.png",
+      "image": "",
+      "alt": "The girl bows a violin beside the bookshelf as the wolf howls and a golden key jumps from a book.",
+      "story": "Beside the bookshelf, the girl catches the floating bow and plays the teapot’s three whistling notes on the violin. The wolf howls along so loudly that a gold key springs from a book and skitters across the study desk.",
+      "shot": "Start with the steam lifting the bow above the red-brown violin on its oak stand. Track right as the girl lifts the violin to her chin and draws the bow across its strings. The wolf tips his muzzle up to howl. A round-bow gold key tumbles from a green book on the shelf. Follow it through the open arch onto the oak writing desk."
+    },
+    {
+      "id": "study",
+      "word": "Key",
+      "place": "Study · Writing desk",
+      "file": "07-key.png",
+      "image": "",
+      "alt": "The girl turns a gold key in the desk as the wolf watches the trapped sunlight escape.",
+      "story": "The wolf pins the sliding key to the study desk with his white paw and the girl slips it into the drawer lock. She turns it in the desk drawer, releasing the trapped sunlight in a golden rush that swings the cottage door wide open.",
+      "shot": "Follow the same round-bow gold key sliding across the oak desk in the teal moonlit study. The wolf stops it with his white paw and the girl lifts it to the lock. Push in on the key turning in the brass drawer lock, then let the light reveal the open front door across the hall. End with the two friends side by side in the warm glow."
+    }
+  ]
+}
+</script>
+<script>
+const data = JSON.parse(document.getElementById('story-data').textContent);
+const rows = document.getElementById('rows');
+const message = document.getElementById('message');
+const save = document.getElementById('save');
+let pending = 0;
+const placeholder = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270"><rect width="480" height="270" fill="#17383d"/><path d="M0 236 L140 105 230 189 304 130 480 264V270H0Z" fill="#32605e"/><circle cx="310" cy="80" r="29" fill="#ffbb76"/><path d="M0 259 L142 155 236 224 346 180 480 261V270H0Z" fill="#21494a"/><rect x="14" y="14" width="452" height="242" rx="8" fill="none" stroke="#acd0bf" stroke-dasharray="8 8"/></svg>'
+);
+function element(tag, text, className) {
+  const item = document.createElement(tag);
+  if (text) item.textContent = text;
+  if (className) item.className = className;
+  return item;
+}
+function progress() {
+  const total = data.scenes.length;
+  const approved = data.scenes.filter(scene => scene.status === 'Approved').length;
+  document.getElementById('progress').max = total;
+  document.getElementById('progress').value = approved;
+  document.getElementById('count').textContent = approved + ' of ' + total + ' approved';
+}
+function addScene(scene,index) {
+  const row = rows.insertRow();
+  const word = element('th');
+  word.scope = 'row';
+  word.append(element('span',String(index+1).padStart(2,'0'),'number'),element('span',scene.word,'word'),element('div',scene.place,'place'));
+  row.append(word);
+  function cell(title) {
+    const item = row.insertCell();
+    item.dataset.column = title;
+    return item;
+  }
+  const frame = cell('Image');
+  const image = element('img',null,'frame');
+  image.alt = scene.alt;
+  const filename = element('div',scene.file,'filename');
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = placeholder;
+    filename.textContent = 'Image unavailable · ' + scene.file;
+  };
+  image.src = scene.image || placeholder;
+  const upload = element('label','Choose image','upload');
+  const picker = element('input');
+  picker.type = 'file';
+  picker.accept = 'image/png,image/jpeg,image/webp,image/avif';
+  picker.setAttribute('aria-label','Choose image for ' + scene.word);
+  upload.append(picker);
+  frame.append(image,filename,upload);
+  cell('Story').append(element('p',scene.story,'scene'));
+  const prompt = cell('Prompt');
+  const style = element('details');
+  style.append(element('summary','Characters, style & camera'),element('p',data.style));
+  const copy = element('button','Copy prompt','copy');
+  copy.onclick = async () => {
+    const text = data.style + '\n\n' + scene.shot;
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = 'Copied ✓';
+      setTimeout(() => copy.textContent = 'Copy prompt',1800);
+    } catch { window.prompt('Select and copy the complete prompt',text); }
+  };
+  prompt.append(element('p',scene.shot),style,element('p',data.style,'print-only'),copy);
+  prompt.className = 'prompt';
+  const feedback = cell('Feedback');
+  const status = element('select');
+  status.setAttribute('aria-label',scene.word + ' review decision');
+  for (const choice of ['In review','Needs Edit','Approved']) status.append(new Option(choice,choice));
+  status.value = scene.status || 'In review';
+  const notes = element('textarea');
+  notes.setAttribute('aria-label',scene.word + ' feedback');
+  notes.placeholder = 'What should change in the next frame?';
+  notes.value = scene.notes || '';
+  const printed = element('div',null,'print-only');
+  function update() {
+    scene.notes = notes.value;
+    scene.status = status.value;
+    status.dataset.state = scene.status;
+    printed.textContent = scene.status + '\n' + scene.notes;
+    progress();
+  }
+  status.onchange = notes.oninput = update;
+  feedback.append(status,notes,printed);
+  update();
+  picker.onchange = async () => {
+    const file = picker.files[0];
+    if (!file) return;
+    pending++;
+    picker.disabled = save.disabled = true;
+    try {
+      const url = await new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const preview = new Image();
+      preview.src = url;
+      await preview.decode();
+      image.src = scene.image = url;
+      filename.textContent = scene.file = file.name;
+      status.value = 'In review';
+      update();
+    } catch { filename.textContent = 'Could not read this image. Choose another file.'; }
+    finally {
+      picker.value = '';
+      picker.disabled = false;
+      save.disabled = --pending > 0;
+    }
+  };
+}
+data.scenes.forEach(addScene);
+if (location.protocol.startsWith('http')) {
+  const home = element('a','🏘️ All palaces');
+  home.href = '../../index.html';
+  document.querySelector('main').prepend(home);
+}
+document.getElementById('print').onclick = () => window.print();
+save.onclick = () => {
+  const page = document.documentElement.cloneNode(true);
+  page.querySelector('main > a')?.remove();
+  page.querySelector('#rows').replaceChildren();
+  page.querySelector('#story-data').textContent = JSON.stringify(data,null,2).replaceAll('<','\\u003c');
+  page.querySelector('#message').textContent = '';
+  const file = new Blob(['<!doctype html>\n',page.outerHTML],{type:'text/html;charset=utf-8'});
+  const link = element('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'wolf-and-girl-review.html';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),5000);
+  message.textContent = 'Open the downloaded HTML copy to resume this review.';
+};
+</script>
+</body>
+</html>

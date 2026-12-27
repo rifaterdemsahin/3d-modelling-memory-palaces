@@ -8,6 +8,7 @@
     ['🗺️ Architecture', 'architecture'], ['✍️ Script', 'script-feedback'], ['🖼️ Storyboard', 'storyboard-feedback'],
     ['🎬 Video review', 'video-feedback'], ['💰 Costs', 'costs', 'budget pricing Muse'],
     ['📝 Feedback', 'feedback'], ['📦 Artifacts', 'artifacts'], ['🤖 Agent', 'agent'],
+    ['🐺 The Wolf & the Girl', 'wolf-and-girl', 'storyboard'],
     ['🔊 Story', 'story'], ['🎞️ Original storyboard', 'storyboard'], ['📖 Why memory palaces', 'why'],
     ['📐 Storyboard rationale', 'why-storyboard'], ['⏳ Why now', 'why-now']
   ];
