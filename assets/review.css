@@ -97,9 +97,9 @@
 #palace-theme {
   position: fixed;
   z-index: 3001;
-  left: 14px;
-  bottom: 58px;
-  width: min(22rem, calc(100vw - 28px));
+  top: 14px;
+  right: 14px;
+  width: auto;
   color: #fff1de;
   background: #201914;
   border: 1px solid #a88765;
@@ -107,6 +107,9 @@
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
   font: 13.5px/1.4 system-ui, -apple-system, sans-serif;
   text-align: left;
+}
+#palace-theme[open] {
+  width: min(22rem, calc(100vw - 28px));
 }
 #palace-theme summary {
   cursor: pointer;
