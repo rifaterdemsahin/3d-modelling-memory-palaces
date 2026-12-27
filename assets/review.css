@@ -1,0 +1,10 @@
+::highlight(palace-review) { background: #ffd86a; color: #17130a; }
+#palace-review { position: fixed; z-index: 3000; left: 14px; bottom: 14px; width: min(26rem, calc(100vw - 28px)); color: #fff1de; background: #201914; border: 1px solid #a88765; border-radius: 12px; box-shadow: 0 6px 30px #0006; font: 15px/1.45 system-ui; text-align: left; }
+#palace-review summary { cursor: pointer; padding: 10px 14px; color: #ffce8a; }
+#palace-review .review-body { padding: 0 14px 14px; max-height: 65vh; overflow: auto; }
+#palace-review p { margin: 8px 0; color: #fff1de; }
+#palace-review textarea { display: block; width: 100%; box-sizing: border-box; min-height: 5rem; padding: 8px; color: #fff1de; background: #32261e; border: 1px solid #a88765; font: inherit; }
+#palace-review .review-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+#palace-review button { border: 1px solid #a88765; color: #ffdfb0; background: #33271e; border-radius: 5px; padding: 5px 8px; font: inherit; cursor: pointer; }
+#palace-review li { margin: 8px 0; overflow-wrap: anywhere; }
+#palace-review a { color: #ffce8a; }
