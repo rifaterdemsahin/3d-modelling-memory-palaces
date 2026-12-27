@@ -1,7 +1,8 @@
 # [Palace name]
 
 - Slug:
-- Learner and recall goal:
+- Learner and objective:
+- Key results for palace construction, iteration and measured recall:
 - Baseline, date and known weak cue:
 - Practice schedule and advancement rule:
 
@@ -11,7 +12,7 @@
 
 ## Pages and scene files
 
-Create `palaces/<slug>/index.html` for the palace overview. Link to the site directory, architecture, script review, storyboard review, video review, costs, self-learning and stages. Add scene files in the same palace folder if the palace has an interactive route. Keep filenames and beat numbers stable across versions.
+Create `palaces/<slug>/index.html` for the palace overview. Link to the site directory, architecture, script review, storyboard review, video review, costs, objectives, self-learning and stages. Add scene files in the same palace folder if the palace has an interactive route. Keep filenames and beat numbers stable across versions.
 
 ## Approval and budget
 

@@ -5,7 +5,7 @@ description: Build and revise a spatial recall project with a script, paired fra
 
 # Memory palace workflow
 
-1. Create `specs/<slug>.md` from [the palace spec template](../../templates/palace-spec.md). Use the learner's baseline and target. Give each word a fixed physical anchor and a stable beat number.
+1. Create `specs/<slug>.md` from [the palace spec template](../../templates/palace-spec.md). Use the learner's baseline, objective and measurable key results. Give each word a fixed physical anchor and a stable beat number.
 2. Draft a line for every beat and pair its opening and closing storyboard frames. Reuse the room geometry. The closing cue should lead naturally into the next location.
 3. Build the linked pages in `palaces/<slug>/` and add the overview to the site directory. Provide separate feedback on the script, storyboard and video, plus a combined export. Use palace-specific browser storage keys.
 4. Calculate generation costs by attempt and request explicit approval for each batch before calling a provider. Use approved 480p video first. Retest a weak cue with a targeted 480p revision. Consider 1080p only for a specific need and after a separate approval.

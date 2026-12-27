@@ -92,3 +92,5 @@ fly deploy --yes
 - Invite the learner to supply seven unfamiliar technical words after the basic recall target is met.
 
 [Palace overview](../palaces/seven-objects/index.html) · [Project template](../templates/palace-spec.md) · [Production skill](../skills/memory-palace/SKILL.md)
+
+[Objective and key results](../palaces/seven-objects/objectives.html) tracks palace iteration and delayed recall.
