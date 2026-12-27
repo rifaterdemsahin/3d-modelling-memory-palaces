@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🤖 Agent &amp; Harness · Memory Palaces</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
+<script defer src="../../assets/review.js"></script>
+<style>
+:root{color-scheme:dark;--page:#141b24;--ink:#faeee0;--muted:#c6b4a3;--gold:#9be7ff;--page-border:#3b5570}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui}
+main,nav{max-width:1000px;margin:auto;padding:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--gold);border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none;font-size:14px}
+nav a[aria-current="page"]{background:var(--gold);color:#141b24;font-weight:700}
+a{color:var(--gold)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin:.2em 0}
+section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.card{background:#1b2533;border:1px solid var(--page-border);border-radius:10px;padding:15px}
+.arch-diag{background:#0e141d;border:1px solid var(--page-border);border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto}
+.arch-diag svg{width:100%;min-width:640px;height:auto;display:block}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="../../index.html">🏘️ Dashboard</a>
+  <a href="palace.html">🏡 3D Palace</a>
+  <a href="recall-test.html">🧪 Recall Test</a>
+  <a href="self-learning.html">🧠 Self-learning</a>
+  <a href="why-now.html">🚀 Why Now?</a>
+  <a href="artifacts.html">📦 Artifacts</a>
+  <a href="agent.html" aria-current="page">🤖 Agent &amp; Harness</a>
+</nav>
+<main>
+  <header>
+    <small>ANTIGRAVITY AGENT HARNESS · CO-DESIGNING A LEARNING SYSTEM</small>
+    <h1>🤖 Agent &amp; Harness</h1>
+    <p>How this <strong>Google Antigravity</strong> agent harness works, how we are building this 3D Memory Palace together, and why this architecture is uniquely suited for rapid, evidence-driven self-learning.</p>
+  </header>
+
+  <section>
+    <h2>⚙️ 1. The Antigravity Agent Harness</h2>
+    <p>An AI model alone only outputs text. Inside the <strong>Antigravity harness</strong>, the model is connected to real workspace tools, live deployment pipelines, and local platform APIs:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>📁 Workspace &amp; Code Tools</h3>
+        <p>Direct file reading, surgical edits, and creation across HTML, Three.js, JSON (<code>palace.json</code>, <code>parts.json</code>), Python, and Markdown specifications.</p>
+      </div>
+      <div class="card">
+        <h3>🖥️ Terminal, Git &amp; Fly.io Deploy</h3>
+        <p>Runs automated verification (<code>tests/verify_palace.py</code>), commits and pushes to GitHub <code>main</code>, deploys live containers to Fly.io, and verifies HTTP routes.</p>
+      </div>
+      <div class="card">
+        <h3>☁️ Cloud &amp; Secret-Safe Proxies</h3>
+        <p>Provisions Azure Storage containers (<code>memory-palace-screenshots</code>) and server-side proxies (<code>upload_proxy.py</code>) using Fly secrets—never exposing keys in client JS or Git.</p>
+      </div>
+      <div class="card">
+        <h3>🧩 Skills &amp; Conversation API</h3>
+        <p>Loads specialized skills on demand—such as the <code>conversations</code> HTTP+JSON API used to rename this very session to <code>1️⃣ 🧠 Memory Palace Objective-Driven Improvement 🎯</code>.</p>
+      </div>
+    </div>
+
+    <div class="arch-diag" aria-label="Agent Harness and Memory Palace loop diagram">
+      <svg viewBox="0 0 880 96">
+        <defs><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#9be7ff"/></marker></defs>
+        <rect x="10" y="16" width="190" height="62" rx="8" fill="#1b2533" stroke="#3b5570"/><text x="105" y="40" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">🧑 Learner + 🎯 Goal</text><text x="105" y="58" text-anchor="middle" fill="#9be7ff" font-size="11">6/7 baseline → 7/7 mastery</text>
+        <line x1="200" y1="47" x2="230" y2="47" stroke="#9be7ff" stroke-width="2" marker-end="url(#aa)"/>
+        <rect x="235" y="16" width="195" height="62" rx="8" fill="#1b2533" stroke="#9be7ff"/><text x="332" y="40" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">🤖 Antigravity Harness</text><text x="332" y="58" text-anchor="middle" fill="#c6b4a3" font-size="11">Tools · Skills · Subagents</text>
+        <line x1="430" y1="47" x2="460" y2="47" stroke="#9be7ff" stroke-width="2" marker-end="url(#aa)"/>
+        <rect x="465" y="16" width="195" height="62" rx="8" fill="#1b2533" stroke="#3b5570"/><text x="562" y="40" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">🏡 3D Palace + 🧪 Tests</text><text x="562" y="58" text-anchor="middle" fill="#98f59b" font-size="11">Azure · Fly.io · Chrome</text>
+        <line x1="660" y1="47" x2="690" y2="47" stroke="#9be7ff" stroke-width="2" marker-end="url(#aa)"/>
+        <rect x="695" y="16" width="175" height="62" rx="8" fill="#1b2533" stroke="#98f59b"/><text x="782" y="40" text-anchor="middle" fill="#98f59b" font-size="12" font-weight="bold">🖍️ Laser Feedback</text><text x="782" y="58" text-anchor="middle" fill="#c6b4a3" font-size="11">Prompt → New Version 🔄</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>🏗️ 2. How You Are Building This Memory Palace</h2>
+    <ol>
+      <li><strong>Start from real recall evidence:</strong> Your 6/7 shower test identified Beat 5 (Teapot @ White Marble Kitchen Island) as the weak link.</li>
+      <li><strong>Unify the source of truth:</strong> All 7 beats, coordinates, sensory cues, KRs, and cost rates live in <a href="palace.json">palace.json</a> and sync with <a href="parts.json">parts.json</a>.</li>
+      <li><strong>Experience &amp; test without clues:</strong> Practice in 3D + 2D (<a href="palace.html">palace.html</a>), then run blinded spaced tests (<a href="recall-test.html">recall-test.html</a>).</li>
+      <li><strong>Give laser-focused feedback:</strong> Highlight any part or open any artifact modal (<a href="artifacts.html">artifacts.html</a>), attach an Azure-hosted screenshot, and copy a targeted prompt straight back to the agent to ship the next version.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>💡 3. Why This Agent ("Why You?")</h2>
+    <p>Building a personal memory system requires four disciplines at once: <strong>cognitive science</strong> (Method of Loci, dual coding, distinctiveness, spaced retrieval), <strong>3D visualization</strong> (Three.js camera paths, steam particles, 2D floor plans), <strong>full-stack engineering</strong> (state persistence, Azure uploads, Fly.io deployment), and <strong>cost governance</strong> (480p-first, explicit approval gates).</p>
+    <p>Because this agent operates inside a persistent, tool-using harness—and can verify every change live in the same loop—you can go from <em>"I forgot Teapot in the shower"</em> to a deployed, measurable 3D + sensory fix in minutes instead of weeks.</p>
+  </section>
+</main>
+</body>
+</html>
