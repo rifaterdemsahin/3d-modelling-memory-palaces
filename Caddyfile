@@ -1,5 +1,8 @@
 :8080 {
 	root * /srv
+	handle /api/upload-screenshot {
+		reverse_proxy 127.0.0.1:8081
+	}
 	@oldStage {
 		path / /index.html
 		query stage=*

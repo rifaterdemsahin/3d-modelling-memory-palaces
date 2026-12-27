@@ -224,52 +224,17 @@
   }
 
   function buildCodexPrompt(palace, state, selectedReviews) {
-    const metrics = computeMetrics(palace, state);
     const items = selectedReviews?.length ? selectedReviews : getReviews().filter(r => r.status !== 'resolved');
-    const lines = [
-      '# Memory Palace Improvement Prompt (Codex-Ready)',
-      '',
-      '## 1. Objective',
-      palace?.objective || 'Improve unaided sequential recall using the 3D Memory Palace.',
-      '',
-      '## 2. Current Evidence & Weak Anchors',
-      `- Latest Recall Score: ${metrics.latestScore} (Best: ${metrics.bestScore})`,
-      `- Spatial Accuracy: ${metrics.spatialAccuracyPct}%`,
-      `- Delayed 7/7 Attempts: ${metrics.delayedSevenCount}/2 | 7-Day Retention: ${metrics.sevenDayPass ? 'Passed' : 'Pending'}`,
-      `- Weakest Anchors: ${metrics.weakestAnchors.map(w => `Beat ${w.beat} (${w.word} @ ${w.location}, ${w.misses} misses)`).join('; ') || 'None recorded'}`,
-      '',
-      '## 3. Selected Feedback & Requested Changes'
-    ];
-
-    if (!items.length) {
-      lines.push('- No open feedback items selected.');
-    } else {
-      items.forEach((r, idx) => {
-        lines.push(`### Item ${idx + 1}: ${r.title || r.page} [${(r.priority || 'medium').toUpperCase()} · ${r.status || 'open'}]`);
-        if (r.stage) lines.push(`- Beat / Anchor: ${r.stage}`);
-        if (r.category) lines.push(`- Category: ${r.category}`);
-        if (r.timestamp) lines.push(`- Video Timestamp: ${r.timestamp}`);
-        if (r.quote) lines.push(`- Highlighted Content: "${r.quote}"`);
-        lines.push(`- Requested Change: ${r.note || '(no note)'}`);
-        if (r.screenshotName) lines.push(`- Attached Screenshot: ${r.screenshotName}`);
-        lines.push('');
-      });
-    }
-
-    lines.push(
-      '## 4. Affected Files',
-      '- `palaces/seven-objects/palace.json`',
-      '- `palaces/seven-objects/palace.html`',
-      '- `palaces/seven-objects/recall-test.html`',
-      '- `palaces/seven-objects/self-learning.html`',
-      '',
-      '## 5. Acceptance Criteria',
-      '- Preserve existing feedback and single-source consistency in `palace.json`.',
-      '- Verify targeted change improves recall on affected anchor without breaking 7/7 route.',
-      '- Require explicit user approval before any paid image, narration, or video generation.'
-    );
-
-    return lines.join('\n');
+    if (!items.length) return 'No open feedback items selected.';
+    return items.map((r, idx) => {
+      const lines = [`### Change ${idx + 1}: ${r.title || r.page}`];
+      if (r.source) lines.push(`- URL: ${r.source}`);
+      if (r.target) lines.push(`- Target element: ${r.target}`);
+      if (r.quote) lines.push(`- Selected text: "${r.quote}"`);
+      if (r.note) lines.push(`- Requested change: ${r.note}`);
+      if (r.screenshotUrl) lines.push(`- Screenshot: ${r.screenshotUrl}`);
+      return lines.join('\n');
+    }).join('\n\n');
   }
 
   function exportBackup() {

@@ -126,9 +126,10 @@ window.addEventListener('DOMContentLoaded', async () => {
             ${item.version ? `<span class="badge">v${item.version}</span>` : ''}
           </div>
           <strong>${item.title || item.page}</strong>
+          ${item.target ? `<div class="quote">${item.target}</div>` : ''}
           ${item.quote ? `<div class="quote">“${item.quote}”</div>` : ''}
           <p>${item.note || ''}</p>
-          ${item.screenshotDataUrl ? `<img src="${item.screenshotDataUrl}" alt="Screenshot" style="max-width:260px;border-radius:6px;margin-top:8px;display:block">` : ''}
+          ${(item.screenshotUrl || item.screenshotDataUrl) ? `<a href="${item.screenshotUrl || item.screenshotDataUrl}" target="_blank"><img src="${item.screenshotUrl || item.screenshotDataUrl}" alt="Screenshot" style="max-width:260px;border-radius:6px;margin-top:8px;display:block"></a>` : ''}
         `;
         const actions = document.createElement('div');
         actions.className = 'controls';

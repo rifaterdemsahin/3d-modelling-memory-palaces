@@ -1,7 +1,6 @@
 (() => {
   const key = 'memory-palace-review-v1';
   const page = location.pathname.replace(/\/index\.html$/, '/');
-  const stageParam = new URLSearchParams(location.search).get('stage');
   const source = location.href;
   let records = [];
   let savedLocally = true;
@@ -12,87 +11,162 @@
     savedLocally = false;
   }
 
+  const hubHref = location.pathname.includes('/palaces/seven-objects/methodology/')
+    ? '../feedback.html'
+    : (location.pathname.includes('/palaces/seven-objects/') ? 'feedback.html' : 'palaces/seven-objects/feedback.html');
+
   const panel = document.createElement('details');
   panel.id = 'palace-review';
   panel.innerHTML = `
-    <summary><span>🖍️ Highlight & Feedback</span><span id="review-count" class="badge">0</span></summary>
+    <summary><span>🖍️ Feedback</span><span id="review-count" class="badge">0</span></summary>
     <div class="review-body">
-      <p style="font-size:12.5px;opacity:.9">Select page text to quote it, or log page, beat, storyboard, video, or 3D location feedback.</p>
-      <p id="review-quote" hidden style="font-style:italic;background:#2d2219;padding:6px 8px;border-radius:6px;border-left:3px solid #ffce8a"></p>
-      <button type="button" id="review-clear" hidden>Clear selection</button>
-      <div class="review-grid">
-        <label>Scope / Category
-          <select id="review-category">
-            <option value="page">Page-level</option>
-            <option value="object">Object / Beat</option>
-            <option value="storyboard">Storyboard frame</option>
-            <option value="video">Video timestamp</option>
-            <option value="3d-location">3D location</option>
-          </select>
-        </label>
-        <label>Beat (1–7)
-          <select id="review-stage">
-            <option value="">All / General</option>
-            <option value="1">1 · Compass (Foyer)</option>
-            <option value="2">2 · Lantern (Fireplace)</option>
-            <option value="3">3 · Telescope (Window)</option>
-            <option value="4">4 · Hourglass (Dining)</option>
-            <option value="5">5 · Teapot (Kitchen)</option>
-            <option value="6">6 · Violin (Alcove)</option>
-            <option value="7">7 · Key (Study)</option>
-          </select>
-        </label>
-        <label>Priority
-          <select id="review-priority">
-            <option value="high">High (Recall impact)</option>
-            <option value="medium" selected>Medium</option>
-            <option value="low">Low</option>
-          </select>
-        </label>
-        <label>Video Timestamp (opt)
-          <input id="review-timestamp" type="text" placeholder="e.g. 00:24" />
-        </label>
+      <div class="review-actions" style="margin-top:4px">
+        <button type="button" id="review-pick">🎯 Pick part</button>
+        <span style="font-size:11.5px;color:#d8c3ab">or highlight text on page</span>
       </div>
-      <label for="review-note">What should change?
-        <textarea id="review-note" placeholder="Describe the issue, hypothesis, or requested change."></textarea>
-      </label>
-      <label style="font-size:12px">Screenshot attachment (optional)
-        <input id="review-screenshot" type="file" accept="image/*" style="margin-top:4px;font-size:12px" />
-      </label>
+      <div id="review-target-box" class="review-target" hidden>
+        <span id="review-quote"></span>
+        <button type="button" id="review-clear" title="Clear target" style="padding:2px 6px">×</button>
+      </div>
+      <textarea id="review-note" placeholder="What should change on this part? (Paste screenshot with ⌘V)"></textarea>
+      <div class="review-actions" style="justify-content:space-between">
+        <label style="font-size:11.5px;color:#d8c3ab;cursor:pointer">
+          📎 Screenshot <input id="review-screenshot" type="file" accept="image/*" hidden>
+        </label>
+        <span id="review-shot-status" style="font-size:11.5px;color:#ffd86a"></span>
+      </div>
       <div class="review-actions">
         <button type="button" id="review-save" class="primary">Save</button>
-        <button type="button" id="review-prompt">Copy improvement prompt</button>
-        <button type="button" id="review-copy">Copy all</button>
-        <button type="button" id="review-export">Backup JSON</button>
+        <button type="button" id="review-prompt">Copy prompt</button>
+        <a href="${hubHref}" style="font-size:12px;margin-left:auto">View all →</a>
       </div>
-      <p id="review-status" role="status" style="font-size:12.5px;color:#ffd86a"></p>
-      <p style="font-size:12px"><a href="${location.pathname.includes('/palaces/seven-objects/methodology/') ? '../feedback.html' : (location.pathname.includes('/palaces/seven-objects/') ? 'feedback.html' : 'palaces/seven-objects/feedback.html')}">Open centralized feedback hub →</a></p>
-      <ul id="review-list" aria-label="Saved feedback" style="list-style:none;padding:0"></ul>
+      <p id="review-status" role="status" style="font-size:12px;color:#ffd86a"></p>
+      <ul id="review-list" aria-label="Saved feedback" style="list-style:none;padding:0;margin:0"></ul>
     </div>`;
   document.body.append(panel);
 
   const ui = id => panel.querySelector('#review-' + id);
   const status = ui('status');
-  if (stageParam) ui('stage').value = stageParam;
-  let selected = null;
-  let screenshotData = null;
+  const shotStatus = ui('shot-status');
+  let selected = null;       // { quote, offset }
+  let pickedElement = null;  // string descriptor
+  let screenshotUrl = null;  // Azure Blob URL or fallback dataUrl
+  let screenshotName = null;
+  let picking = false;
+
+  function showTarget(text) {
+    ui('quote').textContent = text;
+    ui('target-box').hidden = false;
+  }
+
+  function clearTarget() {
+    selected = null;
+    pickedElement = null;
+    ui('target-box').hidden = true;
+    ui('quote').textContent = '';
+  }
+  ui('clear').onclick = clearTarget;
+
+  // Element picker for laser-focused targeting
+  function describeElement(el) {
+    const tag = el.tagName.toLowerCase();
+    const id = el.id ? '#' + el.id : '';
+    const txt = (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    return `<${tag}${id}>${txt ? ' "' + txt + '"' : ''}`;
+  }
+
+  let hoveredEl = null;
+  function onPickMove(e) {
+    if (!picking) return;
+    if (panel.contains(e.target)) return;
+    if (hoveredEl) hoveredEl.classList.remove('palace-pick-hover');
+    hoveredEl = e.target;
+    hoveredEl.classList.add('palace-pick-hover');
+  }
+  function onPickClick(e) {
+    if (!picking) return;
+    if (panel.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (hoveredEl) hoveredEl.classList.remove('palace-pick-hover');
+    picking = false;
+    ui('pick').textContent = '🎯 Pick part';
+    document.removeEventListener('mousemove', onPickMove, true);
+    document.removeEventListener('click', onPickClick, true);
+    pickedElement = describeElement(e.target);
+    selected = null;
+    showTarget('Target: ' + pickedElement);
+    panel.open = true;
+    ui('note').focus();
+  }
+
+  ui('pick').onclick = () => {
+    picking = !picking;
+    ui('pick').textContent = picking ? 'Cancel pick' : '🎯 Pick part';
+    if (picking) {
+      document.addEventListener('mousemove', onPickMove, true);
+      document.addEventListener('click', onPickClick, true);
+      status.textContent = 'Click any element on the page to target it.';
+    } else {
+      if (hoveredEl) hoveredEl.classList.remove('palace-pick-hover');
+      document.removeEventListener('mousemove', onPickMove, true);
+      document.removeEventListener('click', onPickClick, true);
+      status.textContent = '';
+    }
+  };
+
+  // Upload image to Azure Storage via /api/upload-screenshot
+  async function uploadScreenshot(file) {
+    shotStatus.textContent = 'Uploading to Azure...';
+    screenshotName = file.name || 'screenshot.png';
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+    try {
+      const res = await fetch('/api/upload-screenshot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename: screenshotName,
+          contentType: file.type || 'image/png',
+          dataBase64: dataUrl
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      screenshotUrl = json.url;
+      shotStatus.innerHTML = `<a href="${screenshotUrl}" target="_blank">Azure screenshot ✓</a>`;
+    } catch {
+      screenshotUrl = dataUrl;
+      shotStatus.textContent = 'Saved locally (Azure proxy unavailable here)';
+    }
+  }
 
   ui('screenshot').addEventListener('change', e => {
     const file = e.target.files?.[0];
-    if (!file) { screenshotData = null; return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      screenshotData = { name: file.name, dataUrl: reader.result };
-      status.textContent = 'Screenshot attached: ' + file.name;
-    };
-    reader.readAsDataURL(file);
+    if (file) uploadScreenshot(file);
+  });
+
+  ui('note').addEventListener('paste', e => {
+    const items = e.clipboardData?.items || [];
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) uploadScreenshot(file);
+        break;
+      }
+    }
   });
 
   function pageText() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
-        return parent?.closest('script, style, textarea, #palace-review')
+        return parent?.closest('script, style, textarea, #palace-review, #palace-theme')
           ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -117,20 +191,12 @@
     if (!selection?.rangeCount || selection.isCollapsed) return;
     const range = selection.getRangeAt(0);
     if (panel.contains(range.commonAncestorContainer)) return;
-    const quote = range.toString();
-    if (!quote.trim()) return;
+    const quote = selection.toString().trim();
+    if (!quote) return;
     selected = { quote, offset: offsetFor(pageText(), range, quote) };
-    ui('quote').textContent = '“' + quote + '”';
-    ui('quote').hidden = false;
-    ui('clear').hidden = false;
+    pickedElement = null;
+    showTarget('“' + quote + '”');
   });
-
-  function clearSelection() {
-    selected = null;
-    ui('quote').hidden = true;
-    ui('clear').hidden = true;
-  }
-  ui('clear').onclick = clearSelection;
 
   function locationOf(data, quote, previousOffset) {
     if (previousOffset >= 0 && data.text.startsWith(quote, previousOffset)) return previousOffset;
@@ -138,34 +204,58 @@
     return first >= 0 && data.text.indexOf(quote, first + 1) < 0 ? first : -1;
   }
 
+  function formatFocusedPrompt(item) {
+    const lines = [`Page: ${item.source || location.href}`];
+    if (item.target) lines.push(`Target element: ${item.target}`);
+    if (item.quote) lines.push(`Selected text: "${item.quote}"`);
+    if (item.note) lines.push(`Requested change: ${item.note}`);
+    if (item.screenshotUrl) lines.push(`Screenshot: ${item.screenshotUrl}`);
+    return lines.join('\n');
+  }
+
   function render() {
     const current = records.filter(record => record.page === page);
-    ui('count').textContent = String(records.length);
+    ui('count').textContent = String(current.length);
     ui('list').replaceChildren();
     for (const record of current) {
       const item = document.createElement('li');
-      const meta = document.createElement('div');
-      meta.style.marginBottom = '4px';
-      meta.innerHTML = `<span class="badge">${record.priority || 'medium'}</span><span class="badge">${record.status || 'open'}</span>` +
-        (record.stage ? `<span class="badge">Beat ${record.stage}</span>` : '') +
-        (record.category ? `<span class="badge">${record.category}</span>` : '');
-      item.append(meta);
-      const quote = record.quote ? '“' + record.quote + '” — ' : '';
+      const targetStr = record.quote ? `“${record.quote}”` : (record.target ? record.target : '');
+      if (targetStr) {
+        const t = document.createElement('div');
+        t.style.color = '#ffce8a';
+        t.style.marginBottom = '3px';
+        t.textContent = targetStr;
+        item.append(t);
+      }
       const txt = document.createElement('div');
-      txt.textContent = quote + record.note;
+      txt.textContent = record.note || '';
       item.append(txt);
+
+      if (record.screenshotUrl) {
+        const link = document.createElement('a');
+        link.href = record.screenshotUrl;
+        link.target = '_blank';
+        link.textContent = record.screenshotUrl.startsWith('http') ? '🖼 Azure screenshot' : '🖼 Local screenshot';
+        link.style.display = 'inline-block';
+        link.style.marginTop = '4px';
+        item.append(link);
+      }
 
       const controls = document.createElement('div');
       controls.style.marginTop = '6px';
       controls.style.display = 'flex';
       controls.style.gap = '6px';
 
-      const toggleStatus = document.createElement('button');
-      toggleStatus.type = 'button';
-      toggleStatus.textContent = record.status === 'resolved' ? 'Reopen' : 'Mark resolved';
-      toggleStatus.onclick = () => {
-        record.status = record.status === 'resolved' ? 'open' : 'resolved';
-        persist('Status updated.');
+      const copyOne = document.createElement('button');
+      copyOne.type = 'button';
+      copyOne.textContent = 'Copy prompt';
+      copyOne.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(formatFocusedPrompt(record));
+          status.textContent = 'Focused prompt copied.';
+        } catch {
+          status.textContent = 'Clipboard unavailable.';
+        }
       };
 
       const remove = document.createElement('button');
@@ -173,9 +263,9 @@
       remove.textContent = 'Remove';
       remove.onclick = () => {
         records = records.filter(other => other.id !== record.id);
-        persist('Feedback removed.');
+        persist('Removed.');
       };
-      controls.append(toggleStatus, remove);
+      controls.append(copyOne, remove);
       item.append(controls);
       ui('list').append(item);
     }
@@ -211,14 +301,14 @@
     } catch {
       savedLocally = false;
     }
-    status.textContent = savedLocally ? message : message + ' Browser storage unavailable. Export before leaving.';
+    status.textContent = savedLocally ? message : message + ' Storage unavailable.';
     render();
   }
 
   ui('save').onclick = () => {
     const note = ui('note').value.trim();
-    if (!note && !selected) {
-      status.textContent = 'Select text or write a note first.';
+    if (!note && !selected && !pickedElement && !screenshotUrl) {
+      status.textContent = 'Select text, pick a part, or write what should change.';
       return;
     }
     records.push({
@@ -226,78 +316,49 @@
       page,
       source,
       title: document.title,
-      stage: ui('stage').value || null,
-      category: ui('category').value,
-      priority: ui('priority').value,
-      status: 'open',
-      timestamp: ui('timestamp').value.trim() || null,
-      version: '2.0.0',
-      note,
+      target: pickedElement || null,
       quote: selected?.quote || '',
       offset: selected?.offset ?? -1,
-      screenshotName: screenshotData?.name || null,
-      screenshotDataUrl: screenshotData?.dataUrl || null,
+      note,
+      screenshotName: screenshotName || null,
+      screenshotUrl: screenshotUrl || null,
+      status: 'open',
       createdAt: new Date().toISOString()
     });
     ui('note').value = '';
-    ui('timestamp').value = '';
     ui('screenshot').value = '';
-    screenshotData = null;
-    clearSelection();
+    screenshotUrl = null;
+    screenshotName = null;
+    shotStatus.textContent = '';
+    clearTarget();
     window.getSelection()?.removeAllRanges();
-    persist('Feedback saved.');
+    persist('Saved.');
   };
 
-  function packet() {
-    return ['Memory Palace revision feedback', ...records.map(record => [
-      record.title,
-      record.source,
-      record.stage ? 'Beat ' + record.stage : '',
-      record.category ? 'Category: ' + record.category : '',
-      record.priority ? 'Priority: ' + record.priority : '',
-      record.status ? 'Status: ' + record.status : '',
-      record.timestamp ? 'Timestamp: ' + record.timestamp : '',
-      record.quote ? 'Selected text: ' + record.quote : '',
-      record.note ? 'Requested change: ' + record.note : ''
-    ].filter(Boolean).join('\n'))].join('\n\n');
-  }
-
   ui('prompt').onclick = async () => {
-    let promptText = packet();
-    if (window.PalaceStore) {
-      const palace = await window.PalaceStore.loadPalace();
-      const state = window.PalaceStore.getState(palace);
-      promptText = window.PalaceStore.buildCodexPrompt(palace, state, records.filter(r => r.status !== 'resolved'));
+    const current = records.filter(r => r.page === page && r.status !== 'resolved');
+    const draftNote = ui('note').value.trim();
+    let promptText = '';
+    if (draftNote || selected || pickedElement || screenshotUrl) {
+      promptText = formatFocusedPrompt({
+        source,
+        target: pickedElement,
+        quote: selected?.quote || '',
+        note: draftNote,
+        screenshotUrl
+      });
+    } else if (current.length) {
+      promptText = current.map(formatFocusedPrompt).join('\n\n---\n\n');
+    } else {
+      status.textContent = 'Select a part or write a change first.';
+      return;
     }
     try {
       await navigator.clipboard.writeText(promptText);
-      status.textContent = 'Codex improvement prompt copied!';
+      status.textContent = 'Laser-focused prompt copied!';
     } catch {
-      status.textContent = 'Clipboard unavailable. Use centralized feedback hub to copy.';
+      status.textContent = 'Clipboard unavailable.';
     }
-  };
-
-  ui('copy').onclick = async () => {
-    if (!records.length) { status.textContent = 'Save feedback before copying.'; return; }
-    try {
-      await navigator.clipboard.writeText(packet());
-      status.textContent = 'Copied all feedback.';
-    } catch {
-      status.textContent = 'Clipboard unavailable. Download backup instead.';
-    }
-  };
-
-  ui('export').onclick = () => {
-    const json = window.PalaceStore
-      ? window.PalaceStore.exportBackup()
-      : JSON.stringify({ reviews: records }, null, 2);
-    const url = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'memory-palace-backup.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = 'Full JSON backup downloaded.';
   };
 
   window.addEventListener('storage', event => {
