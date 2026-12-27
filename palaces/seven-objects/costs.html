@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Costs · Semblance</title><link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
 <script defer src="../../assets/review.js"></script>
 <style>
 :root{color-scheme:dark;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffc681}
@@ -62,6 +63,7 @@ function update() {
   result.textContent = "Estimated narration $" + voice.toFixed(6) +
     " · Images $" + images.toFixed(2) + " · Video draft $" + draft.toFixed(2) +
     " · Optional 1080p $" + final.toFixed(2) + " · Total provider charges $" + total.toFixed(2) +
+    " · Cost/word (at 7/7) $" + (total / 7).toFixed(3) +
     " · Practice " + (number("sessions") * number("minutes")) + " minutes";
 }
 form.addEventListener("input", update);

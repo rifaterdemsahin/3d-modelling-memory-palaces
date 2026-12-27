@@ -1,28 +1,154 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🧠 Self-learning · Semblance</title><link rel="stylesheet" href="../../assets/review.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧠 Self-Learning Loop · Seven Objects</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
 <script defer src="../../assets/review.js"></script>
 <style>
-:root{color-scheme:dark;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffc681}
-*{box-sizing:border-box}body{margin:0;background:#161311;color:var(--ink);font:16px/1.55 system-ui}
-main,nav{max-width:1050px;margin:auto;padding:24px}nav{display:flex;gap:18px;flex-wrap:wrap}
-a{color:var(--gold)}h1,h2,h3{line-height:1.12}h1{font:clamp(3rem,8vw,6rem)/1 Georgia;margin:.2em 0}h2{font:2rem Georgia}header{padding:28px 0 38px}
-small,.muted,figcaption{color:var(--muted)}article,section{border-top:1px solid #584335;margin:25px 0;padding:20px 0}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-figure{margin:0}.frame{overflow:hidden;height:145px;position:relative;background:linear-gradient(125deg,var(--wall),#171314 85%);border:1px solid #765640;border-radius:10px;isolation:isolate}
-.frame:before{content:'';position:absolute;inset:73% -12% -25%;background:repeating-linear-gradient(96deg,#624534 0 2px,#3d2a23 2px 54px);transform:perspective(130px) rotateX(34deg);z-index:-1}
-.prop{position:absolute;left:32%;top:48%;transform:translate(-50%,-50%);font-size:55px;filter:drop-shadow(0 5px 5px #100a07)}.pedestal{position:absolute;left:13%;width:39%;height:15%;top:67%;background:var(--surface);border-radius:10px 5px 2px 2px;z-index:-1}
-.frame b{position:absolute;left:10px;top:8px;font-size:.8rem}.cue{position:absolute;right:8%;bottom:22%;text-align:right;color:#ffda9e;font-size:.75rem;max-width:45%}.cue span{display:block;font-size:1.35rem}figcaption{padding-top:8px}
-textarea{width:100%;min-height:92px;background:#211a16;color:inherit;border:1px solid #94765e;border-radius:6px;padding:10px;font:inherit}button{background:#ffcb89;border:0;border-radius:5px;padding:9px 14px;color:#21170d;font:inherit;cursor:pointer}details{padding:10px 0}summary{cursor:pointer;color:var(--gold)}@media(max-width:530px){.pairs{grid-template-columns:1fr}}
+:root{color-scheme:dark;--page:#172039;--ink:#faeee0;--muted:#c6b4a3;--gold:#adc8ff;--page-border:#4b648a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui}
+main,nav{max-width:1050px;margin:auto;padding:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--gold);border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}
+nav a[aria-current="page"]{background:var(--gold);color:#172039;font-weight:700}
+a{color:var(--gold)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin:.2em 0}
+section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
+.loop-card{background:#1d2948;border:1px solid var(--page-border);border-radius:12px;padding:18px;margin:14px 0}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.step-item{background:#141d34;border:1px solid var(--page-border);border-radius:8px;padding:12px}
+.step-item small{color:var(--gold);font-weight:700;display:block;margin-bottom:4px}
+label{display:grid;gap:5px;font-size:14px;margin:8px 0}
+input,select,textarea{background:#141d34;color:var(--ink);border:1px solid var(--page-border);border-radius:7px;padding:8px 10px;font:inherit}
+button{background:var(--gold);color:#172039;border:0;border-radius:7px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#233156;color:var(--ink);border:1px solid var(--page-border)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--page-border);margin-right:6px}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="../../index.html">🏘️ Dashboard</a>
+  <a href="index.html">🏠 Overview</a>
+  <a href="palace.html">🏡 3D Palace</a>
+  <a href="recall-test.html">🧪 Recall Test</a>
+  <a href="self-learning.html" aria-current="page">🧠 Self-learning</a>
+  <a href="feedback.html">🖍️ Feedback Hub</a>
+  <a href="architecture.html">🗺️ Workflow</a>
+  <a href="costs.html">💰 Costs</a>
+</nav>
+<main>
+  <header>
+    <small>11-STEP EVIDENCE-DRIVEN ITERATION</small>
+    <h1>🧠 Self-Learning Feedback Loop</h1>
+    <p>When a word is forgotten, trace the failure to its spatial anchor, form a cognitive hypothesis, approve one targeted fix, and measure whether the revision improves retention.</p>
+  </header>
 
-:root{--page:#172039;--gold:#adc8ff;--page-border:#4b648a}
-body{background:var(--page)}nav{gap:8px}nav a{border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}nav a[aria-current="page"]{background:var(--gold);color:#201811;font-weight:700}
-article,section{border-color:var(--page-border)}button{background:var(--gold)}.frame{border-color:var(--page-border)}
-</style><nav aria-label="Pages"><a href="../../index.html">🏘️ All palaces</a><a href="index.html">🏠 Semblance</a><a href="architecture.html">🗺️ Architecture</a><a href="script-feedback.html">✍️ Script feedback</a><a href="storyboard-feedback.html">🖼️ Storyboard feedback</a><a href="video-feedback.html">🎬 Video feedback</a><a href="costs.html">💰 Costs</a><a href="self-learning.html" aria-current="page">🧠 Self-learning</a><a href="stages.html">🪜 Stages</a><a href="objectives.html">🎯 Objectives</a></nav><main><header><small>3D MEMORY PALACE</small><h1>🧠 Self-learning</h1></header>
-<p>My shower recall baseline was <strong>6/7</strong>. I used the story and partly used the locations. I skipped the kitchen-island cue and missed teapot.</p>
-<section><h2>🔁 How I improve</h2><ol>
-<li>Walk the route and point out each physical anchor. Name the location before the object.</li>
-<li>Practice with the approved 480p cut. Close the movie and write all seven objects in order from memory. Check the answer key only after recording the attempt.</li>
-<li>Record the delay, cut version, score and skipped anchor. When a word is missing, identify what I saw or pictured immediately before the gap.</li>
-<li>Give feedback on the affected script line, frame pair or shot. Explain what cue I want to change and how I’ll test it next time.</li>
-<li>Before every generation or regeneration batch, review the planned changes, model, output count, cost cap and recall test. Send explicit approval in chat for that batch.</li>
-<li>Repeat after 10 minutes, one day and three days. Count a delayed attempt only when I finish without replaying first.</li>
-</ol><p><a href="video-feedback.html">📝 Record recall and video feedback</a> · <a href="architecture.html#approval">✅ Review the approval gate</a> · <a href="stages.html">🪜 Track learning stages</a></p></section>
-<section><h2>🎯 When I move on</h2><p>Advance after two delayed attempts with all seven original words in order. If 480p meets the target, I keep using that cut. A 1080p version needs a specific reason and separate approval. Then I’ll attach seven technical words that are new to me and build a second route. The technical vocabulary stage is pending.</p></section></main></html>
+  <section>
+    <h2>Active & Historical Failure-to-Revision Loops</h2>
+    <div id="loops-container"></div>
+  </section>
+
+  <section>
+    <h2>Log a New Failure Analysis Loop</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <label>Affected Beat
+        <select id="new-beat">
+          <option value="1">1 · Compass (Foyer)</option>
+          <option value="2">2 · Lantern (Fireplace)</option>
+          <option value="3">3 · Telescope (North Window)</option>
+          <option value="4">4 · Hourglass (Oak Dining Table)</option>
+          <option value="5" selected>5 · Teapot (Marble Kitchen Island)</option>
+          <option value="6">6 · Violin (Reading Alcove)</option>
+          <option value="7">7 · Key (Study Desk)</option>
+        </select>
+      </label>
+      <label>Estimated Revision Cost (USD)
+        <input id="new-cost" type="number" step="0.01" min="0" value="0.53">
+      </label>
+    </div>
+    <label>1–2. Circumstances of Failure
+      <textarea id="new-circ" placeholder="When and how was the word forgotten?"></textarea>
+    </label>
+    <label>3. Cognitive Hypothesis
+      <textarea id="new-hyp" placeholder="Why did this anchor fail? (e.g., low distinctiveness, story-only chaining, weak threshold)"></textarea>
+    </label>
+    <label>4. One Targeted Improvement
+      <textarea id="new-fix" placeholder="Single concrete change to 3D cue, script, storyboard, or 480p beat"></textarea>
+    </label>
+    <button id="btn-add-loop">➕ Create Revision Loop (Requires Approval)</button>
+  </section>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const palace = await window.PalaceStore.loadPalace();
+  const container = document.getElementById('loops-container');
+
+  function render() {
+    const state = window.PalaceStore.getState(palace);
+    container.replaceChildren();
+    for (const loop of state.selfLearningLoops) {
+      const card = document.createElement('div');
+      card.className = 'loop-card';
+      card.innerHTML = `
+        <div>
+          <span class="badge">Beat ${loop.beat}: ${loop.word}</span>
+          <span class="badge">${loop.anchor}</span>
+          <span class="badge">v${loop.beforeVersion} → v${loop.afterVersion}</span>
+          <span class="badge">Approval: ${loop.approvalStatus}</span>
+        </div>
+        <div class="step-grid">
+          <div class="step-item"><small>1–2. CIRCUMSTANCES</small>${loop.circumstances}</div>
+          <div class="step-item"><small>3. HYPOTHESIS</small>${loop.hypothesis}</div>
+          <div class="step-item"><small>4. TARGETED IMPROVEMENT</small>${loop.recommendedFix}</div>
+          <div class="step-item"><small>5–6. PROPOSED COST & APPROVAL</small>Estimated: $${Number(loop.estimatedCostUsd || 0).toFixed(2)} USD<br>Status: <strong>${loop.approvalStatus}</strong></div>
+          <div class="step-item"><small>7–9. VERSIONING & RETEST</small>Preserved: v${loop.beforeVersion}<br>Next test: ${loop.retestScheduledFor || '10m delayed'}</div>
+          <div class="step-item"><small>10–11. COMPARISON & LESSON</small>${loop.lessonLearned || 'Pending retest comparison.'}</div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-approve">${loop.approvalStatus === 'approved' ? '✅ Approved' : '✅ Approve Targeted Revision'}</button>
+          <a href="recall-test.html" style="padding:9px 14px;border:1px solid var(--page-border);border-radius:7px;text-decoration:none">🧪 Run Retest</a>
+        </div>
+      `;
+      card.querySelector('.btn-approve').onclick = () => {
+        loop.approvalStatus = 'approved';
+        loop.approvedAt = new Date().toISOString();
+        window.PalaceStore.saveState(state);
+        render();
+      };
+      container.append(card);
+    }
+  }
+
+  document.getElementById('btn-add-loop').onclick = () => {
+    const beatNum = Number(document.getElementById('new-beat').value);
+    const beat = palace.beats.find(b => b.beat === beatNum);
+    const state = window.PalaceStore.getState(palace);
+    state.selfLearningLoops.unshift({
+      id: 'loop-' + Date.now(),
+      beat: beatNum,
+      word: beat.word,
+      anchor: beat.location,
+      circumstances: document.getElementById('new-circ').value.trim() || 'Logged failure',
+      hypothesis: document.getElementById('new-hyp').value.trim() || 'Needs stronger spatial anchor',
+      recommendedFix: document.getElementById('new-fix').value.trim() || 'Targeted Beat ' + beatNum + ' revision',
+      estimatedCostUsd: Number(document.getElementById('new-cost').value || 0),
+      approvalStatus: 'pending_approval',
+      beforeVersion: '2.0.0',
+      afterVersion: '2.1.0',
+      retestScheduledFor: '10 minutes after revision',
+      lessonLearned: 'Pending retest'
+    });
+    window.PalaceStore.saveState(state);
+    render();
+  };
+
+  render();
+});
+</script>
+</body>
+</html>

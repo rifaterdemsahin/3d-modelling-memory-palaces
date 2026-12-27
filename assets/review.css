@@ -1,10 +1,89 @@
 ::highlight(palace-review) { background: #ffd86a; color: #17130a; }
-#palace-review { position: fixed; z-index: 3000; left: 14px; bottom: 14px; width: min(26rem, calc(100vw - 28px)); color: #fff1de; background: #201914; border: 1px solid #a88765; border-radius: 12px; box-shadow: 0 6px 30px #0006; font: 15px/1.45 system-ui; text-align: left; }
-#palace-review summary { cursor: pointer; padding: 10px 14px; color: #ffce8a; }
-#palace-review .review-body { padding: 0 14px 14px; max-height: 65vh; overflow: auto; }
+#palace-review {
+  position: fixed;
+  z-index: 3000;
+  left: 14px;
+  bottom: 14px;
+  width: min(28rem, calc(100vw - 28px));
+  color: #fff1de;
+  background: #201914;
+  border: 1px solid #a88765;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+  font: 14px/1.45 system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+#palace-review summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  color: #ffce8a;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#palace-review .review-body {
+  padding: 0 14px 14px;
+  max-height: 70vh;
+  overflow: auto;
+}
 #palace-review p { margin: 8px 0; color: #fff1de; }
-#palace-review textarea { display: block; width: 100%; box-sizing: border-box; min-height: 5rem; padding: 8px; color: #fff1de; background: #32261e; border: 1px solid #a88765; font: inherit; }
-#palace-review .review-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-#palace-review button { border: 1px solid #a88765; color: #ffdfb0; background: #33271e; border-radius: 5px; padding: 5px 8px; font: inherit; cursor: pointer; }
-#palace-review li { margin: 8px 0; overflow-wrap: anywhere; }
+#palace-review label { display: block; font-size: 12px; color: #d8c3ab; margin-top: 8px; }
+#palace-review textarea,
+#palace-review select,
+#palace-review input[type="text"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  color: #fff1de;
+  background: #32261e;
+  border: 1px solid #a88765;
+  border-radius: 6px;
+  font: inherit;
+  margin-top: 3px;
+}
+#palace-review textarea { min-height: 4.5rem; }
+#palace-review .review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#palace-review .review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+#palace-review button {
+  border: 1px solid #a88765;
+  color: #ffdfb0;
+  background: #33271e;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+#palace-review button.primary {
+  background: #ffce8a;
+  color: #1f160d;
+  font-weight: 700;
+}
+#palace-review li {
+  margin: 8px 0;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(168, 135, 101, 0.35);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#palace-review .badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  border: 1px solid #a88765;
+  margin-right: 4px;
+}
 #palace-review a { color: #ffce8a; }

@@ -336,6 +336,41 @@
       }
       .station-word { font-size: 21px; }
     }
+    .floorplan-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 58px;
+      z-index: 25;
+      width: 260px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .floorplan-dock.collapsed svg { display: none; }
+    .floorplan-dock svg { width: 100%; height: auto; display: block; margin-top: 6px; border-radius: 8px; background: #141c23; border: 1px solid rgba(255,255,255,0.08); }
+    .fp-station { cursor: pointer; }
+    .fp-station:hover circle { stroke: #ffd86a; stroke-width: 2.5; }
+    .practice-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .practice-bar select {
+      background: rgba(255,255,255,0.08);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font: inherit;
+      font-size: 12px;
+    }
 
 :root{--accent:#9ddced;--bg:#121e27}body{background-color:#121e27}
 </style>
@@ -344,6 +379,44 @@
 </head>
 <body>
   <a href="index.html" style="position:fixed;bottom:16px;right:16px;z-index:1000;background:#241b16;color:#ffc681;padding:8px 12px;border-radius:8px">🏠 Semblance review</a>
+  <div class="floorplan-dock" id="floorplan-dock">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:11.5px;letter-spacing:0.04em;color:#ffd86a">🗺️ 2D FLOOR PLAN (10m × 8m)</strong>
+      <button id="btn-toggle-fp" class="collapse-btn" title="Toggle 2D Floor Plan">▾</button>
+    </div>
+    <svg id="floorplan-svg" viewBox="-520 -420 1040 840" aria-label="2D House Floor Plan">
+      <!-- House Outer Walls (10000mm x 8000mm -> -500..500 x -400..400) -->
+      <rect x="-500" y="-400" width="1000" height="800" fill="#1b242c" stroke="#6d8294" stroke-width="10"/>
+      <!-- Room zone labels -->
+      <text x="-380" y="340" fill="#8fa3b3" font-size="26">1. Foyer</text>
+      <text x="-460" y="-220" fill="#8fa3b3" font-size="26">2. Hearth</text>
+      <text x="-130" y="-340" fill="#8fa3b3" font-size="26">3. N. Window</text>
+      <text x="-60" y="85" fill="#8fa3b3" font-size="26">4. Dining</text>
+      <text x="190" y="-300" fill="#90e4bf" font-size="28" font-weight="bold">5. Kitchen Island</text>
+      <text x="240" y="210" fill="#8fa3b3" font-size="26">6. Alcove</text>
+      <text x="100" y="360" fill="#8fa3b3" font-size="26">7. Study</text>
+      <!-- Furniture footprints -->
+      <rect x="-380" y="240" width="80" height="60" fill="#5b3d28" rx="4"/>
+      <rect x="-470" y="-200" width="90" height="100" fill="#6b5c4d" rx="4"/>
+      <rect x="-100" y="-360" width="140" height="45" fill="#5b4534" rx="4"/>
+      <rect x="-50" y="-40" width="140" height="120" fill="#7a5131" rx="6"/>
+      <rect x="240" y="-270" width="140" height="100" fill="#e6e1d8" stroke="#6f8772" stroke-width="6" rx="8"/>
+      <rect x="420" y="70" width="50" height="140" fill="#5b3222" rx="4"/>
+      <rect x="110" y="250" width="140" height="80" fill="#6e4a2e" rx="4"/>
+      <!-- Route path -->
+      <polyline points="-340,270 -420,-150 -30,-275 20,20 310,-220 395,140 180,290" fill="none" stroke="#ffcb89" stroke-width="5" stroke-dasharray="10 8" opacity="0.65"/>
+      <!-- Station dots -->
+      <g class="fp-station" data-idx="0"><circle cx="-340" cy="270" r="24" fill="#2c3e50" stroke="#9ddced" stroke-width="4"/><text x="-340" y="278" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">1</text></g>
+      <g class="fp-station" data-idx="1"><circle cx="-420" cy="-150" r="24" fill="#2c3e50" stroke="#9ddced" stroke-width="4"/><text x="-420" y="-142" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">2</text></g>
+      <g class="fp-station" data-idx="2"><circle cx="-30" cy="-275" r="24" fill="#2c3e50" stroke="#9ddced" stroke-width="4"/><text x="-30" y="-267" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">3</text></g>
+      <g class="fp-station" data-idx="3"><circle cx="20" cy="20" r="24" fill="#2c3e50" stroke="#9ddced" stroke-width="4"/><text x="20" y="28" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">4</text></g>
+      <g class="fp-station" data-idx="4"><circle cx="310" cy="-220" r="28" fill="#59321b" stroke="#ffd86a" stroke-width="5"/><text x="310" y="-212" text-anchor="middle" fill="#ffd86a" font-size="26" font-weight="bold">5</text></g>
+      <g class="fp-station" data-idx="5"><circle cx="395" cy="140" r="24" fill="#2c3e50" stroke="#9ddced" stroke-width="4"/><text x="395" y="148" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">6</text></g>
+      <g class="fp-station" data-idx="6"><circle cx="180" cy="290" r="24" fill="#2c3e50" stroke="#9ddced" stroke-width="4"/><text x="180" y="298" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">7</text></g>
+      <!-- Live Camera Marker -->
+      <circle id="fp-cam" cx="-185" cy="365" r="16" fill="#ff5e5e" stroke="#fff" stroke-width="4"/>
+    </svg>
+  </div>
   <div id="canvas-wrap"></div>
 
   <header class="topbar" id="topbar">
@@ -358,6 +431,9 @@
       <button id="btn-zoom-out" title="Zoom Out (-)">−</button>
       <button id="btn-roof">Roof: Lifted</button>
       <button id="btn-quiz">Quiz Mode: Off</button>
+      <button id="btn-narrative">Route: Spatial v2.0</button>
+      <button id="btn-whistle" title="Toggle local Web Audio whistle cue at Beat 5">🫖 Whistle: On</button>
+      <a href="recall-test.html" class="pill" style="text-decoration:none;background:#ffd86a;color:#17130a;font-weight:700;">🧪 Recall Test</a>
       <button id="btn-feedback-summary">Feedback (0/7)</button>
       <button id="btn-copy-all-top">📋 Copy All Feedback</button>
       <button id="btn-tts-settings">⚙️ Voice / TTS</button>
@@ -380,6 +456,19 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span style="font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.06em;">STORY &amp; NAVIGATION</span>
           <button id="btn-collapse-story" class="collapse-btn" title="Collapse Story">▾</button>
+        </div>
+        <div class="practice-bar">
+          <label for="practice-mode" style="font-size:11px;color:var(--muted);font-weight:700">MODE:</label>
+          <select id="practice-mode">
+            <option value="guided">Guided Walkthrough</option>
+            <option value="independent">Independent (WASD)</option>
+            <option value="location-only">Location-Only Practice</option>
+            <option value="object-hidden">Object-Hidden Recall</option>
+            <option value="forward">Forward Recall (1→7)</option>
+            <option value="reverse">Reverse Recall (7→1)</option>
+            <option value="random">Random-Location Recall</option>
+          </select>
+          <button id="btn-reveal-object" style="display:none;padding:4px 8px;font-size:11px">👁 Reveal Object</button>
         </div>
         <div class="station-pills" id="station-pills"></div>
       <div class="station-kicker" id="station-kicker">STATION 1 OF 7 · ENTRY FOYER</div>
@@ -559,72 +648,93 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // Memory Palace 7-Station Extreme Storyline ("The Little Girl & The Hungry Wolf")
+    // Memory Palace 7-Station Routes (v2.0 Spatial Route default, v1.0 Wolf Story preserved)
     const STATIONS = [
       {
         num: 1,
         word: "COMPASS",
-        zone: "ENTRY FOYER",
-        item: "Little Girl Fleeing Wolf with Brass Compass",
-        story: "A little girl sprints into the foyer running away from a hungry wolf lunging right behind her—clutching a spinning brass COMPASS to find a way out.",
+        zone: "ENTRY FOYER · WALNUT CONSOLE",
+        item: "Brass Compass on the Walnut Console Table",
+        story: "On the foyer console, the brass compass spins and snaps its needle directly toward the limestone fireplace.",
+        wolfItem: "Little Girl Fleeing Wolf with Brass Compass",
+        wolfStory: "A little girl sprints into the foyer running away from a hungry wolf lunging right behind her—clutching a spinning brass COMPASS to find a way out.",
         camPos: [-1.85, 1.85, 3.65],
         lookAt: [-3.3, 0.95, 2.85]
       },
       {
         num: 2,
         word: "LANTERN",
-        zone: "FIREPLACE HEARTH",
-        item: "Amber Lantern Inside the Wolf's Mouth",
-        story: "Swallowed into sudden darkness inside the wolf's mouth, she grabs the amber LANTERN on the hearth and sparks it ablaze to see through the jaws.",
+        zone: "FIREPLACE HEARTH · OAK MANTEL",
+        item: "Amber Lantern on the Oak Fireplace Mantel",
+        story: "On the mantel, the amber lantern flares alight and casts a golden beam straight onto the north window tripod.",
+        wolfItem: "Amber Lantern Inside the Wolf's Mouth",
+        wolfStory: "Swallowed into sudden darkness inside the wolf's mouth, she grabs the amber LANTERN on the hearth and sparks it ablaze to see through the jaws.",
         camPos: [-2.2, 2.05, -0.85],
         lookAt: [-4.2, 1.72, -1.5]
       },
       {
         num: 3,
         word: "TELESCOPE",
-        zone: "NORTH WINDOW NOOK",
-        item: "Brass Telescope Aimed Into the Wolf's Stomach",
-        story: "Then she uses the brass TELESCOPE to look straight down inside the dark cavern of the wolf's stomach.",
+        zone: "NORTH WINDOW NOOK · TRIPOD",
+        item: "Brass Telescope at the North Window Nook",
+        story: "At the north window, the brass telescope tilts downward and aims its sightline dead-center onto the oak dining table.",
+        wolfItem: "Brass Telescope Aimed Into the Wolf's Stomach",
+        wolfStory: "Then she uses the brass TELESCOPE to look straight down inside the dark cavern of the wolf's stomach.",
         camPos: [-1.4, 1.8, -1.6],
         lookAt: [-0.3, 0.95, -2.55]
       },
       {
         num: 4,
         word: "HOURGLASS",
-        zone: "DINING ROOM",
-        item: "Sand Hourglass on the Solid Oak Dining Table",
-        story: "Peering down, she sees the giant HOURGLASS on the oak table draining fast—and understands her time will soon be up.",
+        zone: "DINING ROOM · SOLID OAK TABLE",
+        item: "Crystal Hourglass on the Solid Oak Dining Table",
+        story: "On the oak dining table, the last grain of the hourglass falls—just as a sharp kettle whistle erupts from the white marble kitchen island.",
+        wolfItem: "Sand Hourglass on the Solid Oak Dining Table",
+        wolfStory: "Peering down, she sees the giant HOURGLASS on the oak table draining fast—and understands her time will soon be up.",
         camPos: [-0.9, 1.85, 1.5],
         lookAt: [0.2, 1.05, 0.2]
       },
       {
         num: 5,
         word: "TEAPOT",
-        zone: "KITCHEN ISLAND",
-        item: "Copper Teapot & Tea on the Marble Island",
-        story: "Knowing her time is almost up, she calmly sets her copper TEAPOT with tea on the marble island, letting hot steam rise.",
+        zone: "KITCHEN · WHITE MARBLE ISLAND",
+        item: "Whistling Copper Teapot on the White Carrara Marble Island",
+        story: "On the bright white Carrara marble kitchen island, the hammered copper teapot whistles loudly and sends a thick ribbon of white steam curling toward the mahogany bookshelf.",
+        wolfItem: "Copper Teapot & Tea on the Marble Island",
+        wolfStory: "Knowing her time is almost up, she calmly sets her copper TEAPOT with tea on the marble island, letting hot steam rise.",
         camPos: [1.5, 1.9, -1.2],
         lookAt: [3.15, 1.15, -2.2]
       },
       {
         num: 6,
         word: "VIOLIN",
-        zone: "READING ALCOVE",
-        item: "Mahogany Violin with Sound Waves",
-        story: "A piercing VIOLIN sound erupts beside the bookshelf—so loud and resonant that it makes the wolf's stomach heave and vomit!",
+        zone: "READING ALCOVE · MAHOGANY BOOKSHELF",
+        item: "Mahogany Violin with Golden Acoustic Ripples",
+        story: "Beside the tall mahogany bookshelf, the violin resonates with golden sound ripples that rattle the study desk drawer open.",
+        wolfItem: "Mahogany Violin with Sound Waves",
+        wolfStory: "A piercing VIOLIN sound erupts beside the bookshelf—so loud and resonant that it makes the wolf's stomach heave and vomit!",
         camPos: [2.2, 1.75, 1.2],
         lookAt: [3.95, 0.85, 1.4]
       },
       {
         num: 7,
         word: "KEY",
-        zone: "STUDY DESK",
-        item: "Golden Survival Key on the Study Desk",
-        story: "Thrown free onto the study desk, she grabs the gleaming golden KEY—the key for her survival, sealing all 7 words: Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key.",
+        zone: "STUDY CORNER · WRITER'S OAK DESK",
+        item: "Golden Skeleton Key on the Writer's Oak Study Desk",
+        story: "In the study desk drawer, the heavy golden key rises and gleams on the oak desk, sealing all 7 anchors: Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key.",
+        wolfItem: "Golden Survival Key on the Study Desk",
+        wolfStory: "Thrown free onto the study desk, she grabs the gleaming golden KEY—the key for her survival, sealing all 7 words: Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key.",
         camPos: [1.1, 1.65, 2.0],
         lookAt: [1.8, 0.86, 2.9]
       }
     ];
+
+    let narrativeVersion = 'v2'; // 'v2' (spatial) | 'v1' (wolf)
+    let practiceMode = 'guided'; // guided | independent | location-only | object-hidden | forward | reverse | random
+    let objectRevealed = false;
+    let whistleEnabled = true;
+    const wolfPropsGroup = new THREE.Group();
+    const steamParticles = [];
 
     const OVERVIEW_CAM = { pos: [8.5, 8.2, 10.5], target: [0, 1.2, 0] };
 
@@ -957,7 +1067,9 @@
       girl.add(cloak, head);
       girl.position.set(-3.0, 0.04, 2.95);
       girl.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
-      scene.add(girl);
+      wolfPropsGroup.visible = (narrativeVersion === 'v1');
+      scene.add(wolfPropsGroup);
+      wolfPropsGroup.add(girl);
 
       const wolf = new THREE.Group();
       const furMat = new THREE.MeshStandardMaterial({ color: '#2b2927', roughness: 0.9 });
@@ -975,7 +1087,7 @@
       wolf.position.set(-3.55, 0.04, 3.45);
       wolf.rotation.y = -0.45;
       wolf.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
-      scene.add(wolf);
+      wolfPropsGroup.add(wolf);
 
       // Stage 2: Wolf Jaws framing the Amber Lantern on the Mantel
       const jaws = new THREE.Group();
@@ -995,7 +1107,7 @@
         jaws.add(tTop, tBot);
       }
       jaws.position.set(-4.2, 1.71, -1.5);
-      scene.add(jaws);
+      wolfPropsGroup.add(jaws);
 
       // Stage 3: Dark Wolf Stomach Vortex below Telescope
       const stomach = new THREE.Mesh(
@@ -1004,7 +1116,16 @@
       );
       stomach.rotation.x = Math.PI / 2;
       stomach.position.set(-0.3, 0.08, -2.15);
-      scene.add(stomach);
+      wolfPropsGroup.add(stomach);
+
+      // Stage 5: Rising Steam Plume from Copper Teapot curling toward Reading Alcove Bookshelf
+      const steamMat = new THREE.MeshStandardMaterial({ color: '#f4f8ff', transparent: true, opacity: 0.45, roughness: 1 });
+      for (let i = 0; i < 14; i++) {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.045 + (i % 3) * 0.015, 10, 10), steamMat.clone());
+        puff.userData = { phase: i / 14 };
+        scene.add(puff);
+        steamParticles.push(puff);
+      }
 
       // Stage 5: White Porcelain Teacup & Saucer beside Copper Teapot
       const cupMat = new THREE.MeshStandardMaterial({ color: '#f7f4ee', roughness: 0.2 });
@@ -1172,9 +1293,44 @@
       pillsContainer.appendChild(btn);
     });
 
+    function playWhistleCue() {
+      if (!whistleEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1180, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1560, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.68);
+      } catch {}
+    }
+
+    function applyPracticeVisibility() {
+      const hideProps = (practiceMode === 'location-only') || (practiceMode === 'object-hidden' && !objectRevealed);
+      for (const [num, obj] of Object.entries(stationObjects)) {
+        obj.visible = !hideProps;
+      }
+      for (const [num, plaque] of Object.entries(stationPlaques)) {
+        plaque.visible = (practiceMode !== 'location-only');
+      }
+      document.getElementById('btn-reveal-object').style.display =
+        (practiceMode === 'object-hidden' || practiceMode === 'location-only') ? 'inline-block' : 'none';
+    }
+
     function goToStation(idx, fly = true) {
       activeStation = idx;
+      objectRevealed = false;
       const st = STATIONS[idx];
+      const hideWord = quizMode || practiceMode === 'location-only' || (practiceMode === 'object-hidden' && !objectRevealed);
 
       document.querySelectorAll('.station-pill').forEach((el, i) => {
         el.classList.toggle('active', i === idx);
@@ -1182,17 +1338,27 @@
 
       document.getElementById('station-kicker').textContent = `STATION ${st.num} OF 7 · ${st.zone}`;
       const wordEl = document.getElementById('station-word');
-      wordEl.textContent = st.word;
-      wordEl.classList.toggle('hidden-word', quizMode);
+      wordEl.textContent = hideWord ? '••••••' : st.word;
+      wordEl.classList.toggle('hidden-word', hideWord);
 
-      document.getElementById('station-item').textContent = st.item;
-      document.getElementById('station-story').textContent = st.story;
+      const useWolf = narrativeVersion === 'v1';
+      document.getElementById('station-item').textContent = hideWord ? `Anchor: ${st.zone}` : (useWolf ? st.wolfItem : st.item);
+      document.getElementById('station-story').textContent = hideWord ? 'Picture the physical anchor first, then retrieve the object from memory.' : (useWolf ? st.wolfStory : st.story);
 
       const chainText = STATIONS.map((s, i) => {
-        const label = quizMode && i > idx ? '••••' : s.word;
+        const label = (hideWord && i >= idx) || (quizMode && i > idx) ? '••••' : s.word;
         return i === idx ? `<strong>${i + 1}. ${label}</strong>` : `${i + 1}. ${label}`;
       }).join(' → ');
       document.getElementById('chain-preview').innerHTML = chainText;
+
+      applyPracticeVisibility();
+      if (st.num === 5 && fly) playWhistleCue();
+
+      // Highlight 2D floor plan active station
+      document.querySelectorAll('.fp-station circle').forEach((c, i) => {
+        c.setAttribute('fill', i === idx ? '#ffcb89' : (i === 4 ? '#59321b' : '#2c3e50'));
+        c.setAttribute('stroke', i === idx ? '#ffffff' : (i === 4 ? '#ffd86a' : '#9ddced'));
+      });
 
       // Render Stage Feedback UI
       const fb = feedbackData[st.num] || {};
@@ -1428,6 +1594,55 @@
       document.getElementById('key-openrouter').value = keys.openrouter || '';
       document.getElementById('key-deepinfra').value = keys.deepinfra || '';
       document.getElementById('tts-modal').classList.add('open');
+    });
+
+    // Practice modes, Narrative v2/v1, Whistle, and 2D Floor Plan handlers
+    document.getElementById('practice-mode').addEventListener('change', e => {
+      practiceMode = e.target.value;
+      stopPlay();
+      if (practiceMode === 'reverse') {
+        goToStation(6, true);
+      } else if (practiceMode === 'random') {
+        goToStation(Math.floor(Math.random() * 7), true);
+      } else {
+        goToStation(activeStation, practiceMode !== 'independent');
+      }
+    });
+
+    document.getElementById('btn-reveal-object').addEventListener('click', () => {
+      objectRevealed = true;
+      const st = STATIONS[activeStation];
+      document.getElementById('station-word').textContent = st.word;
+      document.getElementById('station-word').classList.remove('hidden-word');
+      document.getElementById('station-item').textContent = narrativeVersion === 'v1' ? st.wolfItem : st.item;
+      document.getElementById('station-story').textContent = narrativeVersion === 'v1' ? st.wolfStory : st.story;
+      for (const obj of Object.values(stationObjects)) obj.visible = true;
+      for (const p of Object.values(stationPlaques)) p.visible = true;
+    });
+
+    document.getElementById('btn-narrative').addEventListener('click', () => {
+      narrativeVersion = narrativeVersion === 'v2' ? 'v1' : 'v2';
+      wolfPropsGroup.visible = (narrativeVersion === 'v1');
+      document.getElementById('btn-narrative').textContent = narrativeVersion === 'v2' ? 'Route: Spatial v2.0' : 'Route: Wolf v1.0';
+      goToStation(activeStation, false);
+    });
+
+    document.getElementById('btn-whistle').addEventListener('click', () => {
+      whistleEnabled = !whistleEnabled;
+      document.getElementById('btn-whistle').textContent = whistleEnabled ? '🫖 Whistle: On' : '🫖 Whistle: Off';
+    });
+
+    document.getElementById('btn-toggle-fp').addEventListener('click', () => {
+      const dock = document.getElementById('floorplan-dock');
+      const collapsed = dock.classList.toggle('collapsed');
+      document.getElementById('btn-toggle-fp').textContent = collapsed ? '▸' : '▾';
+    });
+
+    document.querySelectorAll('.fp-station').forEach(el => {
+      el.addEventListener('click', () => {
+        stopPlay();
+        goToStation(Number(el.dataset.idx), true);
+      });
     });
     document.getElementById('btn-close-tts-modal').addEventListener('click', () => {
       document.getElementById('tts-modal').classList.remove('open');
@@ -1770,6 +1985,23 @@
       if (violinWaveGroup) {
         const pulse = 1 + Math.sin(elapsed * 5.0) * 0.08;
         violinWaveGroup.scale.setScalar(pulse);
+      }
+      // Animate Beat 5 steam plume curling from copper teapot (3.1, 1.22, -2.2) toward bookshelf (3.95, 0.85, 1.4)
+      for (const puff of steamParticles) {
+        const t = (elapsed * 0.25 + puff.userData.phase) % 1;
+        puff.position.set(
+          3.10 + Math.sin(t * 6) * 0.08 + t * 0.42,
+          1.22 + t * 0.75,
+          -2.20 + t * 1.45
+        );
+        puff.scale.setScalar(0.6 + t * 1.4);
+        puff.material.opacity = (1 - t) * 0.42;
+      }
+      // Sync live camera position onto 2D floor plan SVG
+      const fpCam = document.getElementById('fp-cam');
+      if (fpCam) {
+        fpCam.setAttribute('cx', Math.max(-490, Math.min(490, camera.position.x * 100)).toFixed(1));
+        fpCam.setAttribute('cy', Math.max(-390, Math.min(390, camera.position.z * 100)).toFixed(1));
       }
       lanternLight.intensity = 1.25 + Math.sin(elapsed * 4.2) * 0.18;
 

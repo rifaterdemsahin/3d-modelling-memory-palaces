@@ -1,0 +1,322 @@
+{
+  "palaceId": "seven-objects",
+  "title": "Seven Everyday Objects — House Memory Palace",
+  "version": "2.0.0",
+  "status": "implemented",
+  "updatedAt": "2026-12-27T09:35:00Z",
+  "objective": "Develop the ability to remember information through a reusable, interactive 3D memory palace that can be built, experienced, evaluated, and continuously improved.",
+  "keyResults": [
+    {
+      "id": "KR1",
+      "title": "Build a reusable memory palace creation and iteration workflow",
+      "target": "12 connected bidirectional stages with single-source JSON, feedback, and approval gates",
+      "status": "implemented",
+      "metric": "12/12 stages"
+    },
+    {
+      "id": "KR2",
+      "title": "Associate every word with a distinct, permanent spatial location",
+      "target": "7/7 words bound to fixed 3D coordinates, furniture anchors, sensory cues, and visible transitions",
+      "status": "implemented",
+      "metric": "7/7 anchors"
+    },
+    {
+      "id": "KR3",
+      "title": "Complete a measurable feedback, revision and retesting cycle",
+      "target": "Identify weak Beat 5 (Teapot), form hypothesis, approve targeted 480p/3D revision, retest",
+      "status": "in_progress",
+      "metric": "0/1 completed cycles"
+    },
+    {
+      "id": "KR4",
+      "title": "Recall 7/7 words in order without assistance on two delayed attempts",
+      "target": "2 delayed unaided attempts at 7/7 in order (current baseline: 6/7)",
+      "status": "in_progress",
+      "metric": "0/2 delayed 7/7"
+    },
+    {
+      "id": "KR5",
+      "title": "Retain the sequence after seven days",
+      "target": "7/7 unaided recall at >= 7 days delay",
+      "status": "pending",
+      "metric": "0/1 7-day check"
+    },
+    {
+      "id": "KR6",
+      "title": "Transfer technique to seven unfamiliar technical terms",
+      "target": "Locked until KR4 and KR5 foundational recall objectives are achieved",
+      "status": "locked",
+      "lockedBy": ["KR4", "KR5"],
+      "metric": "Locked"
+    }
+  ],
+  "baseline": {
+    "id": "baseline-shower-v1",
+    "date": "2026-12-26",
+    "source": "offline_real_world",
+    "context": "Unaided recall test in the shower",
+    "palaceVersion": "1.0.0",
+    "practiceMethod": "story-dominant walkthrough",
+    "recalledWords": ["Compass", "Lantern", "Telescope", "Hourglass", null, "Violin", "Key"],
+    "score": 6,
+    "total": 7,
+    "orderCorrect": 6,
+    "spatialAccuracy": 3,
+    "missedWords": ["Teapot"],
+    "weakAnchors": [5],
+    "notes": "Relied primarily on the story and insufficiently on spatial locations. Skipped the white marble kitchen island between the oak dining table and the reading alcove bookshelf."
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "word": "Compass",
+      "emoji": "🧭",
+      "meaning": "Brass navigation compass with a magnetized spinning needle",
+      "location": "Entry Foyer · Walnut Console Table",
+      "room": "Entry Foyer",
+      "anchorId": "furn-console-table",
+      "partId": "mem-1-compass",
+      "coordinatesMm": [-3400, 905, 2700],
+      "cameraMm": [-2350, 1650, 4150],
+      "lookAtMm": [-3400, 905, 2700],
+      "objectAndAction": "Heavy brass compass whose magnetized needle snaps north-west toward the fireplace",
+      "narrative": "On the foyer console, the brass compass spins and snaps its needle toward the fireplace.",
+      "legacyWolfNarrative": "A little girl sprints into the foyer running away from a hungry wolf lunging right behind her—clutching a spinning brass COMPASS to find a way out.",
+      "sensoryCues": {
+        "visual": "Warm oak door light glinting off polished brass on dark walnut grain",
+        "auditory": "Sharp metallic click as the compass needle locks onto the hearth bearing",
+        "kinesthetic": "Cold heavy brass rim resting on the near corner of the console",
+        "transition": "Needle points directly across the room to the limestone fireplace hearth"
+      },
+      "startFramePrompt": "First-person view entering oak front door into warm foyer, brass compass resting on near corner of walnut console table, realistic 3D interior, 16:9",
+      "endFramePrompt": "Close-up of brass compass on walnut console with needle snapping toward the distant limestone fireplace mantel visible in background, warm lighting",
+      "narration": "On the foyer console, the compass points to the fireplace.",
+      "durationSec": 6,
+      "approvalStatus": "pending_approval",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-1.mp3",
+      "strengthStatus": "strong"
+    },
+    {
+      "beat": 2,
+      "word": "Lantern",
+      "emoji": "🏮",
+      "meaning": "Amber glass storm lantern casting warm directional light",
+      "location": "Living Room · Oak Fireplace Mantel",
+      "room": "Living Room",
+      "anchorId": "furn-fireplace-mantel",
+      "partId": "mem-2-lantern",
+      "coordinatesMm": [-4200, 1710, -1500],
+      "cameraMm": [-2600, 1850, -900],
+      "lookAtMm": [-4200, 1650, -1500],
+      "objectAndAction": "Amber glass lantern ignites on the oak mantel, projecting a warm beam across the room",
+      "narrative": "On the mantel, the amber lantern flares alight and casts its beam onto the north window.",
+      "legacyWolfNarrative": "Swallowed into sudden darkness inside the wolf's mouth, she grabs the amber LANTERN on the hearth and sparks it ablaze to see through the jaws.",
+      "sensoryCues": {
+        "visual": "Sudden warm amber glow illuminating the stone chimney and slicing toward the north glass",
+        "auditory": "Soft whoosh of flame catching inside the glass chimney",
+        "kinesthetic": "Radiant heat from the limestone hearth and rough oak mantel edge",
+        "transition": "Golden light beam lands directly on the tripod legs at the north window nook"
+      },
+      "startFramePrompt": "First-person approach from foyer to stone fireplace, unlit amber glass lantern centered on oak mantel shelf",
+      "endFramePrompt": "Amber lantern blazing brightly on oak mantel, throwing a focused golden light beam toward the north window tripod",
+      "narration": "On the mantel, the lantern lights the north window.",
+      "durationSec": 6,
+      "approvalStatus": "pending_approval",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-2.mp3",
+      "strengthStatus": "strong"
+    },
+    {
+      "beat": 3,
+      "word": "Telescope",
+      "emoji": "🔭",
+      "meaning": "Brass refracting telescope mounted on a wooden tripod",
+      "location": "North Window Nook · Oak Window Bench",
+      "room": "North Window Nook",
+      "anchorId": "furn-window-bench",
+      "partId": "mem-3-telescope",
+      "coordinatesMm": [-300, 715, -2750],
+      "cameraMm": [-1200, 1550, -1750],
+      "lookAtMm": [-300, 715, -2750],
+      "objectAndAction": "Brass telescope pivots downward on its tripod, aiming its barrel straight at the oak dining table",
+      "narrative": "At the north window, the brass telescope tilts down and aims at the oak dining table.",
+      "legacyWolfNarrative": "Then she uses the brass TELESCOPE to look straight down inside the dark cavern of the wolf's stomach.",
+      "sensoryCues": {
+        "visual": "Cool blue daylight from the north window contrasting with warm brass tubes",
+        "auditory": "Creak of wooden tripod joints and brass rack-and-pinion focus click",
+        "kinesthetic": "Cool glass pane behind the bench and smooth brass eyepiece",
+        "transition": "Sightline along the telescope barrel points dead-center onto the oak dining table"
+      },
+      "startFramePrompt": "Following amber light beam to brass telescope on tripod beside cool north window nook bench",
+      "endFramePrompt": "Brass telescope tilted inward toward center of room, oak dining table clearly visible along its sightline",
+      "narration": "At the north window, the telescope points to the dining table.",
+      "durationSec": 6,
+      "approvalStatus": "pending_approval",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-3.mp3",
+      "strengthStatus": "strong"
+    },
+    {
+      "beat": 4,
+      "word": "Hourglass",
+      "emoji": "⏳",
+      "meaning": "Crystal sand hourglass with golden sand draining in a wooden frame",
+      "location": "Dining Room · Solid Oak Dining Table",
+      "room": "Dining Room",
+      "anchorId": "furn-dining-table",
+      "partId": "mem-4-hourglass",
+      "coordinatesMm": [200, 1020, 200],
+      "cameraMm": [-850, 1550, 1300],
+      "lookAtMm": [200, 950, 200],
+      "objectAndAction": "Crystal hourglass drops its final golden sand grain just as a sharp kettle whistle pulls focus into the kitchen",
+      "narrative": "On the oak dining table, the last grain of the hourglass falls as a sharp whistle erupts from the kitchen.",
+      "legacyWolfNarrative": "Inside, a giant crystal HOURGLASS is draining fast—she must escape before the last grain of sand falls.",
+      "sensoryCues": {
+        "visual": "Final golden sand grain hitting the bottom bulb on wide honey-oak planks",
+        "auditory": "Soft hiss of falling sand interrupted by a rising kettle whistle from the northeast kitchen",
+        "kinesthetic": "Solid, wide oak table surface grounding the center of the house",
+        "transition": "Camera turns 90 degrees toward the bright white marble kitchen island"
+      },
+      "startFramePrompt": "First-person glide from north window to center of solid oak dining table with crystal hourglass draining golden sand",
+      "endFramePrompt": "Last grain falls in hourglass on oak dining table as camera pivots toward bright kitchen opening and white marble island",
+      "narration": "On the oak table, the hourglass runs out. A whistle comes from the kitchen.",
+      "durationSec": 6,
+      "approvalStatus": "pending_approval",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-4.mp3",
+      "strengthStatus": "strong"
+    },
+    {
+      "beat": 5,
+      "word": "Teapot",
+      "emoji": "🫖",
+      "meaning": "Hammered copper teapot whistling and venting white steam on cold marble",
+      "location": "Kitchen · White Carrara Marble Island",
+      "room": "Kitchen",
+      "anchorId": "furn-kitchen-island-top",
+      "partId": "mem-5-teapot",
+      "coordinatesMm": [3100, 1120, -2200],
+      "cameraMm": [1850, 1650, -1050],
+      "lookAtMm": [3100, 1100, -2200],
+      "objectAndAction": "Hammered copper teapot rattles and whistles on the white Carrara marble island, sending a thick ribbon of white steam curling toward the bookshelf",
+      "narrative": "On the white marble kitchen island, the copper teapot whistles and sends a ribbon of steam curling toward the bookshelf.",
+      "legacyWolfNarrative": "Floating past the dining table onto a white marble kitchen island, she grabs a steaming copper TEAPOT.",
+      "sensoryCues": {
+        "visual": "High-contrast gleaming copper against bright white veined Carrara marble and sage green island base, with rising white steam plume",
+        "auditory": "Distinctive high-pitched kettle whistle + rhythmic lid rattle on marble",
+        "kinesthetic": "Cool smooth stone marble countertop vs hot vibrating copper handle",
+        "transition": "Thick steam ribbon drifts south-east directly into the tall mahogany bookshelf"
+      },
+      "startFramePrompt": "Cross kitchen threshold onto bright white veined Carrara marble island on sage cabinet base; gleaming copper teapot centered alone",
+      "endFramePrompt": "Copper teapot whistling on white marble island, thick white steam plume curling out of spout toward tall mahogany bookshelf in background",
+      "narration": "On the marble island, the copper teapot whistles. Its steam curls toward the bookshelf.",
+      "durationSec": 8,
+      "approvalStatus": "needs_revision",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-5.mp3",
+      "strengthStatus": "weak",
+      "failureAnalysis": {
+        "missedIn": "baseline-shower-v1",
+        "hypothesis": "Story-only chaining bypassed the kitchen threshold because Beat 4→5→6 lacked high-contrast visual movement, auditory kettle whistle, and explicit marble-to-copper spatial contrast.",
+        "targetedRevision": "Increase beat duration to 8s, add animated 3D steam plume + whistling audio cue, and frame the white Carrara marble island edge clearly before moving to the bookshelf."
+      }
+    },
+    {
+      "beat": 6,
+      "word": "Violin",
+      "emoji": "🎻",
+      "meaning": "Mahogany violin on an oak stand whose resonance shakes open the study drawer",
+      "location": "Reading Alcove · Tall Mahogany Bookshelf",
+      "room": "Reading Alcove",
+      "anchorId": "furn-bookshelf",
+      "partId": "mem-6-violin",
+      "coordinatesMm": [3950, 790, 1400],
+      "cameraMm": [2750, 1550, 1200],
+      "lookAtMm": [4100, 820, 1400],
+      "objectAndAction": "Mahogany violin vibrates beside the tall bookshelf, sending golden sound-wave ripples that rattle the study desk drawer open",
+      "narrative": "Beside the mahogany bookshelf, the violin resonates and shakes the study desk drawer open.",
+      "legacyWolfNarrative": "A piercing VIOLIN sound erupts beside the bookshelf—so loud and resonant that it makes the wolf's stomach heave and vomit!",
+      "sensoryCues": {
+        "visual": "Glossy mahogany curves beside rows of colored book spines with expanding golden acoustic rings",
+        "auditory": "Deep resonant bowed string chord vibrating through the floorboards",
+        "kinesthetic": "Tactile wood resonance through the floor toward the study corner",
+        "transition": "Visible golden sound ripples strike the study desk drawer, popping it open"
+      },
+      "startFramePrompt": "Follow white steam ribbon to mahogany violin on oak stand beside tall bookshelf packed with books",
+      "endFramePrompt": "Violin strings vibrating with visible golden sound ripples traveling across to open the study desk drawer",
+      "narration": "Beside the bookshelf, the violin shakes the study drawer open.",
+      "durationSec": 6,
+      "approvalStatus": "pending_approval",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-6.mp3",
+      "strengthStatus": "strong"
+    },
+    {
+      "beat": 7,
+      "word": "Key",
+      "emoji": "🔑",
+      "meaning": "Heavy golden skeleton key resting inside the writer's oak study desk",
+      "location": "Study Corner · Writer's Oak Desk",
+      "room": "Study Corner",
+      "anchorId": "furn-study-desk",
+      "partId": "mem-7-key",
+      "coordinatesMm": [1800, 835, 2900],
+      "cameraMm": [1800, 1500, 1650],
+      "lookAtMm": [1800, 835, 2900],
+      "objectAndAction": "Golden skeleton key rises from the open oak desk drawer and settles gleaming on the desk surface",
+      "narrative": "In the study desk drawer, the golden key rises and gleams on the oak desk.",
+      "legacyWolfNarrative": "Thrown free onto the study desk, she grabs the gleaming golden KEY to unlock the palace door and survive.",
+      "sensoryCues": {
+        "visual": "Bright gold metal catching warm study light against dark leather chair and oak desk",
+        "auditory": "Crisp metallic clink as the key lands on the oak desktop",
+        "kinesthetic": "Cool serrated teeth of the heavy key resting in palm",
+        "transition": "Hold steady on the key and oak desk to close the loop back near the foyer"
+      },
+      "startFramePrompt": "Approach writer's oak study desk with open drawer revealing gleaming golden skeleton key inside",
+      "endFramePrompt": "Golden key held above oak study desk with leather chair in background, calm closing hold",
+      "narration": "In the study desk drawer, the golden key waits.",
+      "durationSec": 7,
+      "approvalStatus": "pending_approval",
+      "azureAudioUrl": "https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-7.mp3",
+      "strengthStatus": "strong"
+    }
+  ],
+  "productionStages": [
+    { "id": "objective", "title": "Objective", "page": "objectives.html", "status": "approved", "version": "2.0.0", "criteria": "Clear learning objective and KR1-KR6 defined with KR6 locked." },
+    { "id": "design", "title": "Palace design", "page": "palace.html", "status": "implemented", "version": "2.0.0", "criteria": "56-part 3D house with 7 fixed anchors, 2D floor plan, and continuous camera route." },
+    { "id": "script", "title": "Script", "page": "script-feedback.html", "status": "implemented", "version": "2.0.0", "criteria": "7 spoken beats aligned to spatial route with outgoing cues." },
+    { "id": "storyboard", "title": "Storyboard", "page": "storyboard-feedback.html", "status": "tested", "version": "2.0.0", "criteria": "14 paired start/end frames with kitchen transition highlighted." },
+    { "id": "frames", "title": "Start & end frames", "page": "storyboard-feedback.html", "status": "pending_approval", "version": "2.0.0", "criteria": "Explicit user approval before generating/rendering 14 frame candidates." },
+    { "id": "narration", "title": "Narration", "page": "story.html", "status": "pending_approval", "version": "2.0.0", "criteria": "DeepInfra Kokoro-82M lines aligned to beat timing; explicit batch approval." },
+    { "id": "video", "title": "480p video", "page": "video-feedback.html", "status": "pending_approval", "version": "0.0.0", "criteria": "Approved 480p Kling 4.5 Preview cut <= 45s; test kitchen handoff first." },
+    { "id": "experiment", "title": "Recall experiment", "page": "recall-test.html", "status": "tested", "version": "1.0.0", "criteria": "Unaided recall logged at immediate, 10m, 24h, 72h, 7d intervals." },
+    { "id": "analysis", "title": "Failure analysis", "page": "self-learning.html", "status": "implemented", "version": "2.0.0", "criteria": "Identify missed anchor (Beat 5 Teapot) and cognitive hypothesis." },
+    { "id": "revision", "title": "Targeted revision", "page": "self-learning.html", "status": "in_progress", "version": "2.0.0", "criteria": "Propose single targeted fix + cost cap and collect explicit approval." },
+    { "id": "retest", "title": "Retest", "page": "recall-test.html", "status": "pending", "version": "2.0.0", "criteria": "Run delayed unaided recall on revised version and compare vs v1.0." },
+    { "id": "mastery", "title": "Mastery", "page": "objectives.html", "status": "pending", "version": "2.0.0", "criteria": "2 delayed 7/7 attempts + 7-day retention before unlocking KR6." }
+  ],
+  "costs": {
+    "currency": "USD",
+    "providers": {
+      "narration": { "provider": "DeepInfra", "model": "hexgrad/Kokoro-82M", "unit": "1M chars", "rateUsd": 0.99 },
+      "images": { "provider": "fal.ai", "model": "FLUX 2 Flash", "unit": "megapixel", "rateUsd": 0.005 },
+      "video480p": { "provider": "fal.ai", "model": "Kling 4.5 Preview (480p)", "unit": "second", "rateUsd": 0.066 },
+      "video1080p": { "provider": "fal.ai", "model": "Kling 4.5 Preview (1080p)", "unit": "second", "rateUsd": 0.246 }
+    },
+    "estimatedBaselineUsd": 3.25,
+    "actualSpendUsd": 0.00,
+    "storageUsd": 0.00,
+    "timeInvestedMinutes": 15
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "summary": "Initial Little Girl & Hungry Wolf 3D house & Azure Kokoro narration",
+      "baselineScore": "6/7",
+      "weakAnchor": "Beat 5 (Teapot)"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-27",
+      "summary": "Unified spatial route, single-source palace.json, 2D floor plan, recall testing engine, and strengthened Beat 5 kitchen island sensory encoding",
+      "baselineScore": "Pending retest",
+      "weakAnchor": "Beat 5 (Teapot) targeted"
+    }
+  ]
+}

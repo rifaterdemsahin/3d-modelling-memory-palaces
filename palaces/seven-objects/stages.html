@@ -1,23 +1,67 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🪜 Learning stages · Semblance</title><link rel="stylesheet" href="../../assets/review.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🪜 Learning Stages · Seven Objects</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
 <script defer src="../../assets/review.js"></script>
 <style>
-:root{color-scheme:dark;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffc681}
-*{box-sizing:border-box}body{margin:0;background:#161311;color:var(--ink);font:16px/1.55 system-ui}
-main,nav{max-width:1050px;margin:auto;padding:24px}nav{display:flex;gap:18px;flex-wrap:wrap}
-a{color:var(--gold)}h1,h2,h3{line-height:1.12}h1{font:clamp(3rem,8vw,6rem)/1 Georgia;margin:.2em 0}h2{font:2rem Georgia}header{padding:28px 0 38px}
-small,.muted,figcaption{color:var(--muted)}article,section{border-top:1px solid #584335;margin:25px 0;padding:20px 0}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-figure{margin:0}.frame{overflow:hidden;height:145px;position:relative;background:linear-gradient(125deg,var(--wall),#171314 85%);border:1px solid #765640;border-radius:10px;isolation:isolate}
-.frame:before{content:'';position:absolute;inset:73% -12% -25%;background:repeating-linear-gradient(96deg,#624534 0 2px,#3d2a23 2px 54px);transform:perspective(130px) rotateX(34deg);z-index:-1}
-.prop{position:absolute;left:32%;top:48%;transform:translate(-50%,-50%);font-size:55px;filter:drop-shadow(0 5px 5px #100a07)}.pedestal{position:absolute;left:13%;width:39%;height:15%;top:67%;background:var(--surface);border-radius:10px 5px 2px 2px;z-index:-1}
-.frame b{position:absolute;left:10px;top:8px;font-size:.8rem}.cue{position:absolute;right:8%;bottom:22%;text-align:right;color:#ffda9e;font-size:.75rem;max-width:45%}.cue span{display:block;font-size:1.35rem}figcaption{padding-top:8px}
-textarea{width:100%;min-height:92px;background:#211a16;color:inherit;border:1px solid #94765e;border-radius:6px;padding:10px;font:inherit}button{background:#ffcb89;border:0;border-radius:5px;padding:9px 14px;color:#21170d;font:inherit;cursor:pointer}details{padding:10px 0}summary{cursor:pointer;color:var(--gold)}@media(max-width:530px){.pairs{grid-template-columns:1fr}}
+:root{color-scheme:dark;--page:#2b1c16;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffb582;--page-border:#80604d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui}
+main,nav{max-width:1050px;margin:auto;padding:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--gold);border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}
+nav a[aria-current="page"]{background:var(--gold);color:#201811;font-weight:700}
+a{color:var(--gold)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin:.2em 0}
+section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--page-border);margin-right:6px}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="../../index.html">🏘️ Dashboard</a>
+  <a href="index.html">🏠 Overview</a>
+  <a href="palace.html">🏡 3D Palace</a>
+  <a href="architecture.html">🗺️ Workflow</a>
+  <a href="recall-test.html">🧪 Recall Test</a>
+  <a href="self-learning.html">🧠 Self-learning</a>
+  <a href="stages.html" aria-current="page">🪜 Stages</a>
+  <a href="objectives.html">🎯 Objectives</a>
+</nav>
+<main>
+  <header>
+    <small>EVIDENCE-DERIVED LEARNING PROGRESSION</small>
+    <h1>🪜 Learning Stages</h1>
+    <p>Stage statuses are derived from recorded recall attempts and approvals: <strong>Planned</strong> → <strong>Implemented</strong> → <strong>Tested</strong> → <strong>Approved</strong> → <strong>Mastered</strong>.</p>
+  </header>
+  <div id="stages-body"></div>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const palace = await window.PalaceStore.loadPalace();
+  const state = window.PalaceStore.getState(palace);
+  const m = window.PalaceStore.computeMetrics(palace, state);
+  const body = document.getElementById('stages-body');
 
-:root{--page:#2b1c16;--gold:#ffb582;--page-border:#80604d}
-body{background:var(--page)}nav{gap:8px}nav a{border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}nav a[aria-current="page"]{background:var(--gold);color:#201811;font-weight:700}
-article,section{border-color:var(--page-border)}button{background:var(--gold)}.frame{border-color:var(--page-border)}
-</style><nav aria-label="Pages"><a href="../../index.html">🏘️ All palaces</a><a href="index.html">🏠 Semblance</a><a href="architecture.html">🗺️ Architecture</a><a href="script-feedback.html">✍️ Script feedback</a><a href="storyboard-feedback.html">🖼️ Storyboard feedback</a><a href="video-feedback.html">🎬 Video feedback</a><a href="costs.html">💰 Costs</a><a href="self-learning.html">🧠 Self-learning</a><a href="stages.html" aria-current="page">🪜 Stages</a><a href="objectives.html">🎯 Objectives</a></nav><main><header><small>3D MEMORY PALACE</small><h1>🪜 Learning stages</h1></header>
-<section><h2>📍 1. Baseline and route · Current</h2><p>Start from 6/7. Practice the seven familiar objects and name the location before each one. Keep the kitchen island as a distinct stop.</p><p><a href="self-learning.html">🧠 Practice and score the route</a> · <a href="script-feedback.html">✍️ Review the script</a></p></section>
-<section><h2>🖼️ 2. Review visual cues · Planning</h2><p>Review each start and end frame and how its outgoing cue leads to the next location. Before each generation batch, approve the changed beats, provider, outputs and budget.</p><p><a href="storyboard-feedback.html">🖼️ Review the paired frames</a> · <a href="costs.html">💰 Estimate iterations</a></p></section>
-<section><h2>🎬 3. Test the cut · Pending approval</h2><p>Review the kitchen handoff first, then approve a Kling 4.5 Preview 480p practice cut of up to 45 seconds. Check that every prop and location is visible. If a cue fails, revise the affected beat and request approval for a targeted 480p retake.</p><p><a href="architecture.html#approval">✅ Prepare the approval</a> · <a href="video-feedback.html">🎬 Log cut and recall feedback</a></p></section>
-<section><h2>🏁 4. Confirm basic recall · Pending</h2><p>Record two delayed attempts at 7/7 in order without replaying first. Keep the attempt dates, delay, 480p cut version, time practiced and spend. If the 480p cut works, keep it as the finished practice movie. Consider 1080p only for a specific detail or delivery need and request separate approval.</p><p><a href="self-learning.html">🧠 Review the scoring rules</a></p></section>
-<section><h2>🔒 5. Learn seven technical words · Locked by recall target</h2><p>After stage 4, attach seven unfamiliar technical words. Build their meanings and cues into a new route, then test retrieval and meaning separately.</p></section></main></html>
+  const items = [
+    { title: '1. Baseline & Spatial Route', status: 'Tested', desc: `Recorded baseline: ${m.latestScore} (${m.spatialAccuracyPct}% spatial). Focus on Oak Dining Table → White Marble Kitchen Island → Bookshelf.`, link: 'palace.html', cta: '🏡 Practice 3D Route' },
+    { title: '2. Review Paired Visual Cues', status: 'Implemented', desc: '14 paired start/end frames defined in palace.json v2.0.0. Approve batch before generating external images.', link: 'storyboard-feedback.html', cta: '🖼️ Review Storyboard' },
+    { title: '3. Test 480p Practice Cut', status: 'Pending Approval', desc: 'Test Beats 4–6 kitchen handoff first, then approve Kling 4.5 Preview 480p cut (<= 45s).', link: 'costs.html', cta: '💰 Review Budget & Approval' },
+    { title: '4. Confirm Delayed Recall (KR4 & KR5)', status: m.kr6Unlocked ? 'Mastered' : 'In Progress', desc: `Delayed 7/7 attempts: ${m.delayedSevenCount}/2. 7-day retention: ${m.sevenDayPass ? 'Passed' : 'Pending'}.`, link: 'recall-test.html', cta: '🧪 Run Blinded Test' },
+    { title: '5. Transfer to 7 Technical Terms (KR6)', status: m.kr6Unlocked ? 'Unlocked' : 'Locked', desc: m.kr6Unlocked ? 'KR4 and KR5 mastered! Supply 7 unfamiliar technical terms to build Palace #2.' : 'Locked until KR4 (two delayed 7/7 attempts) and KR5 (7-day retention) are achieved.', link: 'objectives.html', cta: '🎯 View Key Results' }
+  ];
+
+  for (const it of items) {
+    const sec = document.createElement('section');
+    sec.innerHTML = `<span class="badge">${it.status}</span><h2>${it.title}</h2><p>${it.desc}</p><p><a href="${it.link}">${it.cta} →</a></p>`;
+    body.append(sec);
+  }
+});
+</script>
+</body>
+</html>

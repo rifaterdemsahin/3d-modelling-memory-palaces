@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧪 Recall Testing Engine · Seven Objects</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
+<script defer src="../../assets/review.js"></script>
+<style>
+:root{color-scheme:dark;--page:#131f1c;--ink:#faeee0;--muted:#c6b4a3;--gold:#8ef0c8;--page-border:#3c695b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui}
+main,nav{max-width:1050px;margin:auto;padding:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--gold);border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}
+nav a[aria-current="page"]{background:var(--gold);color:#131f1c;font-weight:700}
+a{color:var(--gold)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin:.2em 0}
+section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:grid;gap:5px;font-size:14px}
+input,select,textarea{background:#1b2c27;color:var(--ink);border:1px solid var(--page-border);border-radius:7px;padding:8px 10px;font:inherit}
+button{background:var(--gold);color:#131f1c;border:0;border-radius:7px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#1f342e;color:var(--ink);border:1px solid var(--page-border);font-weight:600}
+.slot-row{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:center;padding:10px;background:#192823;border:1px solid var(--page-border);border-radius:9px;margin:8px 0}
+@media(max-width:640px){.slot-row{grid-template-columns:1fr}}
+.timer{font-size:1.4rem;font-weight:700;color:var(--gold)}
+.result-box{background:#192823;border:1px solid var(--gold);border-radius:10px;padding:16px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--page-border);text-align:left}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--page-border)}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="../../index.html">🏘️ Dashboard</a>
+  <a href="index.html">🏠 Overview</a>
+  <a href="palace.html">🏡 3D Palace</a>
+  <a href="recall-test.html" aria-current="page">🧪 Recall Test</a>
+  <a href="self-learning.html">🧠 Self-learning</a>
+  <a href="feedback.html">🖍️ Feedback Hub</a>
+  <a href="architecture.html">🗺️ Workflow</a>
+  <a href="objectives.html">🎯 Objectives</a>
+</nav>
+<main>
+  <header>
+    <small>BLINDED RECALL ENGINE · ZERO CLUES</small>
+    <h1>🧪 Recall Testing Engine</h1>
+    <p>Answers, navigation clues, and 3D objects are hidden during unaided testing. Record both app-administered tests and offline real-world attempts (like your shower experiment).</p>
+  </header>
+
+  <section id="app-test">
+    <h2>1. App-Administered Blinded Recall Test</h2>
+    <div class="grid">
+      <label>Delay Interval
+        <select id="t-delay">
+          <option value="0|Immediate">Immediate (0 min)</option>
+          <option value="10|10 minutes">10 minutes</option>
+          <option value="1440|24 hours">24 hours</option>
+          <option value="4320|72 hours">72 hours</option>
+          <option value="10080|7 days">7 days (KR5)</option>
+          <option value="43200|30 days">30 days</option>
+        </select>
+      </label>
+      <label>Test Mode
+        <select id="t-mode">
+          <option value="forward">Forward Recall (1 → 7)</option>
+          <option value="reverse">Reverse Recall (7 → 1)</option>
+          <option value="random">Random-Location Recall</option>
+          <option value="location-only">Location-Only Prompt</option>
+          <option value="object-hidden">Object-Hidden Recall</option>
+        </select>
+      </label>
+      <label>Palace Version
+        <select id="t-version">
+          <option value="2.0.0">v2.0.0 (Spatial Route)</option>
+          <option value="1.0.0">v1.0.0 (Wolf Story)</option>
+        </select>
+      </label>
+      <label>Practice Method
+        <select id="t-practice">
+          <option value="3d-spatial">3D Spatial Walkthrough</option>
+          <option value="2d-floorplan">2D Floor Plan</option>
+          <option value="480p-video">480p Practice Cut</option>
+          <option value="mental-walk">Mental Walk Only</option>
+        </select>
+      </label>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center;margin:16px 0;flex-wrap:wrap">
+      <button id="btn-start-test">▶ Start Blinded Test</button>
+      <span class="timer" id="test-timer">00:00</span>
+      <span id="test-hint-count" class="tag">Hints used: 0</span>
+    </div>
+
+    <div id="test-area" hidden>
+      <div id="slots-container"></div>
+      <div class="grid" style="margin-top:14px">
+        <label>Confidence (1 = guessed, 5 = effortless)
+          <input id="t-confidence" type="number" min="1" max="5" value="4">
+        </label>
+        <label>Notes on what helped or failed
+          <input id="t-notes" type="text" placeholder="e.g. Pictured white marble island clearly">
+        </label>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px">
+        <button id="btn-submit-test">✅ Score & Save Attempt</button>
+        <button id="btn-cancel-test" class="secondary">Cancel</button>
+      </div>
+    </div>
+
+    <div id="test-result" class="result-box" hidden></div>
+  </section>
+
+  <section id="offline-log">
+    <h2>2. Log Offline / Real-World Recall (e.g. Shower Experiment)</h2>
+    <p>Keep real-world unaided recall separate from app-administered tests. Never fabricate attempts.</p>
+    <div class="grid">
+      <label>Context / Setting
+        <input id="off-context" type="text" placeholder="e.g. Morning walk, shower, commute">
+      </label>
+      <label>Delay since last practice
+        <select id="off-delay">
+          <option value="10|10 minutes">10 minutes</option>
+          <option value="1440|24 hours" selected>24 hours</option>
+          <option value="4320|72 hours">72 hours</option>
+          <option value="10080|7 days">7 days</option>
+          <option value="43200|30 days">30 days</option>
+        </select>
+      </label>
+      <label>Recalled words in order (comma-separated, use ? for missed)
+        <input id="off-words" type="text" placeholder="Compass, Lantern, Telescope, Hourglass, ?, Violin, Key">
+      </label>
+      <label>Spatial locations recalled (0–7)
+        <input id="off-spatial" type="number" min="0" max="7" value="6">
+      </label>
+    </div>
+    <label style="margin-top:10px">Observations
+      <textarea id="off-notes" placeholder="Describe which anchor held or failed and why."></textarea>
+    </label>
+    <p><button id="btn-save-offline">📝 Record Offline Attempt</button> <span id="off-status" style="color:var(--gold)"></span></p>
+  </section>
+
+  <section>
+    <h2>3. Recorded Recall History (Evidence-Based)</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Source</th><th>Delay</th><th>Version</th><th>Order Score</th><th>Spatial</th><th>Missed / Weak</th></tr></thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const palace = await window.PalaceStore.loadPalace();
+  const beats = palace.beats;
+  let timerId = null;
+  let startMs = 0;
+  let hintsUsed = 0;
+  let activeOrder = [];
+
+  const timerEl = document.getElementById('test-timer');
+  const hintEl = document.getElementById('test-hint-count');
+  const testArea = document.getElementById('test-area');
+  const slotsEl = document.getElementById('slots-container');
+  const resultEl = document.getElementById('test-result');
+
+  function formatSec(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function scoreRecall(expectedBeats, enteredWords, enteredLocations) {
+    const targetWords = beats.map(b => b.word.toLowerCase());
+    let orderCorrect = 0;
+    let spatialAccuracy = 0;
+    const missedWords = [];
+    const substitutions = [];
+    const transpositions = [];
+    const weakAnchors = [];
+
+    expectedBeats.forEach((b, i) => {
+      const w = (enteredWords[i] || '').trim().toLowerCase();
+      const loc = (enteredLocations[i] || '').trim().toLowerCase();
+      if (w === b.word.toLowerCase()) {
+        orderCorrect++;
+      } else {
+        missedWords.push(b.word);
+        weakAnchors.push(b.beat);
+        if (w && w !== '?') {
+          if (targetWords.includes(w)) transpositions.push(`${w} at slot ${b.beat}`);
+          else substitutions.push(`${w} instead of ${b.word}`);
+        }
+      }
+      const roomToken = b.room.toLowerCase().split(' ')[0];
+      if (loc && (b.location.toLowerCase().includes(loc) || loc.includes(roomToken))) {
+        spatialAccuracy++;
+      }
+    });
+
+    return { orderCorrect, spatialAccuracy, missedWords, substitutions, transpositions, weakAnchors };
+  }
+
+  function renderHistory() {
+    const state = window.PalaceStore.getState(palace);
+    const body = document.getElementById('history-body');
+    body.replaceChildren();
+    for (const a of [...state.recallAttempts].reverse()) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${(a.date || a.timestamp || '').slice(0, 10)}</td>
+        <td><span class="tag">${a.source === 'offline_real_world' ? 'Offline (' + (a.context || 'real-world') + ')' : 'App (' + (a.practiceMethod || 'test') + ')'}</span></td>
+        <td>${a.delayLabel || a.delayMinutes + 'm'}</td>
+        <td>v${a.palaceVersion || '1.0.0'}</td>
+        <td><strong>${a.orderCorrect ?? a.score}/7</strong></td>
+        <td>${a.spatialAccuracy ?? '—'}/7</td>
+        <td>${(a.missedWords && a.missedWords.length) ? a.missedWords.join(', ') : 'None (7/7)'}</td>
+      `;
+      body.append(tr);
+    }
+  }
+
+  document.getElementById('btn-start-test').onclick = () => {
+    const mode = document.getElementById('t-mode').value;
+    activeOrder = [...beats];
+    if (mode === 'reverse') activeOrder.reverse();
+    if (mode === 'random') activeOrder.sort(() => Math.random() - 0.5);
+
+    hintsUsed = 0;
+    hintEl.textContent = 'Hints used: 0';
+    resultEl.hidden = true;
+    slotsEl.replaceChildren();
+
+    activeOrder.forEach(b => {
+      const row = document.createElement('div');
+      row.className = 'slot-row';
+      const promptLabel = (mode === 'location-only') ? `Anchor ${b.beat}: ${b.location}` : `Stop #${b.beat}`;
+      row.innerHTML = `
+        <strong>${promptLabel}</strong>
+        <input class="in-word" type="text" placeholder="Type recalled word..." autocomplete="off">
+        <div style="display:flex;gap:6px">
+          <input class="in-loc" type="text" placeholder="Physical location (e.g. marble island)" autocomplete="off" style="flex:1">
+          <button type="button" class="secondary btn-hint" title="Reveal room hint">Hint</button>
+        </div>
+      `;
+      row.querySelector('.btn-hint').onclick = btn => {
+        hintsUsed++;
+        hintEl.textContent = `Hints used: ${hintsUsed}`;
+        btn.target.textContent = b.room;
+        btn.target.disabled = true;
+      };
+      slotsEl.append(row);
+    });
+
+    testArea.hidden = false;
+    startMs = Date.now();
+    clearInterval(timerId);
+    timerId = setInterval(() => {
+      timerEl.textContent = formatSec(Math.floor((Date.now() - startMs) / 1000));
+    }, 500);
+  };
+
+  document.getElementById('btn-cancel-test').onclick = () => {
+    clearInterval(timerId);
+    testArea.hidden = true;
+  };
+
+  document.getElementById('btn-submit-test').onclick = () => {
+    clearInterval(timerId);
+    const durationSec = Math.round((Date.now() - startMs) / 1000);
+    const words = [...slotsEl.querySelectorAll('.in-word')].map(i => i.value);
+    const locs = [...slotsEl.querySelectorAll('.in-loc')].map(i => i.value);
+    const scored = scoreRecall(activeOrder, words, locs);
+    const [delayMin, delayLabel] = document.getElementById('t-delay').value.split('|');
+
+    const attempt = {
+      id: 'test-' + Date.now(),
+      date: new Date().toISOString().slice(0, 10),
+      timestamp: new Date().toISOString(),
+      source: 'app_administered',
+      delayMinutes: Number(delayMin),
+      delayLabel,
+      palaceVersion: document.getElementById('t-version').value,
+      practiceMethod: document.getElementById('t-practice').value,
+      testMode: document.getElementById('t-mode').value,
+      recalledWords: words,
+      score: scored.orderCorrect,
+      orderCorrect: scored.orderCorrect,
+      total: 7,
+      spatialAccuracy: scored.spatialAccuracy,
+      missedWords: scored.missedWords,
+      substitutions: scored.substitutions,
+      transpositions: scored.transpositions,
+      weakAnchors: scored.weakAnchors,
+      durationSec,
+      confidence: Number(document.getElementById('t-confidence').value),
+      hintsUsed,
+      notes: document.getElementById('t-notes').value.trim()
+    };
+
+    const state = window.PalaceStore.getState(palace);
+    state.recallAttempts.push(attempt);
+    window.PalaceStore.saveState(state);
+
+    testArea.hidden = true;
+    resultEl.hidden = false;
+    resultEl.innerHTML = `
+      <h3>Result: ${scored.orderCorrect}/7 in order · Spatial ${scored.spatialAccuracy}/7 · ${durationSec}s</h3>
+      <p><strong>Missed:</strong> ${scored.missedWords.join(', ') || 'None!'} | <strong>Transpositions:</strong> ${scored.transpositions.join(', ') || 'None'} | <strong>Substitutions:</strong> ${scored.substitutions.join(', ') || 'None'}</p>
+      <p>${scored.weakAnchors.length ? `Next: <a href="self-learning.html">Analyze Beat ${scored.weakAnchors[0]} in Self-Learning Loop →</a>` : 'Great recall! Schedule your next delayed check.'}</p>
+    `;
+    renderHistory();
+  };
+
+  document.getElementById('btn-save-offline').onclick = () => {
+    const rawWords = document.getElementById('off-words').value.split(',').map(s => s.trim());
+    const padded = Array.from({ length: 7 }, (_, i) => rawWords[i] || '');
+    const scored = scoreRecall(beats, padded, []);
+    const [delayMin, delayLabel] = document.getElementById('off-delay').value.split('|');
+
+    const state = window.PalaceStore.getState(palace);
+    state.recallAttempts.push({
+      id: 'offline-' + Date.now(),
+      date: new Date().toISOString().slice(0, 10),
+      timestamp: new Date().toISOString(),
+      source: 'offline_real_world',
+      context: document.getElementById('off-context').value.trim() || 'Offline recall',
+      delayMinutes: Number(delayMin),
+      delayLabel,
+      palaceVersion: palace.version,
+      practiceMethod: 'unaided_offline',
+      recalledWords: padded,
+      score: scored.orderCorrect,
+      orderCorrect: scored.orderCorrect,
+      total: 7,
+      spatialAccuracy: Number(document.getElementById('off-spatial').value),
+      missedWords: scored.missedWords,
+      substitutions: scored.substitutions,
+      transpositions: scored.transpositions,
+      weakAnchors: scored.weakAnchors,
+      hintsUsed: 0,
+      notes: document.getElementById('off-notes').value.trim()
+    });
+    window.PalaceStore.saveState(state);
+    document.getElementById('off-status').textContent = `Saved offline attempt (${scored.orderCorrect}/7).`;
+    renderHistory();
+  };
+
+  renderHistory();
+});
+</script>
+</body>
+</html>

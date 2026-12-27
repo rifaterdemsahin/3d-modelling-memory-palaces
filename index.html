@@ -1,45 +1,193 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memory Palaces</title>
+<title>Memory Palaces — Learning Dashboard</title>
 <link rel="stylesheet" href="assets/review.css">
+<script defer src="assets/palace-store.js"></script>
 <script defer src="assets/review.js"></script>
 <style>
-:root{color-scheme:dark;--gold:#ffc681;--line:#654a38}*{box-sizing:border-box}body{margin:0;background:#171311;color:#faeee0;font:16px/1.55 system-ui}main{max-width:980px;margin:auto;padding:clamp(20px,5vw,64px)}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}h1{font-size:clamp(3rem,8vw,6rem);margin:0 0 16px}h2{font-size:2rem;margin:0 0 14px}p{color:#d4c0ae}a{color:var(--gold);text-underline-offset:4px}section{padding:24px 0;border-top:1px solid var(--line);margin-top:28px}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;list-style:none;padding:0}.links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#221a15}.links a:hover,.links a:focus-visible{background:#38291f}
+:root{color-scheme:dark;--gold:#ffc681;--line:#654a38;--card:#221a15;--bg:#171311;--ink:#faeee0;--muted:#d4c0ae}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui}
+main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.6rem,6vw,4.5rem);margin:0 0 10px}
+h2{font-size:1.7rem;margin:0 0 14px}
+p{color:var(--muted)}
+a{color:var(--gold);text-underline-offset:4px}
+section{padding:22px 0;border-top:1px solid var(--line);margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kpi strong{display:block;font-size:1.5rem;color:var(--gold);margin-top:4px}
+.action-banner{background:#2b1f17;border:1px solid var(--gold);border-radius:10px;padding:14px 18px;margin:16px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;list-style:none;padding:0}
+.links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);text-decoration:none}
+.links a:hover,.links a:focus-visible{background:#38291f}
+.kr-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.kr{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px}
+.badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-right:6px}
+.badge.implemented{border-color:#7bc6ff;color:#7bc6ff}
+.badge.tested{border-color:#8ef0c8;color:#8ef0c8}
+.badge.approved,.badge.mastered{border-color:#98f59b;color:#98f59b}
+.badge.in_progress,.badge.pending_approval{border-color:#ffd86a;color:#ffd86a}
+.badge.locked{border-color:#a88f82;color:#a88f82}
+svg.chart{width:100%;height:140px;background:#1d1612;border:1px solid var(--line);border-radius:9px}
 </style>
+</head>
+<body>
 <main>
-<header><h1>Memory Palaces</h1><p>Open a route to practice recall, review a cut, or plan a new palace.</p></header>
-<section aria-labelledby="seven">
-<h2 id="seven">🏡 Seven everyday objects</h2>
-<p>Current goal: recall all seven objects in order on two delayed attempts. Practice with 480p first.</p>
-<nav aria-label="Seven everyday objects">
-<ul class="links">
-<li><a href="palaces/seven-objects/index.html">🏠 Palace overview</a></li>
-<li><a href="palaces/seven-objects/palace.html">🏡 Explore the 3D palace</a></li>
-<li><a href="palaces/seven-objects/objectives.html">🎯 Objectives and key results</a></li>
-<li><a href="palaces/seven-objects/stages.html">🪜 Learning stages</a></li>
-<li><a href="palaces/seven-objects/self-learning.html">🧠 Self-learning</a></li>
-<li><a href="palaces/seven-objects/architecture.html">🗺️ Production and approval</a></li>
-<li><a href="palaces/seven-objects/script-feedback.html">✍️ Script feedback</a></li>
-<li><a href="palaces/seven-objects/storyboard-feedback.html">🖼️ Storyboard feedback</a></li>
-<li><a href="palaces/seven-objects/video-feedback.html">🎬 Video and recall feedback</a></li>
-<li><a href="palaces/seven-objects/costs.html">💰 Costs</a></li>
-<li><a href="palaces/seven-objects/story.html">🔊 Story and audio</a></li>
-<li><a href="palaces/seven-objects/storyboard.html">🎞️ Original storyboard</a></li>
-<li><a href="palaces/seven-objects/why.html">📖 Why use memory palaces?</a></li>
-<li><a href="palaces/seven-objects/why-storyboard.html">📐 Storyboard rationale</a></li>
-</ul>
-</nav>
-</section>
-<section aria-labelledby="create">
-<h2 id="create">🛠️ Build a palace</h2>
-<ul class="links">
-<li><a href="specs/seven-objects.md">📋 Seven-object spec</a></li>
-<li><a href="templates/palace-spec.md">📄 Copy the spec template</a></li>
-<li><a href="skills/memory-palace/SKILL.md">🧰 Memory palace skill</a></li>
-<li><a href="skills/3d-house-website/SKILL.md">🏗️ 3D-house modeling skill</a></li>
-</ul>
-</section>
+  <header>
+    <small>OBJECTIVE-DRIVEN PERSONAL LEARNING SYSTEM</small>
+    <h1>🧠 Memory Palaces</h1>
+    <p id="dash-objective">Develop my ability to remember information through a reusable, interactive 3D memory palace that I can build, experience, evaluate and continuously improve.</p>
+  </header>
+
+  <div class="action-banner">
+    <strong>🔄 Recommended Next Action:</strong> <span id="dash-next">Loading evidence...</span>
+    <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="palaces/seven-objects/palace.html">🏡 Practice 3D Palace (Beat 5 Focus)</a>
+      <a href="palaces/seven-objects/recall-test.html">🧪 Run Blinded Recall Test</a>
+      <a href="palaces/seven-objects/self-learning.html">🧠 Review Beat 5 Failure Analysis</a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><small>🧠 Current Recall Score</small><strong id="kpi-score">—</strong></div>
+    <div class="kpi"><small>🗺️ Spatial Accuracy</small><strong id="kpi-spatial">—</strong></div>
+    <div class="kpi"><small>🔥 Weakest Anchor</small><strong id="kpi-weak">—</strong></div>
+    <div class="kpi"><small>📅 Next Recall Test</small><strong id="kpi-next" style="font-size:1.1rem">—</strong></div>
+    <div class="kpi"><small>🎬 Current Video Cut</small><strong id="kpi-video" style="font-size:1.1rem">480p (Pending)</strong></div>
+    <div class="kpi"><small>💰 Est. / Actual Cost</small><strong id="kpi-cost" style="font-size:1.2rem">—</strong></div>
+    <div class="kpi"><small>✅ Pending Approvals</small><strong id="kpi-approvals">—</strong></div>
+    <div class="kpi"><small>🏆 KR4 Delayed 7/7</small><strong id="kpi-kr4">—</strong></div>
+  </div>
+
+  <section>
+    <h2>📈 Retention History & Weak Anchors</h2>
+    <svg id="retention-chart" class="chart" viewBox="0 0 600 140" aria-label="Retention history chart"></svg>
+    <p id="retention-summary" style="font-size:14px;margin-top:8px"></p>
+  </section>
+
+  <section>
+    <h2>📊 Key Results (KR1–KR6)</h2>
+    <div id="kr-grid" class="kr-list"></div>
+  </section>
+
+  <section aria-labelledby="seven">
+    <h2 id="seven">🏡 Seven everyday objects · Navigation</h2>
+    <nav aria-label="Seven everyday objects">
+      <ul class="links">
+        <li><a href="palaces/seven-objects/palace.html">🏡 Explore 3D Palace & 2D Map</a></li>
+        <li><a href="palaces/seven-objects/recall-test.html">🧪 Blinded Recall Testing Engine</a></li>
+        <li><a href="palaces/seven-objects/self-learning.html">🧠 11-Step Self-Learning Loop</a></li>
+        <li><a href="palaces/seven-objects/feedback.html">🖍️ Consolidated Feedback Hub</a></li>
+        <li><a href="palaces/seven-objects/architecture.html">🗺️ 12-Stage Production Workflow</a></li>
+        <li><a href="palaces/seven-objects/objectives.html">🎯 Objectives & Key Results</a></li>
+        <li><a href="palaces/seven-objects/stages.html">🪜 Learning Stages</a></li>
+        <li><a href="palaces/seven-objects/costs.html">💰 Costs & Provider Pricing</a></li>
+        <li><a href="palaces/seven-objects/script-feedback.html">✍️ Script Feedback</a></li>
+        <li><a href="palaces/seven-objects/storyboard-feedback.html">🖼️ Storyboard Feedback</a></li>
+        <li><a href="palaces/seven-objects/video-feedback.html">🎬 Video & Recall Feedback</a></li>
+        <li><a href="palaces/seven-objects/index.html">🏠 Palace Revision Brief</a></li>
+        <li><a href="palaces/seven-objects/story.html">🔊 Story & Audio Archive</a></li>
+        <li><a href="palaces/seven-objects/storyboard.html">🎞️ Original Storyboard (v1.0)</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section aria-labelledby="science">
+    <h2 id="science">📚 Cognitive Science Methodology</h2>
+    <ul class="links">
+      <li><a href="palaces/seven-objects/why.html">📖 Why Memory Palaces Work</a></li>
+      <li><a href="palaces/seven-objects/why-storyboard.html">📐 Eyes-Closed Recall Analysis</a></li>
+      <li><a href="palaces/seven-objects/methodology/method-of-loci.html">🏛️ Method of Loci</a></li>
+      <li><a href="palaces/seven-objects/methodology/spatial-memory.html">🗺️ Spatial Memory</a></li>
+      <li><a href="palaces/seven-objects/methodology/active-retrieval.html">⚡ Active Retrieval</a></li>
+      <li><a href="palaces/seven-objects/methodology/spaced-repetition.html">📅 Spaced Repetition</a></li>
+      <li><a href="palaces/seven-objects/methodology/dual-coding.html">🎨 Dual Coding</a></li>
+      <li><a href="palaces/seven-objects/methodology/distinctiveness.html">✨ Distinctiveness</a></li>
+      <li><a href="palaces/seven-objects/methodology/context-dependent-memory.html">🧭 Context-Dependent Memory</a></li>
+      <li><a href="palaces/seven-objects/methodology/cognitive-load.html">⚖️ Cognitive Load</a></li>
+      <li><a href="palaces/seven-objects/methodology/memory-interference.html">🔀 Memory Interference</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="create">
+    <h2 id="create">🛠️ Build & Specifications</h2>
+    <ul class="links">
+      <li><a href="specs/seven-objects.md">📋 Master Specification & Gap Analysis</a></li>
+      <li><a href="templates/palace-spec.md">📄 Copy Spec Template</a></li>
+      <li><a href="skills/memory-palace/SKILL.md">🧰 Memory Palace Skill</a></li>
+      <li><a href="skills/3d-house-website/SKILL.md">🏗️ 3D-House Modeling Skill</a></li>
+    </ul>
+  </section>
 </main>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const palace = await window.PalaceStore.loadPalace();
+  if (!palace) return;
+  const state = window.PalaceStore.getState(palace);
+  const m = window.PalaceStore.computeMetrics(palace, state);
+
+  document.getElementById('dash-objective').textContent = palace.objective;
+  document.getElementById('dash-next').textContent = m.nextAction;
+  document.getElementById('kpi-score').textContent = m.latestScore;
+  document.getElementById('kpi-spatial').textContent = m.spatialAccuracyPct + '%';
+  document.getElementById('kpi-weak').textContent = m.weakestAnchors.length
+    ? `#${m.weakestAnchors[0].beat} ${m.weakestAnchors[0].word}`
+    : 'None';
+  document.getElementById('kpi-next').textContent = m.nextTestDue;
+  document.getElementById('kpi-cost').textContent = `$${palace.costs.estimatedBaselineUsd.toFixed(2)} / $${Number(state.costLedger?.actualSpendUsd || 0).toFixed(2)}`;
+  document.getElementById('kpi-approvals').textContent = String(m.pendingApprovals);
+  document.getElementById('kpi-kr4').textContent = `${m.delayedSevenCount}/2`;
+
+  // Render KR cards
+  const krGrid = document.getElementById('kr-grid');
+  krGrid.replaceChildren();
+  for (const kr of palace.keyResults) {
+    let status = kr.status;
+    let metric = kr.metric;
+    if (kr.id === 'KR4') {
+      metric = `${m.delayedSevenCount}/2 delayed 7/7`;
+      status = m.delayedSevenCount >= 2 ? 'mastered' : 'in_progress';
+    } else if (kr.id === 'KR5') {
+      metric = m.sevenDayPass ? '7-day passed' : '0/1 7-day check';
+      status = m.sevenDayPass ? 'mastered' : 'pending';
+    } else if (kr.id === 'KR6') {
+      status = m.kr6Unlocked ? 'in_progress' : 'locked';
+      metric = m.kr6Unlocked ? 'Unlocked!' : 'Locked until KR4 & KR5';
+    }
+    const div = document.createElement('div');
+    div.className = 'kr';
+    div.innerHTML = `<span class="badge ${status}">${status}</span><span class="badge">${metric}</span><h3>${kr.id}: ${kr.title}</h3><p style="font-size:13px;margin:0">${kr.target}</p>`;
+    krGrid.append(div);
+  }
+
+  // Render retention SVG chart
+  const chart = document.getElementById('retention-chart');
+  const attempts = state.recallAttempts || [];
+  if (attempts.length) {
+    const padX = 40, padY = 20, w = 520, h = 95;
+    const pts = attempts.map((a, i) => {
+      const x = attempts.length === 1 ? padX + w / 2 : padX + (i / (attempts.length - 1)) * w;
+      const y = padY + h - ((a.orderCorrect ?? a.score ?? 0) / 7) * h;
+      return { x, y, label: `${a.orderCorrect ?? a.score}/7`, sub: a.delayLabel || a.date };
+    });
+    const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+    chart.innerHTML = `
+      <line x1="${padX}" y1="${padY}" x2="${padX+w}" y2="${padY}" stroke="#443326" stroke-dasharray="4 4"/>
+      <text x="8" y="${padY+4}" fill="#d4c0ae" font-size="11">7/7</text>
+      <line x1="${padX}" y1="${padY+h}" x2="${padX+w}" y2="${padY+h}" stroke="#443326"/>
+      <text x="8" y="${padY+h+4}" fill="#d4c0ae" font-size="11">0/7</text>
+      ${pts.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#ffc681" stroke-width="3"/>` : ''}
+      ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#ffc681"/><text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="#faeee0" font-size="11">${p.label}</text><text x="${p.x}" y="${padY+h+16}" text-anchor="middle" fill="#c6b4a3" font-size="10">${p.sub}</text>`).join('')}
+    `;
+    document.getElementById('retention-summary').textContent = `Showing ${attempts.length} recorded attempt(s). Baseline: 6/7 in shower (missed Beat 5: Teapot).`;
+  }
+});
+</script>
+</body>
 </html>

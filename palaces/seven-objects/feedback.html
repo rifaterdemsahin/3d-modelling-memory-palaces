@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🖍️ Centralized Feedback Hub · Seven Objects</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
+<script defer src="../../assets/review.js"></script>
+<style>
+:root{color-scheme:dark;--page:#211820;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffadd2;--page-border:#6c4864}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui}
+main,nav{max-width:1050px;margin:auto;padding:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--gold);border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}
+nav a[aria-current="page"]{background:var(--gold);color:#201811;font-weight:700}
+a{color:var(--gold)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:.2em 0}
+section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+select,button,textarea{font:inherit;border-radius:7px;padding:8px 12px}
+select,textarea{background:#2d202b;color:var(--ink);border:1px solid var(--page-border)}
+button{background:var(--gold);color:#201811;border:0;font-weight:600;cursor:pointer}
+button.secondary{background:#342532;color:var(--ink);border:1px solid var(--page-border)}
+.fb-card{background:#2a1d28;border:1px solid var(--page-border);border-radius:10px;padding:14px;margin:12px 0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12px}
+.badge{padding:2px 8px;border-radius:99px;border:1px solid var(--page-border);background:#1b121a}
+.quote{border-left:3px solid var(--gold);padding:4px 10px;margin:8px 0;font-style:italic;color:#f3d8e6}
+pre{background:#150f14;border:1px solid var(--page-border);border-radius:8px;padding:14px;overflow:auto;white-space:pre-wrap;font-size:13px}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="../../index.html">🏘️ Dashboard</a>
+  <a href="index.html">🏠 Overview</a>
+  <a href="palace.html">🏡 3D Palace</a>
+  <a href="recall-test.html">🧪 Recall Test</a>
+  <a href="self-learning.html">🧠 Self-learning</a>
+  <a href="feedback.html" aria-current="page">🖍️ Feedback Hub</a>
+  <a href="architecture.html">🗺️ Workflow</a>
+  <a href="costs.html">💰 Costs</a>
+</nav>
+<main>
+  <header>
+    <small>CONSOLIDATED FEEDBACK & CODEX PROMPT GENERATOR</small>
+    <h1>🖍️ Feedback Hub</h1>
+    <p>All highlights, page notes, beat notes, storyboard notes, video timestamps, and 3D location notes are unified here. Legacy storage keys are automatically migrated.</p>
+  </header>
+
+  <section>
+    <h2>Filter & Export</h2>
+    <div class="controls">
+      <select id="filter-beat">
+        <option value="all">All beats</option>
+        <option value="1">Beat 1 · Compass</option>
+        <option value="2">Beat 2 · Lantern</option>
+        <option value="3">Beat 3 · Telescope</option>
+        <option value="4">Beat 4 · Hourglass</option>
+        <option value="5">Beat 5 · Teapot</option>
+        <option value="6">Beat 6 · Violin</option>
+        <option value="7">Beat 7 · Key</option>
+      </select>
+      <select id="filter-status">
+        <option value="all">All statuses</option>
+        <option value="open">Open</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <select id="filter-priority">
+        <option value="all">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button id="btn-copy-prompt">📋 Copy improvement prompt (Codex)</button>
+      <button id="btn-backup" class="secondary">💾 Backup JSON</button>
+      <label class="secondary" style="border:1px solid var(--page-border);padding:8px 12px;border-radius:7px;cursor:pointer">
+        📂 Restore JSON <input id="btn-restore" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+    <p id="hub-status" role="status" style="color:var(--gold)"></p>
+    <div id="fb-list"></div>
+  </section>
+
+  <section>
+    <h2>Generated Codex Improvement Prompt Preview</h2>
+    <pre id="prompt-preview"></pre>
+  </section>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  const palace = await window.PalaceStore.loadPalace();
+  window.PalaceStore.migrateLegacyFeedback();
+
+  const listEl = document.getElementById('fb-list');
+  const statusEl = document.getElementById('hub-status');
+  const previewEl = document.getElementById('prompt-preview');
+  const fBeat = document.getElementById('filter-beat');
+  const fStatus = document.getElementById('filter-status');
+  const fPrio = document.getElementById('filter-priority');
+
+  function render() {
+    const all = window.PalaceStore.getReviews();
+    const state = window.PalaceStore.getState(palace);
+    const filtered = all.filter(r => {
+      if (fBeat.value !== 'all' && String(r.stage) !== fBeat.value) return false;
+      if (fStatus.value !== 'all' && (r.status || 'open') !== fStatus.value) return false;
+      if (fPrio.value !== 'all' && (r.priority || 'medium') !== fPrio.value) return false;
+      return true;
+    });
+
+    listEl.replaceChildren();
+    if (!filtered.length) {
+      listEl.innerHTML = '<p>No feedback items match the current filter.</p>';
+    } else {
+      for (const item of filtered) {
+        const card = document.createElement('div');
+        card.className = 'fb-card';
+        card.innerHTML = `
+          <div class="badges">
+            <span class="badge">${item.priority || 'medium'}</span>
+            <span class="badge">${item.status || 'open'}</span>
+            ${item.stage ? `<span class="badge">Beat ${item.stage}</span>` : ''}
+            ${item.category ? `<span class="badge">${item.category}</span>` : ''}
+            ${item.version ? `<span class="badge">v${item.version}</span>` : ''}
+          </div>
+          <strong>${item.title || item.page}</strong>
+          ${item.quote ? `<div class="quote">“${item.quote}”</div>` : ''}
+          <p>${item.note || ''}</p>
+          ${item.screenshotDataUrl ? `<img src="${item.screenshotDataUrl}" alt="Screenshot" style="max-width:260px;border-radius:6px;margin-top:8px;display:block">` : ''}
+        `;
+        const actions = document.createElement('div');
+        actions.className = 'controls';
+        const toggle = document.createElement('button');
+        toggle.className = 'secondary';
+        toggle.textContent = item.status === 'resolved' ? 'Reopen' : 'Mark resolved';
+        toggle.onclick = () => {
+          item.status = item.status === 'resolved' ? 'open' : 'resolved';
+          window.PalaceStore.saveReviews(all);
+          render();
+        };
+        const del = document.createElement('button');
+        del.className = 'secondary';
+        del.textContent = 'Delete';
+        del.onclick = () => {
+          window.PalaceStore.saveReviews(all.filter(x => x.id !== item.id));
+          render();
+        };
+        actions.append(toggle, del);
+        card.append(actions);
+        listEl.append(card);
+      }
+    }
+    previewEl.textContent = window.PalaceStore.buildCodexPrompt(palace, state, filtered);
+  }
+
+  [fBeat, fStatus, fPrio].forEach(el => el.addEventListener('change', render));
+  window.addEventListener('palace-reviews-changed', render);
+
+  document.getElementById('btn-copy-prompt').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(previewEl.textContent);
+      statusEl.textContent = 'Copied structured Codex prompt to clipboard!';
+    } catch {
+      statusEl.textContent = 'Clipboard unavailable — copy directly from the preview below.';
+    }
+  };
+
+  document.getElementById('btn-backup').onclick = () => {
+    const blob = new Blob([window.PalaceStore.exportBackup()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'memory-palace-backup.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    statusEl.textContent = 'Backup downloaded.';
+  };
+
+  document.getElementById('btn-restore').onchange = async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      window.PalaceStore.importBackup(await file.text());
+      statusEl.textContent = 'Backup restored successfully.';
+      render();
+    } catch {
+      statusEl.textContent = 'Invalid JSON backup file.';
+    }
+  };
+
+  render();
+});
+</script>
+</body>
+</html>

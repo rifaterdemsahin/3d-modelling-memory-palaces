@@ -1,96 +1,94 @@
-# Project Specification — 3D Memory Palace House
+# Master Specification — 3D Memory Palace (`seven-objects`)
 
-This document specifies how to build, extend, and deploy the **7-Word 3D Memory Palace** proof of concept, combining [3D-house skill](../skills/3d-house-website/SKILL.md) architectural modeling with the **Method of Loci** extreme-storyboarding technique.
-
----
-
-## 1. Core Architecture & Pages
-
-| File | Purpose |
-| :--- | :--- |
-| `parts.json` | Millimeter-accurate 3D blueprint (56 parts: site, foundation, floor bays, stucco walls, glass windows, timber roof beams, slate roof slopes, interior furniture, and 7 memory items). |
-| `palaces/seven-objects/palace.html` | Interactive Three.js 3D house with Story Flight (1–7), 3D character/story props, floating `CanvasTexture` plaques, Build Order explode/rebuild mode, `WASD` + `←`/`→` + `+`/`-` controls, collapsible panels, and TTS narration. |
-| `storyboard.html` | 7-frame visual storyboard (*The Little Girl & The Hungry Wolf*) with SVG scene sketches, 3D staging notes, and direct `/?stage=N` deep-links into the 3D house. |
-| `story.html` | Single-page story document with embedded Azure Storage Kokoro audio players, per-stage feedback boxes, an overall feedback textbox, and bottom Clipboard/JSON export. |
-| `why.html` | Cognitive science explanation of why Memory Palaces work and archive links to all Azure MP3 recordings. |
-| `Dockerfile`, `Caddyfile` and `fly.toml` | Caddy serves the palace directory and redirects old bookmarks. |
+This specification defines the architecture, gap analysis, single source of truth, spatial encoding design, recall testing engine, cost controls, and measurable acceptance criteria for the **7-Word 3D Memory Palace** (`palaces/seven-objects`).
 
 ---
 
-## 2. 3D House & `parts.json` Contract (`SKILL.md`)
+## 1. Objective & Baseline
 
-Every entry in `parts.json` follows the schema:
-- `id`, `name`, `group` (`site`, `foundation`, `ground_floor`, `outside_finish`, `roof`, `interior`, `memory_items`)
-- `buildOrder` (1..56), `material`, `colorHex`
-- `realSizeMm`, `positionMm`, `rotationDeg`
-- `sitsOn`, `arrivesFrom`, `whatItDoes`
-- Optional `shape` and `memoryStation` (1..7)
-
-The 3D scene renders one mesh/group per `parts.json` entry (56/56 match), supporting:
-1. **Story Flight Mode**: Damped camera flight between stations 1–7 along a `CatmullRomCurve3` golden path, with Roof Cutaway (`Roof: Lifted` / `Shown`) and Quiz Mode.
-2. **Build Order Mode**: Scrubs or animates all 56 parts from `positionMm + arrivesFrom` to `positionMm` in `buildOrder`.
-
----
-
-## 3. Extreme Storyboard & 3D Props ("Little Girl & The Hungry Wolf")
-
-| Stage | Word | Room / Anchor | 3D Scene Implementation |
-| :---: | :--- | :--- | :--- |
-| 1 | **COMPASS** | Entry Foyer (Console Table) | Stylized Little Girl in red cloak + Hungry Wolf with glowing red eyes lunging at doorway + spinning brass Compass |
-| 2 | **LANTERN** | Fireplace Hearth (Mantel) | Wolf Jaws & teeth arch framing the glowing amber Lantern |
-| 3 | **TELESCOPE** | North Window Nook (Tripod) | Brass Telescope angled downward toward a dark crimson Wolf Stomach vortex ring |
-| 4 | **HOURGLASS** | Dining Room (Oak Table) | Crystal Hourglass draining on the central oak table |
-| 5 | **TEAPOT** | Kitchen Island (Marble Top) | Copper Teapot + white porcelain teacup & saucer |
-| 6 | **VIOLIN** | Reading Alcove (Bookshelf) | Mahogany Violin with pulsing golden sound-wave rings |
-| 7 | **KEY** | Study Desk | Gleaming golden survival Key on the writer's desk |
+- **Objective**: Develop the learner's ability to remember information through a reusable, interactive 3D memory palace that can be built, experienced, evaluated, and continuously improved.
+- **Recorded Baseline (2026-12-26, Offline Shower Test)**: **6/7** recalled in order (`Compass`, `Lantern`, `Telescope`, `Hourglass`, ~~`Teapot`~~, `Violin`, `Key`).
+  - **Root Cause**: The learner relied primarily on the narrative story and insufficiently on spatial locations, skipping the **White Marble Kitchen Island** (Anchor 5) between the **Oak Dining Table** (Anchor 4) and the **Reading Alcove Bookshelf** (Anchor 6).
+- **Key Results**:
+  - **KR1**: Build a reusable memory palace creation and iteration workflow.
+  - **KR2**: Associate every word with a distinct, permanent spatial location.
+  - **KR3**: Complete a measurable feedback, revision, and retesting cycle.
+  - **KR4**: Recall 7/7 words in order without assistance on two delayed attempts.
+  - **KR5**: Retain the sequence after seven days.
+  - **KR6**: Transfer the technique to seven unfamiliar technical terms (**LOCKED** until KR4 & KR5 mastery).
 
 ---
 
-## 4. Controls & Collapsible UI
+## 2. Gap Analysis & Objective Alignment Matrix
 
-- **`W` / `A` / `S` / `D`**: Smooth horizontal camera walk-through inside the house.
-- **`←` / `→`**: Jump between the 7 words/stations.
-- **`+` / `-`** (or top-bar `+` / `−`): Zoom camera in and out.
-- **Collapsible Panels**: Top Bar (`▾` / `▸ Menu`), Main Left Panel (`▾ Collapse` / `▸ Expand`), Story & Navigation section, Stage Feedback box, and Part Inspector.
-
----
-
-## 5. Voice / TTS Fallback & Azure Storage
-
-1. **TTS Fallback Order** in `palace.html`. Visitors confirm one configured paid provider before that request. Archived or browser playback is available as fallback:
-   `Fish Audio` → `OpenRouter Audio` → `DeepInfra Kokoro (hexgrad/Kokoro-82M)` → `Azure Storage MP3` → `Browser SpeechSynthesis`.
-2. **Secrets handling**. Static pages receive no server API keys. A visitor can supply their own playback key through the existing voice settings and confirm each paid play request.
-3. **Azure Storage**: Kokoro MP3 recordings are stored in `deliverypilot-rg / dpprojects / memory-palace-audio`.
+| Requirement | Current Implementation (v1.0) | Evidence | Missing Functionality | Impact on Recall | Recommended Fix | Priority | Acceptance Criteria |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| Consistent spatial narrative | Wolf story in `palace.html`, `story.html`, `storyboard.html` vs. spatial route in `index.html`, `script-feedback.html` | `palace.html` spawns wolf meshes; `script-feedback.html` uses spatial cues | Single unified spatial narrative with v1.0 preserved for comparison | **High** — story-only chaining caused Beat 5 skip | Unify on spatial route in `palace.json` v2.0; add v1.0/v2.0 toggle in `palace.html` | P0 | All pages read from `palace.json` v2.0; v1.0 wolf mode preserved as toggle |
+| Single source of truth | Data duplicated across 14 HTML files and `parts.json` | Hardcoded arrays in `palace.html`, `architecture.html`, `script-feedback.html` | Central `palace.json` driving pages & tests | **High** — edits drift between script, storyboard, and 3D scene | Create `palace.json` + `assets/palace-store.js` | P0 | `palace.json` matches `parts.json` 3D coordinates 7/7; automated test passes |
+| Strong spatial encoding (Beat 4→5→6) | Teapot sits statically on marble island; no 2D floor plan | `parts.json` `mem-5-teapot` has no steam/sound/threshold cue | Continuous first-person cues, steam plume, kettle whistle, 2D floor plan | **Critical** — directly addresses the forgotten 5th word | Add 3D steam plume + optional whistle audio + synced 2D SVG floor plan + practice modes | P0 | 3D scene & 2D floor plan support Guided, Independent, Location-only, Object-hidden, Forward, Reverse, Random |
+| Genuine recall testing engine | Free-text `<textarea id="n0">` in `video-feedback.html` | `video-feedback.html` line 32 | Blinded testing UI, timers, intervals, error classification, offline log | **Critical** — impossible to measure KR3/KR4/KR5 objectively | Build `recall-test.html` with blinded slots, interval tracking, auto-scoring, offline shower log | P0 | Tests hide answers/clues; auto-computes order, spatial accuracy, transpositions, weak anchors |
+| Consolidated feedback & prompt export | 5 separate `localStorage` keys across pages | `review.js`, `palace.html`, `script-feedback.html`, `storyboard-feedback.html`, `video-feedback.html` | Unified store, priority/status, screenshots, Codex prompt export, backup/restore | **Medium** — slows iteration cycle | Upgrade `review.js` + `palace-store.js` + `feedback.html` with migration & prompt generator | P1 | Legacy keys auto-migrated; "Copy improvement prompt" includes objective, evidence, quote, files, criteria |
+| Learning dashboard & dynamic stages | Static links on root `index.html`; static text on `stages.html` | `index.html` (45 lines), `stages.html` (23 lines) | Live evidence-derived metrics, retention chart, KR progress, next action | **Medium** — learner cannot see progress or next step | Turn `index.html` into live dashboard powered by `palace-store.js` | P1 | Dashboard displays real baseline (6/7), weakest anchor (Teapot), KR1–KR6 status, next test |
+| Self-learning feedback loop | Static numbered list in `self-learning.html` | `self-learning.html` | Structured 11-step loop: failure → hypothesis → costed fix → approval → retest | **High** — no link between forgotten word and targeted regeneration | Build interactive 11-step loop in `self-learning.html` | P1 | Learner can log Beat 5 failure, approve targeted change, compare v1.0 vs v2.0 |
+| Approved visual assets & 480p video | Schematic CSS/SVG frames; 480p movie not yet generated | `storyboard-feedback.html` CSS boxes; `video-feedback.html` local file input | Explicit batch approval workflow; 480p Kling 4.5 Preview cut | **Medium** — awaits user approval | Keep generation gated behind explicit approval; provide 3D/SVG preview & approval log | P1 | Zero unapproved API calls; cost tracker separates estimated vs actual spend |
+| Cognitive science grounding | Brief `why.html` and `why-storyboard.html` | `palaces/seven-objects/why.html` | Dedicated pages for all 9 mechanisms with primary citations | **Medium** — clarifies why features exist and what needs testing | Create 9 methodology pages under `palaces/seven-objects/methodology/` | P2 | All 9 mechanisms have dedicated pages with citations, feature mapping, and testable assumptions |
 
 ---
 
-## 6. Feedback Collection
+## 3. Repository Architecture
 
-- Per-stage ratings (`🔥 Vivid`, `👍 Clear`, `✏️ Needs Tweak`) and notes are persisted in `localStorage` (`memory_palace_feedback_v1`) and shared across `palace.html` and `story.html`.
-- `palace.html` provides **Stage-by-Stage Feedback** with **Bulk Feedback** (apply one note or `1: ...`..`7: ...` numbered lines to all 7 stages), **Copy All Feedback**, and **Download JSON**.
-
----
-
-## 7. Build, Deploy & Verify
-
-```bash
-# Local preview (port > 30000)
-python3 -m http.server 30087
-open -a "Google Chrome" http://localhost:30087
-
-# Deploy to Fly.io
-fly deploy --yes
+```text
+3d-modelling-memory-palaces/
+├── index.html                          # Live Learning Dashboard & Palace Directory
+├── assets/
+│   ├── palace-store.js                 # Single-source loader, localStorage migration, scoring, backup/restore
+│   ├── review.css                      # Consolidated feedback drawer & highlight styles
+│   └── review.js                       # Upgraded cross-page feedback, prompt generator & screenshot support
+├── specs/
+│   └── seven-objects.md                # This master specification
+├── templates/
+│   └── palace-spec.md                  # Reusable template for future palaces
+├── skills/                             # Reusable agent & workflow skills
+├── tests/
+│   └── verify_palace.py                # Automated integrity, coordinate, link & secret checks
+└── palaces/
+    └── seven-objects/
+        ├── palace.json                 # Single source of truth (v2.0.0 + v1.0.0 history)
+        ├── parts.json                  # 56-part millimeter 3D architectural blueprint
+        ├── index.html                  # Palace overview
+        ├── palace.html                 # 3D Three.js palace + synced 2D floor plan + practice modes
+        ├── recall-test.html            # Blinded recall testing engine + offline logger
+        ├── self-learning.html          # 11-step failure-to-revision loop
+        ├── feedback.html               # Centralized feedback hub + Codex prompt exporter
+        ├── architecture.html           # Interactive 12-stage bidirectional workflow + 2D diagram
+        ├── objectives.html             # KR1–KR6 tracker (KR6 locked until mastery)
+        ├── stages.html                 # Dynamic stage status (Planned/Implemented/Tested/Approved/Mastered)
+        ├── costs.html                  # Provider cost calculator & ledger (DeepInfra + fal.ai)
+        ├── script-feedback.html        # Stage 3 script review
+        ├── storyboard-feedback.html    # Stage 4/5 paired frame review
+        ├── video-feedback.html         # Stage 7 480p video review & timestamped notes
+        ├── story.html                  # Full story & Azure Kokoro audio archive
+        ├── storyboard.html             # Original v1.0 storyboard (preserved)
+        ├── why.html                    # Cognitive science overview & links
+        ├── why-storyboard.html         # Eyes-closed recall analysis
+        └── methodology/                # 9 dedicated cognitive science pages
 ```
 
+---
 
-## Practice cut and recall
+## 4. Cost & Approval Policy
 
-- Baseline 6/7. Prioritize the oak dining table → marble kitchen island → bookshelf handoff.
-- Review seven location anchors and fourteen paired storyboard frames. Approve each proposed image, audio, or video batch before generation.
-- Start with a 480p Kling 4.5 Preview practice cut of up to 45 seconds. Revise weak cues at 480p and submit targeted retakes for approval.
-- Keep the 480p movie when two delayed, unaided attempts reach 7/7 in order. Consider 1080p only for a specific need and with separate approval.
-- Invite the learner to supply seven unfamiliar technical words after the basic recall target is met.
+1. **Zero unapproved generation**: Never call paid image, narration, or video APIs without explicit user approval for the specific batch, beat IDs, model, quantity/seconds, and cost cap.
+2. **480p-first strategy**: Test the problematic kitchen transition (Beats 4→5→6) first, then approve a 480p Kling 4.5 Preview practice cut (up to 45s, ~$2.97). Keep 480p if KR4/KR5 are achieved; consider 1080p only with separate approval.
+3. **No client secrets**: Never embed provider credentials in HTML, JS, JSON, or Git history.
 
-[Palace overview](../palaces/seven-objects/index.html) · [Project template](../templates/palace-spec.md) · [Production skill](../skills/memory-palace/SKILL.md)
+---
 
-[Objective and key results](../palaces/seven-objects/objectives.html) tracks palace iteration and delayed recall.
+## 5. Acceptance Criteria for Definition of Done
+
+1. `palace.json` is the single source of truth and matches `parts.json` coordinates for all 7 stations.
+2. Every page loads `palace-store.js` and `review.js`, preserving existing bookmarks and migrating legacy `localStorage` feedback without data loss.
+3. `palace.html` provides continuous first-person navigation, enhanced Beat 5 (Teapot) steam/whistle/marble cues, a synchronized interactive 2D floor plan, and all 7 practice modes.
+4. `recall-test.html` hides answers/clues during testing, logs both app-administered and offline real-world attempts, and auto-calculates scores without fabricating results.
+5. All 9 cognitive methodology pages exist with primary citations and testable assumptions.
+6. Automated tests pass, changes are committed, pushed to `main`, deployed to Fly.io, and verified live.
