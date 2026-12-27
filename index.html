@@ -19,7 +19,8 @@ p{color:var(--muted)}
 a{color:var(--gold);text-underline-offset:4px}
 section{padding:22px 0;border-top:1px solid var(--line);margin-top:24px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;transition:border-color .15s,background .15s}
+.kpi:hover,.kpi:focus-visible{border-color:var(--gold);background:#38291f}
 .kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .kpi strong{display:block;font-size:1.5rem;color:var(--gold);margin-top:4px}
 .action-banner{background:#2b1f17;border:1px solid var(--gold);border-radius:10px;padding:14px 18px;margin:16px 0}
@@ -55,14 +56,14 @@ svg.chart{width:100%;height:140px;background:#1d1612;border:1px solid var(--line
   </div>
 
   <div class="kpis">
-    <div class="kpi"><small>🧠 Current Recall Score</small><strong id="kpi-score">—</strong></div>
-    <div class="kpi"><small>🗺️ Spatial Accuracy</small><strong id="kpi-spatial">—</strong></div>
-    <div class="kpi"><small>🔥 Weakest Anchor</small><strong id="kpi-weak">—</strong></div>
-    <div class="kpi"><small>📅 Next Recall Test</small><strong id="kpi-next" style="font-size:1.1rem">—</strong></div>
-    <div class="kpi"><small>🎬 Current Video Cut</small><strong id="kpi-video" style="font-size:1.1rem">480p (Pending)</strong></div>
-    <div class="kpi"><small>💰 Est. / Actual Cost</small><strong id="kpi-cost" style="font-size:1.2rem">—</strong></div>
-    <div class="kpi"><small>✅ Pending Approvals</small><strong id="kpi-approvals">—</strong></div>
-    <div class="kpi"><small>🏆 KR4 Delayed 7/7</small><strong id="kpi-kr4">—</strong></div>
+    <a class="kpi" href="palaces/seven-objects/recall-test.html"><small>🧠 Current Recall Score</small><strong id="kpi-score">—</strong></a>
+    <a class="kpi" href="palaces/seven-objects/palace.html"><small>🗺️ Spatial Accuracy</small><strong id="kpi-spatial">—</strong></a>
+    <a class="kpi" href="palaces/seven-objects/self-learning.html"><small>🔥 Weakest Anchor</small><strong id="kpi-weak">—</strong></a>
+    <a class="kpi" href="palaces/seven-objects/recall-test.html"><small>📅 Next Recall Test</small><strong id="kpi-next" style="font-size:1.1rem">—</strong></a>
+    <a class="kpi" href="palaces/seven-objects/video-feedback.html"><small>🎬 Current Video Cut</small><strong id="kpi-video" style="font-size:1.1rem">480p (Pending)</strong></a>
+    <a class="kpi" href="palaces/seven-objects/costs.html"><small>💰 Est. / Actual Cost</small><strong id="kpi-cost" style="font-size:1.2rem">—</strong></a>
+    <a class="kpi" href="palaces/seven-objects/architecture.html#approval"><small>✅ Pending Approvals</small><strong id="kpi-approvals">—</strong></a>
+    <a class="kpi" href="palaces/seven-objects/objectives.html"><small>🏆 KR4 Delayed 7/7</small><strong id="kpi-kr4">—</strong></a>
   </div>
 
   <section>
