@@ -30,7 +30,7 @@ This specification defines the architecture, gap analysis, single source of trut
 | Consolidated feedback & prompt export | 5 separate `localStorage` keys across pages | `review.js`, `palace.html`, `script-feedback.html`, `storyboard-feedback.html`, `video-feedback.html` | Unified store, priority/status, screenshots, Codex prompt export, backup/restore | **Medium** — slows iteration cycle | Upgrade `review.js` + `palace-store.js` + `feedback.html` with migration & prompt generator | P1 | Legacy keys auto-migrated; "Copy improvement prompt" includes objective, evidence, quote, files, criteria |
 | Learning dashboard & dynamic stages | Static links on root `index.html`; static text on `stages.html` | `index.html` (45 lines), `stages.html` (23 lines) | Live evidence-derived metrics, retention chart, KR progress, next action | **Medium** — learner cannot see progress or next step | Turn `index.html` into live dashboard powered by `palace-store.js` | P1 | Dashboard displays real baseline (6/7), weakest anchor (Teapot), KR1–KR6 status, next test |
 | Self-learning feedback loop | Static numbered list in `self-learning.html` | `self-learning.html` | Structured 11-step loop: failure → hypothesis → costed fix → approval → retest | **High** — no link between forgotten word and targeted regeneration | Build interactive 11-step loop in `self-learning.html` | P1 | Learner can log Beat 5 failure, approve targeted change, compare v1.0 vs v2.0 |
-| Approved visual assets & 480p video | Schematic CSS/SVG frames; 480p movie not yet generated | `storyboard-feedback.html` CSS boxes; `video-feedback.html` local file input | Explicit batch approval workflow; 480p Kling 4.5 Preview cut | **Medium** — awaits user approval | Keep generation gated behind explicit approval; provide 3D/SVG preview & approval log | P1 | Zero unapproved API calls; cost tracker separates estimated vs actual spend |
+| Approved visual assets & 480p video | Schematic CSS/SVG frames; 480p movie not yet generated | `storyboard-feedback.html` CSS boxes; `video-feedback.html` local file input | Explicit batch approval workflow; locally downscaled 480p Muse Video 2 cut | **Medium** — awaits user approval | Keep generation gated behind explicit approval; provide 3D/SVG preview & approval log | P1 | Zero unapproved API calls; cost tracker separates estimated vs actual spend |
 | Cognitive science grounding | Brief `why.html` and `why-storyboard.html` | `palaces/seven-objects/why.html` | Dedicated pages for all 9 mechanisms with primary citations | **Medium** — clarifies why features exist and what needs testing | Create 9 methodology pages under `palaces/seven-objects/methodology/` | P2 | All 9 mechanisms have dedicated pages with citations, feature mapping, and testable assumptions |
 
 ---
@@ -79,7 +79,7 @@ This specification defines the architecture, gap analysis, single source of trut
 ## 4. Cost & Approval Policy
 
 1. **Zero unapproved generation**: Never call paid image, narration, or video APIs without explicit user approval for the specific batch, beat IDs, model, quantity/seconds, and cost cap.
-2. **480p-first strategy**: Test the problematic kitchen transition (Beats 4→5→6) first, then approve a 480p Kling 4.5 Preview practice cut (up to 45s, ~$2.97). Keep 480p if KR4/KR5 are achieved; consider 1080p only with separate approval.
+2. **480p-first strategy**: Test the problematic kitchen transition (Beats 4→5→6) first, then approve a locally downscaled 480p Muse Video 2 practice cut (up to 45s, ~$3.60). Keep 480p if KR4/KR5 are achieved; consider 1080p only with separate approval.
 3. **No client secrets**: Never embed provider credentials in HTML, JS, JSON, or Git history.
 
 ---
@@ -92,3 +92,7 @@ This specification defines the architecture, gap analysis, single source of trut
 4. `recall-test.html` hides answers/clues during testing, logs both app-administered and offline real-world attempts, and auto-calculates scores without fabricating results.
 5. All 9 cognitive methodology pages exist with primary citations and testable assumptions.
 6. Automated tests pass, changes are committed, pushed to `main`, deployed to Fly.io, and verified live.
+
+## Muse production budget
+
+Use fal Muse Image 2 for seven frame pairs ($0.14 per pass, $0.56 for 56 candidates). Muse Video 2 produces seven 720p shots of 6, 6, 6, 6, 8, 6 and 7 seconds ($3.60). Export 480p locally. Review beats 4–6 first and reuse approved shots. Get separate approval for each batch and retry.

@@ -182,3 +182,16 @@
 #palace-deploy-footer a {
   color: var(--gold, #ffc681);
 }
+
+#site-tools { display:flex; position:sticky; top:0; z-index:3500; align-items:center; gap:10px; padding:8px 14px; background:#151a20; border-bottom:1px solid #ffffff33; font:15px/1.4 system-ui; }
+#site-tools > a { text-decoration:none; font-size:21px; }
+#site-tools input, #site-tools button { box-sizing:border-box; padding:7px 12px; height:36px; margin:0; border-radius:7px; font:inherit; }
+#site-tools input { background:#252b33; border:1px solid #80868d; color:white; min-width:0; width:min(47vw,450px); flex:1; max-width:480px; }
+#site-tools button { width:auto; white-space:nowrap; cursor:pointer; margin-left:auto; }
+#site-pages { position:absolute; top:100%; right:0; width:min(325px,100vw); padding:12px; box-sizing:border-box; background:#151a20; color:white; max-height:calc(100dvh - 56px); overflow:auto; box-shadow:0 12px 40px #0007; }
+#site-pages a { display:block; color:#fff4e3; text-decoration:none; padding:9px 12px; border-radius:5px; text-transform:capitalize; }
+#site-pages a:hover, #site-pages a:focus, #site-pages a[aria-current] { background:#384c59; }
+#palace-theme { top:62px; }
+#topbar.topbar { top:64px; }
+#story-panel.story-panel { max-height:calc(100vh - 155px); }
+html { scroll-padding-top:65px; }

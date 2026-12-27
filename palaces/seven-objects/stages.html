@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../assets/review.css">
 <script defer src="../../assets/palace-store.js"></script>
 <script defer src="../../assets/review.js"></script>
+<script defer src="../../assets/navigation.js"></script>
 <style>
 :root{color-scheme:dark;--page:#2b1c16;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffb582;--page-border:#80604d}
 *{box-sizing:border-box}
@@ -33,7 +34,7 @@ section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
   <a href="stages.html" aria-current="page">🪜 Stages</a>
   <a href="objectives.html">🎯 Objectives</a>
 </nav>
-<main>
+<main><a href="generative-ai.html">✨ Review the 14 connected Muse prompts</a>
   <header>
     <small>EVIDENCE-DERIVED LEARNING PROGRESSION</small>
     <h1>🪜 Learning Stages</h1>
@@ -51,7 +52,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   const items = [
     { title: '1. Baseline & Spatial Route', status: 'Tested', desc: `Recorded baseline: ${m.latestScore} (${m.spatialAccuracyPct}% spatial). Focus on Oak Dining Table → White Marble Kitchen Island → Bookshelf.`, link: 'palace.html', cta: '🏡 Practice 3D Route' },
     { title: '2. Review Paired Visual Cues', status: 'Implemented', desc: '14 paired start/end frames defined in palace.json v2.0.0. Approve batch before generating external images.', link: 'storyboard-feedback.html', cta: '🖼️ Review Storyboard' },
-    { title: '3. Test 480p Practice Cut', status: 'Pending Approval', desc: 'Test Beats 4–6 kitchen handoff first, then approve Kling 4.5 Preview 480p cut (<= 45s).', link: 'costs.html', cta: '💰 Review Budget & Approval' },
+    { title: '3. Test 480p Practice Cut', status: 'Pending Approval', desc: 'Test Beats 4–6 kitchen handoff first, then approve Muse Video 2 clips at 720p and export the 480p cut (<= 45s).', link: 'costs.html', cta: '💰 Review Budget & Approval' },
     { title: '4. Confirm Delayed Recall (KR4 & KR5)', status: m.kr6Unlocked ? 'Mastered' : 'In Progress', desc: `Delayed 7/7 attempts: ${m.delayedSevenCount}/2. 7-day retention: ${m.sevenDayPass ? 'Passed' : 'Pending'}.`, link: 'recall-test.html', cta: '🧪 Run Blinded Test' },
     { title: '5. Transfer to 7 Technical Terms (KR6)', status: m.kr6Unlocked ? 'Unlocked' : 'Locked', desc: m.kr6Unlocked ? 'KR4 and KR5 mastered! Supply 7 unfamiliar technical terms to build Palace #2.' : 'Locked until KR4 (two delayed 7/7 attempts) and KR5 (7-day retention) are achieved.', link: 'objectives.html', cta: '🎯 View Key Results' }
   ];

@@ -66,6 +66,11 @@
     "weakAnchors": [5],
     "notes": "Relied primarily on the story and insufficiently on spatial locations. Skipped the white marble kitchen island between the oak dining table and the reading alcove bookshelf."
   },
+  "museStoryboard": {
+    "version": "Muse v1",
+    "style": "One continuous first-person walk through a compact English cottage. Cinematic realistic 3D interior, 16:9, 1280 × 720, natural 32 mm perspective, level horizon, eye height 1.55 m. Cream plaster, dark oak trim, honey oak floor, muted sage accents. Soft late-afternoon daylight through the north window, warm amber practical light, consistent exposure. Keep architectural lines straight and the main object sharply readable. No people, lettering, captions, arrows, logos or extra copies of the hero object.",
+    "continuity": "Use the supplied preceding frame as the visual reference. Preserve the room, furniture, object shapes and light. Continue from that viewpoint with only the changes described below."
+  },
   "beats": [
     {
       "beat": 1,
@@ -88,8 +93,8 @@
         "kinesthetic": "Cold heavy brass rim resting on the near corner of the console",
         "transition": "Needle points directly across the room to the limestone fireplace hearth"
       },
-      "startFramePrompt": "First-person view entering oak front door into warm foyer, brass compass resting on near corner of walnut console table, realistic 3D interior, 16:9",
-      "endFramePrompt": "Close-up of brass compass on walnut console with needle snapping toward the distant limestone fireplace mantel visible in background, warm lighting",
+      "startFramePrompt": "Look through the open oak front door. A dark walnut console runs along the left wall. A palm-sized brass compass with an ivory dial and red needle rests on its near corner, lower left. Beyond the console, center the pale limestone fireplace and its thick oak mantel with one unlit amber lantern.",
+      "endFramePrompt": "Move closer to the same compass. Its red needle is now aligned with the limestone fireplace at center. Keep the compass rim in the lower left and reveal the unlit hexagonal amber lantern centered on the mantel. The fireplace fills the upper half.",
       "narration": "On the foyer console, the compass points to the fireplace.",
       "durationSec": 6,
       "approvalStatus": "pending_approval",
@@ -117,8 +122,8 @@
         "kinesthetic": "Radiant heat from the limestone hearth and rough oak mantel edge",
         "transition": "Golden light beam lands directly on the tripod legs at the north window nook"
       },
-      "startFramePrompt": "First-person approach from foyer to stone fireplace, unlit amber glass lantern centered on oak mantel shelf",
-      "endFramePrompt": "Amber lantern blazing brightly on oak mantel, throwing a focused golden light beam toward the north window tripod",
+      "startFramePrompt": "Continue forward on the compass needle’s axis. Let the console edge slip out at lower left. The limestone fireplace now fills the view. The same unlit hexagonal amber-glass lantern with a black iron loop sits at the center of the thick oak mantel. A cool mullioned window appears on the right.",
+      "endFramePrompt": "Keep the lantern on the same mantel, now alight. Turn slightly right, leaving the lantern on the left third. A narrow amber beam crosses a little dust and lands on a brass telescope on a dark three-legged tripod beside the black-mullioned north window on the right.",
       "narration": "On the mantel, the lantern lights the north window.",
       "durationSec": 6,
       "approvalStatus": "pending_approval",
@@ -146,8 +151,8 @@
         "kinesthetic": "Cool glass pane behind the bench and smooth brass eyepiece",
         "transition": "Sightline along the telescope barrel points dead-center onto the oak dining table"
       },
-      "startFramePrompt": "Following amber light beam to brass telescope on tripod beside cool north window nook bench",
-      "endFramePrompt": "Brass telescope tilted inward toward center of room, oak dining table clearly visible along its sightline",
+      "startFramePrompt": "Follow the amber beam from the left edge to the same brass telescope beside the north window. Its long tube and three dark wood tripod legs are fully visible beside a low sage cushion. Keep the window behind it and the edge of a rectangular oak dining table on the right.",
+      "endFramePrompt": "Arc around the tripod toward the room. The telescope stays in the left foreground, its brass tube now aimed inward along a diagonal to a single crystal hourglass with dark walnut caps and golden sand, centered on the rectangular oak dining table. Keep the table centered beyond the tube.",
       "narration": "At the north window, the telescope points to the dining table.",
       "durationSec": 6,
       "approvalStatus": "pending_approval",
@@ -175,8 +180,8 @@
         "kinesthetic": "Solid, wide oak table surface grounding the center of the house",
         "transition": "Camera turns 90 degrees toward the bright white marble kitchen island"
       },
-      "startFramePrompt": "First-person glide from north window to center of solid oak dining table with crystal hourglass draining golden sand",
-      "endFramePrompt": "Last grain falls in hourglass on oak dining table as camera pivots toward bright kitchen opening and white marble island",
+      "startFramePrompt": "Move down the telescope’s sightline. Keep the brass rim barely visible at lower left. Center the upright walnut-capped crystal hourglass on the oak table, the upper bulb half full of golden sand. Beyond the table on the left, an open doorway shows the white edge of a kitchen island.",
+      "endFramePrompt": "Lean toward the hourglass and turn left toward the kitchen. The last grain hangs above the lower pile. Keep the hourglass on the right third and align the kitchen opening at center. Through it show one small copper teapot on a white marble island with a sage base.",
       "narration": "On the oak table, the hourglass runs out. A whistle comes from the kitchen.",
       "durationSec": 6,
       "approvalStatus": "pending_approval",
@@ -204,8 +209,8 @@
         "kinesthetic": "Cool smooth stone marble countertop vs hot vibrating copper handle",
         "transition": "Thick steam ribbon drifts south-east directly into the tall mahogany bookshelf"
       },
-      "startFramePrompt": "Cross kitchen threshold onto bright white veined Carrara marble island on sage cabinet base; gleaming copper teapot centered alone",
-      "endFramePrompt": "Copper teapot whistling on white marble island, thick white steam plume curling out of spout toward tall mahogany bookshelf in background",
+      "startFramePrompt": "Cross the same opening, with a sliver of the oak table on the right. Center a round burnished copper teapot, black arched handle, domed lid, curved spout facing right. Show it alone on a broad white Carrara marble slab with a distinct diagonal grey vein and visible sage drawers. Keep the spout clear against the wall.",
+      "endFramePrompt": "Move in for a three-quarter view of the same copper teapot. Hold the handle, lid, right-facing spout, diagonal marble vein and sage drawers in view. A bright ribbon of steam curls right toward a tall mahogany bookshelf in the adjoining alcove. A reddish violin on a stand is just visible beside the shelf. The pot dominates the left half.",
       "narration": "On the marble island, the copper teapot whistles. Its steam curls toward the bookshelf.",
       "durationSec": 8,
       "approvalStatus": "needs_revision",
@@ -238,8 +243,8 @@
         "kinesthetic": "Tactile wood resonance through the floor toward the study corner",
         "transition": "Visible golden sound ripples strike the study desk drawer, popping it open"
       },
-      "startFramePrompt": "Follow white steam ribbon to mahogany violin on oak stand beside tall bookshelf packed with books",
-      "endFramePrompt": "Violin strings vibrating with visible golden sound ripples traveling across to open the study desk drawer",
+      "startFramePrompt": "Track the same steam ribbon entering from the left. The edge of the white marble remains at lower left. Center one polished reddish mahogany violin upright on a small oak stand beside the tall bookshelf, its four strings and bridge clearly visible. A study desk is visible to the right.",
+      "endFramePrompt": "Pan gently right. Keep the violin and bookshelf on the left, the strings vibrating with a subtle golden ripple. The ripple reaches a small brass pull on the right-hand oak writing desk. Its shallow drawer has slid halfway open, revealing a glint of gold against dark green felt.",
       "narration": "Beside the bookshelf, the violin shakes the study drawer open.",
       "durationSec": 6,
       "approvalStatus": "pending_approval",
@@ -267,8 +272,8 @@
         "kinesthetic": "Cool serrated teeth of the heavy key resting in palm",
         "transition": "Hold steady on the key and oak desk to close the loop back near the foyer"
       },
-      "startFramePrompt": "Approach writer's oak study desk with open drawer revealing gleaming golden skeleton key inside",
-      "endFramePrompt": "Golden key held above oak study desk with leather chair in background, calm closing hold",
+      "startFramePrompt": "Approach that half-open oak drawer. Keep the bookshelf at the far left and center the brass pull below a single gold skeleton key with a round bow and two teeth lying diagonally on dark green felt. A brown leather chair sits behind the desk.",
+      "endFramePrompt": "Settle into a still close-up. The same round-bow gold key rests in the same position on green felt, framed by the oak drawer edge. Keep its two teeth and round bow distinct in a patch of warm light, the brown chair softly visible beyond. Leave room for a quiet final hold.",
       "narration": "In the study desk drawer, the golden key waits.",
       "durationSec": 7,
       "approvalStatus": "pending_approval",
@@ -281,9 +286,9 @@
     { "id": "design", "title": "Palace design", "page": "palace.html", "status": "implemented", "version": "2.0.0", "criteria": "56-part 3D house with 7 fixed anchors, 2D floor plan, and continuous camera route." },
     { "id": "script", "title": "Script", "page": "script-feedback.html", "status": "implemented", "version": "2.0.0", "criteria": "7 spoken beats aligned to spatial route with outgoing cues." },
     { "id": "storyboard", "title": "Storyboard", "page": "storyboard-feedback.html", "status": "tested", "version": "2.0.0", "criteria": "14 paired start/end frames with kitchen transition highlighted." },
-    { "id": "frames", "title": "Start & end frames", "page": "storyboard-feedback.html", "status": "pending_approval", "version": "2.0.0", "criteria": "Explicit user approval before generating/rendering 14 frame candidates." },
+    { "id": "frames", "title": "Start & end frames", "page": "storyboard-feedback.html", "status": "pending_approval", "version": "2.0.0", "criteria": "Explicit user approval before generating/rendering 14 Muse Image 2 frame candidates." },
     { "id": "narration", "title": "Narration", "page": "story.html", "status": "pending_approval", "version": "2.0.0", "criteria": "DeepInfra Kokoro-82M lines aligned to beat timing; explicit batch approval." },
-    { "id": "video", "title": "480p video", "page": "video-feedback.html", "status": "pending_approval", "version": "0.0.0", "criteria": "Approved 480p Kling 4.5 Preview cut <= 45s; test kitchen handoff first." },
+    { "id": "video", "title": "480p video", "page": "video-feedback.html", "status": "pending_approval", "version": "0.0.0", "criteria": "Approved locally downscaled 480p Muse Video 2 cut <= 45s; test kitchen handoff first." },
     { "id": "experiment", "title": "Recall experiment", "page": "recall-test.html", "status": "tested", "version": "1.0.0", "criteria": "Unaided recall logged at immediate, 10m, 24h, 72h, 7d intervals." },
     { "id": "analysis", "title": "Failure analysis", "page": "self-learning.html", "status": "implemented", "version": "2.0.0", "criteria": "Identify missed anchor (Beat 5 Teapot) and cognitive hypothesis." },
     { "id": "revision", "title": "Targeted revision", "page": "self-learning.html", "status": "in_progress", "version": "2.0.0", "criteria": "Propose single targeted fix + cost cap and collect explicit approval." },
@@ -294,11 +299,10 @@
     "currency": "USD",
     "providers": {
       "narration": { "provider": "DeepInfra", "model": "hexgrad/Kokoro-82M", "unit": "1M chars", "rateUsd": 0.99 },
-      "images": { "provider": "fal.ai", "model": "FLUX 2 Flash", "unit": "megapixel", "rateUsd": 0.005 },
-      "video480p": { "provider": "fal.ai", "model": "Kling 4.5 Preview (480p)", "unit": "second", "rateUsd": 0.066 },
-      "video1080p": { "provider": "fal.ai", "model": "Kling 4.5 Preview (1080p)", "unit": "second", "rateUsd": 0.246 }
+      "images": { "provider": "fal.ai", "model": "Muse Image 2", "unit": "image", "rateUsd": 0.01 },
+      "video": { "provider": "fal.ai", "model": "Muse Video 2", "unit": "second", "rateUsd": 0.08, "sourceHeight": 720, "practiceHeight": 480 }
     },
-    "estimatedBaselineUsd": 3.25,
+    "estimatedBaselineUsd": 4.16,
     "actualSpendUsd": 0.00,
     "storageUsd": 0.00,
     "timeInvestedMinutes": 15

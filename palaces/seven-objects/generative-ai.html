@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>✨ Generative AI · Seven objects</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/palace-store.js"></script>
+<script defer src="../../assets/review.js"></script>
+<script defer src="../../assets/navigation.js"></script>
+<style>
+:root{color-scheme:dark;--gold:#8de5db;--page:#102127;--ink:#fff4df}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 system-ui}
+main{max-width:850px;margin:auto;padding:40px 22px 120px}
+a,summary,small{color:var(--gold)}h1,h2{font:normal clamp(2rem,5vw,3.8rem)/1.12 Georgia;margin:20px 0}h2{font-size:1.85rem}
+section,details{border-top:1px solid #426365;padding:16px 0}summary{cursor:pointer}button{cursor:pointer;padding:10px 14px;background:#8de5db;color:#102127;border:0;border-radius:6px;margin-bottom:12px}blockquote{margin:10px 0 20px;padding:12px 18px;border-left:3px solid #8de5db;background:#19363b}
+aside{background:#19363b;padding:14px 20px;border-left:4px solid var(--gold)}
+</style>
+</head>
+<body><main>
+<a href="index.html">🏠 Seven everyday objects</a>
+<h1>✨ Generative AI</h1>
+<p>Build a 45-second walk through seven rooms and anchors. The test is whether the kitchen comes to mind between the dining table and the bookshelf.</p>
+<aside><strong>Prompt review · Muse v1 · 0 of 14 images generated</strong><br>Review the full text below. The first request failed authentication. Approve the revised prompts in chat before any image request. Video needs a separate decision.</aside>
+<section><h2>🖼️ Plan the two frames for each shot</h2>
+<p>Read the <a href="script-feedback.html">script</a> against the <a href="palace.html">3D house</a>. Use the same eye height, oak flooring, warm afternoon light and room layout throughout. Each opening shows a fixed location. Each ending points toward the next stop.</p>
+<p>Generate the first opening with <a href="https://fal.ai/models/meta/muse-image-2/api">Muse Image 2</a>. For the next 13 images, supply the preceding output to <a href="https://fal.ai/models/meta/muse-image-2/edit/api">Muse Image 2 Edit</a>. Each closing image guides the next opening. Pause if a room or object changes unexpectedly. Save the outputs by beat and version. Check the pairs on the <a href="storyboard-feedback.html">storyboard</a> for object identity, camera direction and continuity. Flag individual frames for revision before video generation.</p>
+<p>Open a shot to inspect both complete image prompts and their reference IDs. Highlight wording to request edits. The voice line is for timing only.</p>
+<button id="expand" type="button">Expand all prompts</button>
+<button id="copy" type="button">Copy 14 prompts</button>
+<output id="status" aria-live="polite"></output>
+<div id="shots">Loading the seven shot prompts…</div></section>
+<section><h2>🎬 Test the kitchen first</h2>
+<p>After video approval, give <a href="https://fal.ai/models/meta/muse-video-2/image-to-video/api">Muse Video 2</a> each approved opening image and a motion instruction. Use the end image to check the result. The model produces 720p clips with audio, each 4–30 seconds long.</p>
+<p><strong>Example motion for beat 5</strong> — Enter the kitchen at eye level. Hold the copper teapot against the white marble until the whistle sounds. Follow the curling steam toward the bookshelf while keeping the spout in view. Keep the camera steady. Use room sound and the whistle only.</p>
+<p>Review the hourglass, teapot and violin together for 20 seconds ($1.60). If the movement makes sense, reuse those clips and approve the other 25 seconds ($2.00). Keep the narration clear of the whistle. Check every cut against the story before exporting a local 480p copy.</p></section>
+<section><h2>🧠 Check what stuck</h2>
+<p>Use <a href="video-feedback.html">video feedback</a> for timestamps. Close the movie and take the <a href="recall-test.html">recall test</a>. Check again after 10 minutes, one day, three days and a week. If the kitchen disappears again, log the failed cue and change one thing in the next approved version.</p>
+<p><a href="costs.html">💰 Calculate iterations</a> · <a href="feedback.html">📝 Review feedback</a> · <a href="architecture.html#approval">✅ Approval process</a></p></section>
+</main>
+<script>
+const shots = document.querySelector('#shots');
+fetch('palace.json').then(response => response.json()).then(({beats, museStoryboard}) => {
+  const packet = [museStoryboard.version];
+  let previous = "";
+  shots.replaceChildren();
+  let seconds = 0;
+  for (const beat of beats) {
+    const row = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = beat.emoji + ' ' + beat.word + ' · ' + seconds + '–' + (seconds + beat.durationSec) + 's · ' + beat.location;
+    seconds += beat.durationSec;
+    row.append(label);
+    row.open = beat.beat === 5;
+    for (const edge of ['start', 'end']) {
+      const id = beat.beat + '-' + edge;
+      const heading = document.createElement('strong');
+      heading.textContent = id + (previous ? ' · Reference ' + previous : ' · Text to image');
+      const line = document.createElement('blockquote');
+      line.textContent = [museStoryboard.style, previous && museStoryboard.continuity, beat[edge + 'FramePrompt']].filter(Boolean).join(' ');
+      row.append(heading, line);
+      packet.push(heading.textContent, line.textContent);
+      previous = id;
+    }
+    const voice = document.createElement('p');
+    voice.textContent = 'Voice — ' + beat.narration;
+    row.append(voice);
+    shots.append(row);
+  }
+  document.querySelector('#expand').onclick = event => {
+    const rows = [...shots.querySelectorAll('details')];
+    const expand = rows.some(row => !row.open);
+    rows.forEach(row => row.open = expand);
+    event.currentTarget.textContent = expand ? 'Collapse prompts' : 'Expand all prompts';
+  };
+  document.querySelector('#copy').onclick = async () => {
+    const status = document.querySelector('#status');
+    try {
+      await navigator.clipboard.writeText(packet.join('\n\n'));
+      status.textContent = 'Copied for review.';
+    } catch { status.textContent = 'Expand the prompts and select the text to copy.'; }
+  };
+}).catch(() => { shots.textContent = 'Could not load shot prompts. Reload this page to try again.'; });
+</script></body></html>
