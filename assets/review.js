@@ -309,4 +309,129 @@
     } catch {}
   });
   render();
+
+  // Global Theme & Color Switcher
+  const THEME_KEY = 'memory_palace_theme_v1';
+  const PRESETS = {
+    default: { label: 'Page Default', bg: '', ink: '', gold: '', card: '', border: '' },
+    parchment: { label: 'Warm Parchment', bg: '#171311', ink: '#faeee0', gold: '#ffc681', card: '#221a15', border: '#654a38' },
+    midnight: { label: 'Midnight Slate', bg: '#0f172a', ink: '#e2e8f0', gold: '#7dd3fc', card: '#1e293b', border: '#334155' },
+    sage: { label: 'Forest Sage', bg: '#10201a', ink: '#eaf7f0', gold: '#8ef0c8', card: '#183027', border: '#3b6959' },
+    plum: { label: 'Deep Plum', bg: '#1e1324', ink: '#f5e8fa', gold: '#e3b3ff', card: '#2b1c33', border: '#664870' },
+    daylight: { label: 'Daylight Paper', bg: '#f6f3eb', ink: '#1c1915', gold: '#b85c38', card: '#ffffff', border: '#cbbba6' }
+  };
+
+  let themeStyleEl = document.getElementById('palace-theme-vars');
+  if (!themeStyleEl) {
+    themeStyleEl = document.createElement('style');
+    themeStyleEl.id = 'palace-theme-vars';
+    document.head.append(themeStyleEl);
+  }
+
+  function loadTheme() {
+    try {
+      return JSON.parse(localStorage.getItem(THEME_KEY) || 'null') || { preset: 'default', bg: '', gold: '' };
+    } catch {
+      return { preset: 'default', bg: '', gold: '' };
+    }
+  }
+
+  function applyTheme(cfg) {
+    const p = PRESETS[cfg.preset] || PRESETS.default;
+    const bg = cfg.bg || p.bg;
+    const gold = cfg.gold || p.gold;
+    const ink = p.ink;
+    const card = p.card;
+    const border = p.border;
+
+    if (!bg && !gold && !ink) {
+      themeStyleEl.textContent = '';
+      return;
+    }
+
+    const isLight = cfg.preset === 'daylight';
+    themeStyleEl.textContent = `
+      :root {
+        ${bg ? `--page: ${bg} !important; --bg: ${bg} !important;` : ''}
+        ${gold ? `--gold: ${gold} !important; --accent: ${gold} !important;` : ''}
+        ${ink ? `--ink: ${ink} !important;` : ''}
+        ${card ? `--card: ${card} !important;` : ''}
+        ${border ? `--page-border: ${border} !important; --line: ${border} !important; --border: ${border} !important;` : ''}
+        ${isLight ? `color-scheme: light !important; --muted: #5a5248 !important; --panel: rgba(255,255,255,0.92) !important;` : ''}
+      }
+      ${bg ? `body { background: ${bg} !important; ${ink ? `color: ${ink} !important;` : ''} }` : ''}
+      ${isLight ? `body section, body .kpi, body .kr, body .fb-card, body .loop-card, body .stage-card, body .kr-card, body .box, body .links a { background: #ffffff !important; color: #1c1915 !important; } body p, body small { color: #5a5248 !important; }` : ''}
+    `;
+  }
+
+  const themeBox = document.createElement('details');
+  themeBox.id = 'palace-theme';
+  themeBox.innerHTML = `
+    <summary>🎨 Theme & Colors</summary>
+    <div class="theme-body">
+      <div class="theme-presets"></div>
+      <div class="theme-pickers">
+        <label>Background <input type="color" id="theme-bg-pick" value="#171311"></label>
+        <label>Accent <input type="color" id="theme-gold-pick" value="#ffc681"></label>
+      </div>
+      <button type="button" id="theme-reset" style="width:100%">↺ Reset to Page Default</button>
+    </div>
+  `;
+  document.body.append(themeBox);
+
+  const presetsEl = themeBox.querySelector('.theme-presets');
+  const bgPick = themeBox.querySelector('#theme-bg-pick');
+  const goldPick = themeBox.querySelector('#theme-gold-pick');
+  let currentTheme = loadTheme();
+
+  function renderThemeUI() {
+    presetsEl.replaceChildren();
+    for (const [id, p] of Object.entries(PRESETS)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = p.label;
+      btn.classList.toggle('active', currentTheme.preset === id && !currentTheme.bg && !currentTheme.gold);
+      btn.onclick = () => {
+        currentTheme = { preset: id, bg: '', gold: '' };
+        localStorage.setItem(THEME_KEY, JSON.stringify(currentTheme));
+        applyTheme(currentTheme);
+        renderThemeUI();
+      };
+      presetsEl.append(btn);
+    }
+    const p = PRESETS[currentTheme.preset] || PRESETS.parchment;
+    if (currentTheme.bg || p.bg) bgPick.value = currentTheme.bg || p.bg;
+    if (currentTheme.gold || p.gold) goldPick.value = currentTheme.gold || p.gold;
+  }
+
+  bgPick.addEventListener('input', () => {
+    currentTheme.bg = bgPick.value;
+    localStorage.setItem(THEME_KEY, JSON.stringify(currentTheme));
+    applyTheme(currentTheme);
+    renderThemeUI();
+  });
+
+  goldPick.addEventListener('input', () => {
+    currentTheme.gold = goldPick.value;
+    localStorage.setItem(THEME_KEY, JSON.stringify(currentTheme));
+    applyTheme(currentTheme);
+    renderThemeUI();
+  });
+
+  themeBox.querySelector('#theme-reset').onclick = () => {
+    currentTheme = { preset: 'default', bg: '', gold: '' };
+    localStorage.setItem(THEME_KEY, JSON.stringify(currentTheme));
+    applyTheme(currentTheme);
+    renderThemeUI();
+  };
+
+  window.addEventListener('storage', e => {
+    if (e.key !== THEME_KEY) return;
+    currentTheme = loadTheme();
+    applyTheme(currentTheme);
+    renderThemeUI();
+  });
+
+  applyTheme(currentTheme);
+  renderThemeUI();
 })();
