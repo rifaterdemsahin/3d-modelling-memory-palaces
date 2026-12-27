@@ -20,9 +20,26 @@ h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15}
 h1{font-size:clamp(2.4rem,6vw,4rem);margin:.2em 0}
 section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:#1f2133;border:1px solid var(--page-border);border-radius:10px;padding:14px}
+.card{background:#1f2133;border:1px solid var(--page-border);border-radius:10px;padding:14px;cursor:pointer;transition:border-color .15s,transform .1s}
+.card:hover{border-color:var(--gold);transform:translateY(-1px)}
 .badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--page-border);margin-right:6px}
 .ver-banner{background:#1f2133;border:1px solid var(--gold);border-radius:10px;padding:14px 18px;margin:16px 0}
+/* Modal */
+.art-modal{position:fixed;inset:0;z-index:4000;background:rgba(10,12,20,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.art-modal.open{display:flex}
+.art-dialog{width:min(980px,100%);max-height:92vh;background:#1b1d2e;border:1px solid var(--gold);border-radius:14px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.65)}
+.art-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--page-border);gap:12px}
+.art-body{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;min-height:420px}
+@media(max-width:780px){.art-body{grid-template-columns:1fr;overflow:auto}}
+.art-preview{padding:14px;border-right:1px solid var(--page-border);overflow:auto;background:#12131f;display:flex;flex-direction:column;gap:10px}
+.art-preview iframe{width:100%;height:100%;min-height:380px;border:1px solid var(--page-border);border-radius:8px;background:#fff}
+.art-preview pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.45;color:#e8eefc}
+.art-feedback{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.art-feedback label{display:grid;gap:4px;font-size:13px}
+.art-feedback input,.art-feedback textarea{background:#12131f;color:var(--ink);border:1px solid var(--page-border);border-radius:7px;padding:8px 10px;font:inherit}
+.art-feedback textarea{min-height:110px}
+.art-feedback button,.art-head button{background:var(--gold);color:#171824;border:0;border-radius:7px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.art-feedback button.secondary{background:#282b42;color:var(--ink);border:1px solid var(--page-border)}
 </style>
 </head>
 <body>
@@ -39,9 +56,9 @@ section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
 </nav>
 <main>
   <header>
-    <small>COMPLETE INVENTORY · HTML / TEXT / IMAGE / AUDIO / VIDEO / CODE</small>
+    <small>CLICK ANY ARTIFACT TO PREVIEW &amp; REQUEST A NEW VERSION</small>
     <h1>📦 Project Artifacts</h1>
-    <p>Every HTML page, JSON definition, markdown spec, script, image/diagram, audio clip, and video asset in this Memory Palace.</p>
+    <p>Click any HTML page, JSON definition, markdown spec, script, audio, or video card below to inspect it in a modal popup and submit feedback for the next version.</p>
   </header>
 
   <div class="ver-banner" id="version-banner">
@@ -52,61 +69,99 @@ section{border-top:1px solid var(--page-border);margin:24px 0;padding:20px 0}
   <section>
     <h2>🌐 HTML Pages &amp; Interactive Views</h2>
     <div class="grid">
-      <div class="card"><span class="badge">HTML</span><h3><a href="../../index.html">🏘️ Learning Dashboard</a></h3><p>Live KPIs, retention chart, KR1–KR6 progress, and navigation.</p></div>
-      <div class="card"><span class="badge">HTML · Three.js</span><h3><a href="palace.html">🏡 3D Palace &amp; 2D Map</a></h3><p>56-part 3D house, 7 practice modes, Beat 5 steam/whistle, synced 2D floor plan.</p></div>
-      <div class="card"><span class="badge">HTML</span><h3><a href="recall-test.html">🧪 Recall Testing Engine</a></h3><p>Blinded recall tests across spaced intervals + offline shower logger.</p></div>
-      <div class="card"><span class="badge">HTML</span><h3><a href="self-learning.html">🧠 Self-Learning Loop</a></h3><p>11-step failure analysis, hypothesis, costed approval, and retest.</p></div>
-      <div class="card"><span class="badge">HTML</span><h3><a href="feedback.html">🖍️ Feedback Hub</a></h3><p>Unified feedback, Azure screenshots, and Codex prompt exporter.</p></div>
-      <div class="card"><span class="badge">HTML · SVG</span><h3><a href="architecture.html">🗺️ Production Workflow</a></h3><p>12-stage bidirectional workflow &amp; interactive 2D architectural diagram.</p></div>
-      <div class="card"><span class="badge">HTML · SVG</span><h3><a href="costs.html">💰 Costs &amp; Calculator</a></h3><p>DeepInfra + fal.ai pricing, calculator, and 6 architectural diagrams.</p></div>
-      <div class="card"><span class="badge">HTML · SVG</span><h3><a href="why-now.html">🚀 Why Now?</a></h3><p>Astra, Codex &amp; Gemini breakthroughs + Bloom's Taxonomy ladder.</p></div>
-      <div class="card"><span class="badge">HTML</span><h3><a href="objectives.html">🎯 Objectives &amp; KRs</a></h3><p>KR1–KR6 tracker with KR6 locked until mastery.</p></div>
-      <div class="card"><span class="badge">HTML</span><h3><a href="stages.html">🪜 Learning Stages</a></h3><p>Dynamic stage status derived from recorded evidence.</p></div>
-      <div class="card"><span class="badge">HTML</span><h3><a href="why.html">📖 Cognitive Science (9 Pages)</a></h3><p><a href="methodology/method-of-loci.html">Loci</a>, <a href="methodology/spatial-memory.html">Spatial</a>, <a href="methodology/active-retrieval.html">Retrieval</a>, <a href="methodology/spaced-repetition.html">Spacing</a>, <a href="methodology/dual-coding.html">Dual Coding</a>, <a href="methodology/distinctiveness.html">Distinctiveness</a>, <a href="methodology/context-dependent-memory.html">Context</a>, <a href="methodology/cognitive-load.html">Load</a>, <a href="methodology/memory-interference.html">Interference</a>.</p></div>
+      <div class="card" data-type="html" data-src="../../index.html" data-title="🏘️ Learning Dashboard"><span class="badge">HTML</span><h3>🏘️ Learning Dashboard</h3><p>Live KPIs, retention chart, KR1–KR6 progress, and clickable navigation.</p></div>
+      <div class="card" data-type="html" data-src="palace.html" data-title="🏡 3D Palace &amp; 2D Map"><span class="badge">HTML · Three.js</span><h3>🏡 3D Palace &amp; 2D Map</h3><p>56-part 3D house, 7 practice modes, Beat 5 steam/whistle, synced 2D floor plan.</p></div>
+      <div class="card" data-type="html" data-src="recall-test.html" data-title="🧪 Recall Testing Engine"><span class="badge">HTML</span><h3>🧪 Recall Testing Engine</h3><p>Blinded recall tests across spaced intervals + offline shower logger.</p></div>
+      <div class="card" data-type="html" data-src="self-learning.html" data-title="🧠 Self-Learning Loop"><span class="badge">HTML</span><h3>🧠 Self-Learning Loop</h3><p>11-step failure analysis, hypothesis, costed approval, and retest.</p></div>
+      <div class="card" data-type="html" data-src="feedback.html" data-title="🖍️ Feedback Hub"><span class="badge">HTML</span><h3>🖍️ Feedback Hub</h3><p>Unified feedback, Azure screenshots, and Codex prompt exporter.</p></div>
+      <div class="card" data-type="html" data-src="architecture.html" data-title="🗺️ Production Workflow"><span class="badge">HTML · SVG</span><h3>🗺️ Production Workflow</h3><p>12-stage bidirectional workflow &amp; interactive 2D architectural diagram.</p></div>
+      <div class="card" data-type="html" data-src="costs.html" data-title="💰 Costs &amp; Calculator"><span class="badge">HTML · SVG</span><h3>💰 Costs &amp; Calculator</h3><p>DeepInfra + fal.ai pricing, calculator, and 6 architectural diagrams.</p></div>
+      <div class="card" data-type="html" data-src="why-now.html" data-title="🚀 Why Now?"><span class="badge">HTML · SVG</span><h3>🚀 Why Now?</h3><p>Astra, Codex &amp; Gemini breakthroughs + Bloom's Taxonomy ladder.</p></div>
+      <div class="card" data-type="html" data-src="objectives.html" data-title="🎯 Objectives &amp; KRs"><span class="badge">HTML</span><h3>🎯 Objectives &amp; KRs</h3><p>KR1–KR6 tracker with KR6 locked until mastery.</p></div>
+      <div class="card" data-type="html" data-src="stages.html" data-title="🪜 Learning Stages"><span class="badge">HTML</span><h3>🪜 Learning Stages</h3><p>Dynamic stage status derived from recorded evidence.</p></div>
+      <div class="card" data-type="html" data-src="why.html" data-title="📖 Cognitive Science Overview"><span class="badge">HTML</span><h3>📖 Cognitive Science (9 Pages)</h3><p>Method of Loci, Spatial Memory, Active Retrieval, Spaced Repetition, Dual Coding, Distinctiveness, Context, Load, Interference.</p></div>
     </div>
   </section>
 
   <section>
     <h2>📄 Text, JSON &amp; Specifications</h2>
     <div class="grid">
-      <div class="card"><span class="badge">JSON</span><h3><a href="palace.json">palace.json (v2.0.0)</a></h3><p>Single source of truth: beats, coordinates, sensory cues, KRs, costs, versions.</p></div>
-      <div class="card"><span class="badge">JSON</span><h3><a href="parts.json">parts.json (56 Parts)</a></h3><p>Millimeter-accurate 3D architectural blueprint of the 10m × 8m house.</p></div>
-      <div class="card"><span class="badge">Markdown</span><h3><a href="../../specs/seven-objects.md">specs/seven-objects.md</a></h3><p>Master specification, Objective Alignment Matrix, and acceptance criteria.</p></div>
-      <div class="card"><span class="badge">Markdown</span><h3><a href="../../templates/palace-spec.md">templates/palace-spec.md</a></h3><p>Reusable template for future palaces (including KR6 technical terms).</p></div>
+      <div class="card" data-type="text" data-src="palace.json" data-title="palace.json (v2.0.0)"><span class="badge">JSON</span><h3>palace.json (v2.0.0)</h3><p>Single source of truth: beats, coordinates, sensory cues, KRs, costs, versions.</p></div>
+      <div class="card" data-type="text" data-src="parts.json" data-title="parts.json (56 Parts)"><span class="badge">JSON</span><h3>parts.json (56 Parts)</h3><p>Millimeter-accurate 3D architectural blueprint of the 10m × 8m house.</p></div>
+      <div class="card" data-type="text" data-src="../../specs/seven-objects.md" data-title="specs/seven-objects.md"><span class="badge">Markdown</span><h3>specs/seven-objects.md</h3><p>Master specification, Objective Alignment Matrix, and acceptance criteria.</p></div>
+      <div class="card" data-type="text" data-src="../../templates/palace-spec.md" data-title="templates/palace-spec.md"><span class="badge">Markdown</span><h3>templates/palace-spec.md</h3><p>Reusable template for future palaces (including KR6 technical terms).</p></div>
     </div>
   </section>
 
   <section>
     <h2>🖼️ Images, Diagrams &amp; Screenshots</h2>
     <div class="grid">
-      <div class="card"><span class="badge">SVG · Storyboard</span><h3><a href="storyboard.html">Original Storyboard (v1.0)</a></h3><p>7-frame SVG visual storyboard (preserved for v1.0 comparison).</p></div>
-      <div class="card"><span class="badge">Paired Frames</span><h3><a href="storyboard-feedback.html">Storyboard Feedback (v2.0)</a></h3><p>14 paired start/end frames; external FLUX 2 Flash generation pending approval.</p></div>
-      <div class="card"><span class="badge">Azure Blob</span><h3>memory-palace-screenshots</h3><p>Cloud container on <code>dpprojects</code> storing pasted/uploaded feedback screenshots.</p></div>
+      <div class="card" data-type="html" data-src="storyboard.html" data-title="Original Storyboard (v1.0)"><span class="badge">SVG · Storyboard</span><h3>Original Storyboard (v1.0)</h3><p>7-frame SVG visual storyboard (preserved for v1.0 comparison).</p></div>
+      <div class="card" data-type="html" data-src="storyboard-feedback.html" data-title="Storyboard Feedback (v2.0)"><span class="badge">Paired Frames</span><h3>Storyboard Feedback (v2.0)</h3><p>14 paired start/end frames; external FLUX 2 Flash generation pending approval.</p></div>
+      <div class="card" data-type="info" data-src="https://dpprojects.blob.core.windows.net/memory-palace-screenshots" data-title="Azure Screenshot Storage"><span class="badge">Azure Blob</span><h3>memory-palace-screenshots</h3><p>Cloud container on <code>dpprojects</code> storing pasted/uploaded feedback screenshots.</p></div>
     </div>
   </section>
 
   <section>
     <h2>🔊 Audio &amp; 🎬 Video</h2>
     <div class="grid">
-      <div class="card"><span class="badge">MP3 · Azure</span><h3><a href="story.html">Kokoro Audio Recordings</a></h3><p>7 stage MP3s + <a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank">full-story.mp3</a> on Azure Storage.</p></div>
-      <div class="card"><span class="badge">480p Video</span><h3><a href="video-feedback.html">480p Practice Cut</a></h3><p>Kling 4.5 Preview (up to 45s, $2.97 est.) — <strong>Pending explicit approval</strong>.</p></div>
+      <div class="card" data-type="audio" data-src="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" data-title="Kokoro Full Story Audio (MP3)"><span class="badge">MP3 · Azure</span><h3>Kokoro Audio Recordings</h3><p>Full story MP3 on Azure Storage (<code>dpprojects / memory-palace-audio</code>).</p></div>
+      <div class="card" data-type="html" data-src="video-feedback.html" data-title="480p Practice Cut"><span class="badge">480p Video</span><h3>480p Practice Cut</h3><p>Kling 4.5 Preview (up to 45s, $2.97 est.) — <strong>Pending explicit approval</strong>.</p></div>
     </div>
   </section>
 
   <section>
     <h2>⚙️ Scripts, Server &amp; Tests</h2>
     <div class="grid">
-      <div class="card"><span class="badge">JS</span><h3><a href="../../assets/palace-store.js">assets/palace-store.js</a></h3><p>Unified state, legacy feedback migration, recall scoring, backup/restore.</p></div>
-      <div class="card"><span class="badge">JS / CSS</span><h3><a href="../../assets/review.js">assets/review.js</a></h3><p>Minimalistic feedback, element picker, Azure upload, WCAG theme switcher, footer.</p></div>
-      <div class="card"><span class="badge">Python</span><h3>server/upload_proxy.py</h3><p>Secure server-side proxy uploading screenshots to Azure Blob Storage.</p></div>
-      <div class="card"><span class="badge">Python</span><h3>tests/verify_palace.py</h3><p>Automated coordinate, KR6 lock, methodology, and secret-scan checks.</p></div>
+      <div class="card" data-type="text" data-src="../../assets/palace-store.js" data-title="assets/palace-store.js"><span class="badge">JS</span><h3>assets/palace-store.js</h3><p>Unified state, legacy feedback migration, recall scoring, backup/restore.</p></div>
+      <div class="card" data-type="text" data-src="../../assets/review.js" data-title="assets/review.js"><span class="badge">JS</span><h3>assets/review.js</h3><p>Minimalistic feedback, element picker, Azure upload, WCAG theme switcher, footer.</p></div>
+      <div class="card" data-type="text" data-src="../../assets/review.css" data-title="assets/review.css"><span class="badge">CSS</span><h3>assets/review.css</h3><p>Styles for feedback drawer, top-right theme switcher, and deploy footer.</p></div>
     </div>
   </section>
 </main>
+
+<!-- Artifact Preview & New-Version Feedback Modal -->
+<div class="art-modal" id="art-modal" role="dialog" aria-modal="true" aria-labelledby="art-modal-title">
+  <div class="art-dialog">
+    <div class="art-head">
+      <div>
+        <strong id="art-modal-title">Artifact Preview</strong>
+        <a id="art-open-tab" href="#" target="_blank" style="margin-left:10px;font-size:13px">Open in new tab ↗</a>
+      </div>
+      <button type="button" id="art-close">✕ Close</button>
+    </div>
+    <div class="art-body">
+      <div class="art-preview" id="art-preview">Loading preview...</div>
+      <div class="art-feedback">
+        <h3 style="margin:0">🔄 Request New Version</h3>
+        <label>Current Version → Target New Version
+          <input id="art-next-ver" type="text" value="v2.0.1">
+        </label>
+        <label>What should change in this artifact?
+          <textarea id="art-change-note" placeholder="Describe the change for the next version... (Paste screenshot with ⌘V)"></textarea>
+        </label>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            📎 Attach screenshot <input id="art-shot-file" type="file" accept="image/*" hidden>
+          </label>
+          <span id="art-shot-status" style="color:var(--gold)"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="art-save-copy">💾 Save &amp; Copy New-Version Prompt</button>
+          <button type="button" id="art-save-only" class="secondary">Save Only</button>
+        </div>
+        <p id="art-fb-status" role="status" style="margin:0;font-size:13px;color:#98f59b"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 window.addEventListener('DOMContentLoaded', async () => {
   const palace = await window.PalaceStore.loadPalace();
-  if (palace) document.getElementById('art-palace-ver').textContent = 'v' + palace.version;
+  const baseVer = palace ? palace.version : '2.0.0';
+  document.getElementById('art-palace-ver').textContent = 'v' + baseVer;
+
   try {
     const res = await fetch('../../assets/build-info.json');
     if (res.ok) {
@@ -115,6 +170,144 @@ window.addEventListener('DOMContentLoaded', async () => {
         `v${info.version} · <a href="${info.commitUrl}" target="_blank">${String(info.commit).slice(0, 7)}</a> · ${info.deployedAt}`;
     }
   } catch {}
+
+  const modal = document.getElementById('art-modal');
+  const previewEl = document.getElementById('art-preview');
+  const titleEl = document.getElementById('art-modal-title');
+  const openTabEl = document.getElementById('art-open-tab');
+  const nextVerEl = document.getElementById('art-next-ver');
+  const noteEl = document.getElementById('art-change-note');
+  const statusEl = document.getElementById('art-fb-status');
+  const shotStatusEl = document.getElementById('art-shot-status');
+  let activeArtifact = null;
+  let modalShotUrl = null;
+
+  function bumpPatch(v) {
+    const parts = String(v).replace(/^v/, '').split('.').map(Number);
+    if (parts.length === 3 && parts.every(n => !Number.isNaN(n))) {
+      return `v${parts[0]}.${parts[1]}.${parts[2] + 1}`;
+    }
+    return 'v2.0.1';
+  }
+
+  async function openArtifact(card) {
+    const type = card.dataset.type;
+    const src = card.dataset.src;
+    const title = card.dataset.title;
+    activeArtifact = { type, src, title };
+    modalShotUrl = null;
+    shotStatusEl.textContent = '';
+    statusEl.textContent = '';
+    noteEl.value = '';
+    nextVerEl.value = bumpPatch(baseVer);
+    titleEl.textContent = title;
+    openTabEl.href = src;
+    previewEl.innerHTML = 'Loading preview...';
+    modal.classList.add('open');
+
+    if (type === 'html') {
+      previewEl.innerHTML = `<iframe src="${src}" title="${title}"></iframe>`;
+    } else if (type === 'audio') {
+      previewEl.innerHTML = `<p>Audio Preview:</p><audio controls src="${src}" style="width:100%"></audio><p style="font-size:12.5px">Source: <code>${src}</code></p>`;
+    } else if (type === 'text') {
+      try {
+        const r = await fetch(src);
+        const txt = await r.text();
+        const pre = document.createElement('pre');
+        pre.textContent = txt.slice(0, 12000) + (txt.length > 12000 ? '\n\n... (truncated for preview)' : '');
+        previewEl.replaceChildren(pre);
+      } catch {
+        previewEl.textContent = 'Could not load text preview.';
+      }
+    } else {
+      previewEl.innerHTML = `<p>Cloud Storage Container: <code>${src}</code></p><p>Screenshots pasted or uploaded in feedback drawers are stored here automatically.</p>`;
+    }
+  }
+
+  document.querySelectorAll('.card[data-src]').forEach(card => {
+    card.addEventListener('click', () => openArtifact(card));
+  });
+
+  document.getElementById('art-close').onclick = () => modal.classList.remove('open');
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+  async function uploadModalShot(file) {
+    shotStatusEl.textContent = 'Uploading to Azure...';
+    const dataUrl = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    try {
+      const res = await fetch('/api/upload-screenshot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename: file.name || 'artifact-shot.png', contentType: file.type || 'image/png', dataBase64: dataUrl })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      modalShotUrl = j.url;
+      shotStatusEl.innerHTML = `<a href="${modalShotUrl}" target="_blank">Azure screenshot ✓</a>`;
+    } catch {
+      modalShotUrl = dataUrl;
+      shotStatusEl.textContent = 'Saved locally';
+    }
+  }
+
+  document.getElementById('art-shot-file').onchange = e => {
+    const f = e.target.files?.[0];
+    if (f) uploadModalShot(f);
+  };
+  noteEl.addEventListener('paste', e => {
+    for (const it of (e.clipboardData?.items || [])) {
+      if (it.type.startsWith('image/')) {
+        const f = it.getAsFile();
+        if (f) uploadModalShot(f);
+        break;
+      }
+    }
+  });
+
+  function saveArtifactFeedback(copyPrompt) {
+    const note = noteEl.value.trim();
+    if (!note && !modalShotUrl) {
+      statusEl.textContent = 'Write what should change first.';
+      return;
+    }
+    const targetVer = nextVerEl.value.trim() || 'v2.0.1';
+    const list = window.PalaceStore.getReviews();
+    list.push({
+      id: 'art-' + Date.now(),
+      page: location.pathname,
+      source: new URL(activeArtifact.src, location.href).href,
+      title: activeArtifact.title,
+      target: `Artifact: ${activeArtifact.title} (${activeArtifact.src})`,
+      quote: '',
+      note: `[Target ${targetVer}] ${note}`,
+      screenshotUrl: modalShotUrl || null,
+      status: 'open',
+      createdAt: new Date().toISOString()
+    });
+    window.PalaceStore.saveReviews(list);
+
+    if (copyPrompt) {
+      const prompt = [
+        `Artifact: ${activeArtifact.title}`,
+        `File / URL: ${new URL(activeArtifact.src, location.href).href}`,
+        `Current Version: v${baseVer} → Target New Version: ${targetVer}`,
+        `Requested change: ${note}`,
+        modalShotUrl ? `Screenshot: ${modalShotUrl}` : ''
+      ].filter(Boolean).join('\n');
+      navigator.clipboard?.writeText(prompt).catch(() => {});
+      statusEl.textContent = `Saved & copied ${targetVer} prompt!`;
+    } else {
+      statusEl.textContent = `Saved feedback for ${targetVer}.`;
+    }
+  }
+
+  document.getElementById('art-save-copy').onclick = () => saveArtifactFeedback(true);
+  document.getElementById('art-save-only').onclick = () => saveArtifactFeedback(false);
 });
 </script>
 </body>
