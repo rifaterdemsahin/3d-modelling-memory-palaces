@@ -6,6 +6,7 @@ COPY server/ ./server/
 COPY index.html ./
 COPY assets/ ./assets/
 COPY palaces/ ./palaces/
+RUN python3 server/render_prompts.py
 COPY specs/ ./specs/
 COPY templates/ ./templates/
 COPY skills/ ./skills/

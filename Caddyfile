@@ -1,5 +1,6 @@
 :8080 {
 	root * /srv
+	header /palaces/seven-objects/generative-ai.html Cache-Control "no-cache"
 	handle /api/upload-screenshot {
 		reverse_proxy 127.0.0.1:8081
 	}
