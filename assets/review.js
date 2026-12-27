@@ -397,31 +397,109 @@
     }
   }
 
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function luminance(hex) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return 0;
+    const [r, g, b] = rgb.map(v => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(hex1, hex2) {
+    const l1 = luminance(hex1);
+    const l2 = luminance(hex2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function adjustSurface(hex, light) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return light ? '#ffffff' : '#221a15';
+    const delta = light ? -12 : 16;
+    return '#' + rgb.map(v => Math.max(0, Math.min(255, v + delta)).toString(16).padStart(2, '0')).join('');
+  }
+
+  function ensureReadableAccent(accentHex, bgHex, isLight) {
+    if (!accentHex || !bgHex) return accentHex;
+    if (contrastRatio(accentHex, bgHex) >= 4.2) return accentHex;
+    return isLight ? '#8a3800' : '#ffd88a';
+  }
+
   function applyTheme(cfg) {
     const p = PRESETS[cfg.preset] || PRESETS.default;
     const bg = cfg.bg || p.bg;
-    const gold = cfg.gold || p.gold;
-    const ink = p.ink;
-    const card = p.card;
-    const border = p.border;
+    const rawGold = cfg.gold || p.gold;
 
-    if (!bg && !gold && !ink) {
+    if (!bg && !rawGold && !p.ink) {
       themeStyleEl.textContent = '';
       return;
     }
 
-    const isLight = cfg.preset === 'daylight';
+    const effectiveBg = bg || '#171311';
+    const isLight = luminance(effectiveBg) > 0.38;
+    const ink = (cfg.bg ? null : p.ink) || (isLight ? '#171310' : '#faeee0');
+    const muted = isLight ? '#4a4238' : '#d4c0ae';
+    const card = (cfg.bg ? null : p.card) || (isLight ? '#ffffff' : adjustSurface(effectiveBg, false));
+    const border = (cfg.bg ? null : p.border) || (isLight ? '#b8aa98' : '#654a38');
+    const gold = ensureReadableAccent(rawGold || (isLight ? '#9c4215' : '#ffc681'), effectiveBg, isLight);
+    const btnInk = luminance(gold) > 0.38 ? '#171310' : '#ffffff';
+
     themeStyleEl.textContent = `
       :root {
         ${bg ? `--page: ${bg} !important; --bg: ${bg} !important;` : ''}
         ${gold ? `--gold: ${gold} !important; --accent: ${gold} !important;` : ''}
-        ${ink ? `--ink: ${ink} !important;` : ''}
-        ${card ? `--card: ${card} !important;` : ''}
-        ${border ? `--page-border: ${border} !important; --line: ${border} !important; --border: ${border} !important;` : ''}
-        ${isLight ? `color-scheme: light !important; --muted: #5a5248 !important; --panel: rgba(255,255,255,0.92) !important;` : ''}
+        --ink: ${ink} !important;
+        --muted: ${muted} !important;
+        --card: ${card} !important;
+        --page-border: ${border} !important;
+        --line: ${border} !important;
+        --border: ${border} !important;
+        color-scheme: ${isLight ? 'light' : 'dark'} !important;
+        ${isLight ? `--panel: rgba(255,255,255,0.94) !important;` : ''}
       }
-      ${bg ? `body { background: ${bg} !important; ${ink ? `color: ${ink} !important;` : ''} }` : ''}
-      ${isLight ? `body section, body .kpi, body .kr, body .fb-card, body .loop-card, body .stage-card, body .kr-card, body .box, body .links a { background: #ffffff !important; color: #1c1915 !important; } body p, body small { color: #5a5248 !important; }` : ''}
+      body {
+        ${bg ? `background: ${bg} !important;` : ''}
+        color: ${ink} !important;
+      }
+      body h1, body h2, body h3, body li, body td, body th, body label, body strong {
+        color: ${ink};
+      }
+      body p, body small, body figcaption, body .muted {
+        color: ${muted} !important;
+      }
+      body a {
+        color: ${gold} !important;
+      }
+      body section, body .kpi, body .kr, body .fb-card, body .loop-card, body .stage-card, body .kr-card, body .box, body .card, body .bloom-step, body .links a, body .action-banner {
+        background: ${card} !important;
+        color: ${ink} !important;
+        border-color: ${border} !important;
+      }
+      body nav a {
+        color: ${gold} !important;
+        border-color: ${border} !important;
+      }
+      body nav a[aria-current="page"], body button:not(.collapse-btn):not(.rate-btn):not(.station-pill) {
+        background: ${gold} !important;
+        color: ${btnInk} !important;
+      }
+      body input, body select, body textarea {
+        background: ${isLight ? '#f5f2eb' : adjustSurface(effectiveBg, false)} !important;
+        color: ${ink} !important;
+        border-color: ${border} !important;
+      }
+      /* Keep SVG architectural diagrams high-contrast */
+      body .arch-diag, body .diag-wrap, body svg.chart {
+        background: #101722 !important;
+      }
     `;
   }
 
