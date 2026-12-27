@@ -1,6 +1,6 @@
 # Project Specification — 3D Memory Palace House
 
-This document specifies how to build, extend, and deploy the **7-Word 3D Memory Palace** proof of concept, combining [`SKILL.md`](SKILL.md) architectural modeling with the **Method of Loci** extreme-storyboarding technique.
+This document specifies how to build, extend, and deploy the **7-Word 3D Memory Palace** proof of concept, combining [3D-house skill](../skills/3d-house-website/SKILL.md) architectural modeling with the **Method of Loci** extreme-storyboarding technique.
 
 ---
 
@@ -9,11 +9,11 @@ This document specifies how to build, extend, and deploy the **7-Word 3D Memory 
 | File | Purpose |
 | :--- | :--- |
 | `parts.json` | Millimeter-accurate 3D blueprint (56 parts: site, foundation, floor bays, stucco walls, glass windows, timber roof beams, slate roof slopes, interior furniture, and 7 memory items). |
-| `index.html` | Interactive Three.js 3D house with Story Flight (1–7), 3D character/story props, floating `CanvasTexture` plaques, Build Order explode/rebuild mode, `WASD` + `←`/`→` + `+`/`-` controls, collapsible panels, and TTS narration. |
+| `palaces/seven-objects/palace.html` | Interactive Three.js 3D house with Story Flight (1–7), 3D character/story props, floating `CanvasTexture` plaques, Build Order explode/rebuild mode, `WASD` + `←`/`→` + `+`/`-` controls, collapsible panels, and TTS narration. |
 | `storyboard.html` | 7-frame visual storyboard (*The Little Girl & The Hungry Wolf*) with SVG scene sketches, 3D staging notes, and direct `/?stage=N` deep-links into the 3D house. |
 | `story.html` | Single-page story document with embedded Azure Storage Kokoro audio players, per-stage feedback boxes, an overall feedback textbox, and bottom Clipboard/JSON export. |
 | `why.html` | Cognitive science explanation of why Memory Palaces work and archive links to all Azure MP3 recordings. |
-| `Dockerfile` & `fly.toml` | `caddy:2-alpine` static server that injects `OPENROUTER_API_KEY` and `DEEPINFRA_API_KEY` from Fly secrets into `/tts-defaults.json` at container startup. |
+| `Dockerfile`, `Caddyfile` and `fly.toml` | Caddy serves the palace directory and redirects old bookmarks. |
 
 ---
 
@@ -57,17 +57,17 @@ The 3D scene renders one mesh/group per `parts.json` entry (56/56 match), suppor
 
 ## 5. Voice / TTS Fallback & Azure Storage
 
-1. **TTS Fallback Order** in `index.html`:
+1. **TTS Fallback Order** in `palace.html`. Visitors confirm one configured paid provider before that request. Archived or browser playback is available as fallback:
    `Fish Audio` → `OpenRouter Audio` → `DeepInfra Kokoro (hexgrad/Kokoro-82M)` → `Azure Storage MP3` → `Browser SpeechSynthesis`.
-2. **Secrets Handling**: Default OpenRouter and DeepInfra keys are stored in Fly.io secrets (`fly secrets set ...`) and written to `/tts-defaults.json` at container boot—never committed to Git. Users can override or reset keys in `⚙️ Voice / TTS` (`localStorage`).
+2. **Secrets handling**. Static pages receive no server API keys. A visitor can supply their own playback key through the existing voice settings and confirm each paid play request.
 3. **Azure Storage**: Kokoro MP3 recordings are stored in `deliverypilot-rg / dpprojects / memory-palace-audio`.
 
 ---
 
 ## 6. Feedback Collection
 
-- Per-stage ratings (`🔥 Vivid`, `👍 Clear`, `✏️ Needs Tweak`) and notes are persisted in `localStorage` (`memory_palace_feedback_v1`) and shared across `index.html` and `story.html`.
-- `index.html` provides **Stage-by-Stage Feedback** with **Bulk Feedback** (apply one note or `1: ...`..`7: ...` numbered lines to all 7 stages), **Copy All Feedback**, and **Download JSON**.
+- Per-stage ratings (`🔥 Vivid`, `👍 Clear`, `✏️ Needs Tweak`) and notes are persisted in `localStorage` (`memory_palace_feedback_v1`) and shared across `palace.html` and `story.html`.
+- `palace.html` provides **Stage-by-Stage Feedback** with **Bulk Feedback** (apply one note or `1: ...`..`7: ...` numbered lines to all 7 stages), **Copy All Feedback**, and **Download JSON**.
 
 ---
 
@@ -81,3 +81,14 @@ open -a "Google Chrome" http://localhost:30087
 # Deploy to Fly.io
 fly deploy --yes
 ```
+
+
+## Practice cut and recall
+
+- Baseline 6/7. Prioritize the oak dining table → marble kitchen island → bookshelf handoff.
+- Review seven location anchors and fourteen paired storyboard frames. Approve each proposed image, audio, or video batch before generation.
+- Start with a 480p Kling 4.5 Preview practice cut of up to 45 seconds. Revise weak cues at 480p and submit targeted retakes for approval.
+- Keep the 480p movie when two delayed, unaided attempts reach 7/7 in order. Consider 1080p only for a specific need and with separate approval.
+- Invite the learner to supply seven unfamiliar technical words after the basic recall target is met.
+
+[Palace overview](../palaces/seven-objects/index.html) · [Project template](../templates/palace-spec.md) · [Production skill](../skills/memory-palace/SKILL.md)

@@ -1,0 +1,12 @@
+:8080 {
+	root * /srv
+	@oldStage {
+		path / /index.html
+		query stage=*
+	}
+	redir @oldStage /palaces/seven-objects/palace.html?{http.request.uri.query} 302
+	redir /semblance.html /palaces/seven-objects/ 302
+	@oldPages path /architecture.html /costs.html /script-feedback.html /storyboard-feedback.html /video-feedback.html /self-learning.html /stages.html /story.html /storyboard.html /why.html /why-storyboard.html /parts.json
+	redir @oldPages /palaces/seven-objects{uri} 302
+	file_server
+}
