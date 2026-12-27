@@ -16,13 +16,70 @@ textarea{width:100%;min-height:92px;background:#211a16;color:inherit;border:1px 
 :root{--page:#292311;--gold:#f9d97e;--page-border:#74643a}
 body{background:var(--page)}nav{gap:8px}nav a{border:1px solid var(--page-border);padding:5px 9px;border-radius:6px;text-decoration:none}nav a[aria-current="page"]{background:var(--gold);color:#201811;font-weight:700}
 article,section{border-color:var(--page-border)}button{background:var(--gold)}.frame{border-color:var(--page-border)}
+.arch-diag{background:#1d180b;border:1px solid var(--page-border);border-radius:10px;padding:10px;margin:10px 0 18px;overflow-x:auto}
+.arch-diag svg{width:100%;min-width:600px;height:auto;display:block}
 </style><nav aria-label="Pages"><a href="../../index.html">🏘️ All palaces</a><a href="index.html">🏠 Semblance</a><a href="architecture.html">🗺️ Architecture</a><a href="script-feedback.html">✍️ Script feedback</a><a href="storyboard-feedback.html">🖼️ Storyboard feedback</a><a href="video-feedback.html">🎬 Video feedback</a><a href="costs.html" aria-current="page">💰 Costs</a><a href="self-learning.html">🧠 Self-learning</a><a href="stages.html">🪜 Stages</a><a href="objectives.html">🎯 Objectives</a></nav><main><header><small>3D MEMORY PALACE · REVISION BRIEF</small><h1>Costs</h1></header>
 <p>The current seven narration lines contain <strong>442 characters</strong>. At DeepInfra’s published rate of $0.99 per million characters, one full narration pass is <strong>$0.000438</strong> and three full passes are <strong>$0.001313</strong> in USD before account credits and taxes. <a href="https://deepinfra.com/hexgrad/Kokoro-82M">DeepInfra Kokoro pricing</a></p>
+<div class="arch-diag" aria-label="Narration cost architecture diagram">
+  <svg viewBox="0 0 820 76"><defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#f9d97e"/></marker></defs>
+    <rect x="10" y="12" width="180" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="100" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">7 Script Beats</text><text x="100" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">442 chars / pass</text>
+    <line x1="190" y1="37" x2="225" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="230" y="12" width="190" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="325" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">DeepInfra Kokoro-82M</text><text x="325" y="50" text-anchor="middle" fill="#f9d97e" font-size="11">$0.99 / 1M chars</text>
+    <line x1="420" y1="37" x2="455" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="460" y="12" width="170" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="545" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">1–3 Narration Passes</text><text x="545" y="50" text-anchor="middle" fill="#98f59b" font-size="11">$0.000438 – $0.001313</text>
+    <line x1="630" y1="37" x2="665" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="670" y="12" width="140" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="740" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Audio Clips</text><text x="740" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Aligned to beats</text>
+  </svg>
+</div>
 <section><h2>💰 Image iterations and 45-second video</h2>
 <p>The planning example reserves 14 paired storyboard frames, two candidates for each frame per round, and two image rounds. At one billed megapixel per candidate on fal FLUX 2 Flash, 56 outputs cost <strong>$0.28</strong>. For reference-image edits, include input megapixels as billed by the chosen endpoint. <a href="https://fal.ai/learn/devs/flux-2-flash-developer-guide">fal FLUX 2 Flash pricing</a></p>
+<div class="arch-diag" aria-label="Storyboard image cost architecture diagram">
+  <svg viewBox="0 0 820 76">
+    <rect x="10" y="12" width="175" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="97" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">14 Paired Frames</text><text x="97" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">7 beats × Start/End</text>
+    <line x1="185" y1="37" x2="220" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="225" y="12" width="195" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="322" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">2 Candidates × 2 Rounds</text><text x="322" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">56 outputs @ 1 MP each</text>
+    <line x1="420" y1="37" x2="455" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="460" y="12" width="175" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="547" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">fal FLUX 2 Flash</text><text x="547" y="50" text-anchor="middle" fill="#f9d97e" font-size="11">$0.005 / billed MP</text>
+    <line x1="635" y1="37" x2="670" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="675" y="12" width="135" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="742" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Image Total</text><text x="742" y="50" text-anchor="middle" fill="#98f59b" font-size="11">$0.28 USD</text>
+  </svg>
+</div>
 <p>fal Kling 4.5 Preview image-to-video accepts start and end frames. A 45-second 480p draft costs <strong>$2.97</strong> and an optional 45-second 1080p pass adds <strong>$11.07</strong>. Treat seven storyboard pairs as shot boundaries. Short reviewed clips can be assembled into the 45-second cut, with every generated second counted in the budget. <a href="https://fal.ai/models/kling/v4.5-preview/image-to-video/api">fal Kling 4.5 image-to-video pricing</a></p>
+<div class="arch-diag" aria-label="Video generation cost architecture diagram">
+  <svg viewBox="0 0 820 76">
+    <rect x="10" y="12" width="175" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="97" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Approved Frame Pairs</text><text x="97" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">7 shot boundaries</text>
+    <line x1="185" y1="37" x2="220" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="225" y="12" width="195" height="50" rx="8" fill="#2c2512" stroke="#f9d97e"/><text x="322" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Kling 4.5 480p (45s)</text><text x="322" y="50" text-anchor="middle" fill="#98f59b" font-size="11">$0.066/s = $2.97</text>
+    <line x1="420" y1="37" x2="455" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="460" y="12" width="175" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="547" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Assemble 45s Cut</text><text x="547" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Count every retry sec</text>
+    <line x1="635" y1="37" x2="670" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="675" y="12" width="135" height="50" rx="8" fill="#2c2512" stroke="#74643a" stroke-dasharray="4 3"/><text x="742" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Optional 1080p</text><text x="742" y="50" text-anchor="middle" fill="#ffd86a" font-size="11">+$11.07 ($0.246/s)</text>
+  </svg>
+</div>
 <p><strong>480p-first baseline: $3.25</strong> for the draft, image iterations and narration below. Use the 480p cut for delayed recall. If it works, keep it as the practice movie. Price and approve any 1080p pass separately.</p>
+<div class="arch-diag" aria-label="480p-first decision architecture diagram">
+  <svg viewBox="0 0 820 76">
+    <rect x="10" y="12" width="210" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="115" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">480p Baseline ($3.25)</text><text x="115" y="50" text-anchor="middle" fill="#98f59b" font-size="11">Voice + Images + 480p</text>
+    <line x1="220" y1="37" x2="255" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="260" y="12" width="175" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="347" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Delayed Recall Test</text><text x="347" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Target: 2× 7/7 in order</text>
+    <line x1="435" y1="37" x2="470" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="475" y="12" width="160" height="50" rx="8" fill="#2c2512" stroke="#98f59b"/><text x="555" y="34" text-anchor="middle" fill="#98f59b" font-size="12" font-weight="bold">Pass → Keep 480p</text><text x="555" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Zero extra render cost</text>
+    <line x1="635" y1="37" x2="670" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="675" y="12" width="135" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="742" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">1080p Upgrade</text><text x="742" y="50" text-anchor="middle" fill="#ffd86a" font-size="11">Separate approval</text>
+  </svg>
+</div>
 <p>DeepInfra's public catalog did not confirm a Kling 4.5 endpoint or price. Use a DeepInfra quote in the calculator if the endpoint becomes available. <a href="https://docs.deepinfra.com/models">DeepInfra model catalog</a></p>
+<div class="arch-diag" aria-label="Provider routing architecture diagram">
+  <svg viewBox="0 0 820 76">
+    <rect x="10" y="12" width="180" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="100" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Asset Type</text><text x="100" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Narration / Image / Video</text>
+    <line x1="190" y1="37" x2="225" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="230" y="12" width="190" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="325" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">DeepInfra (Voice/Img)</text><text x="325" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Check live catalog</text>
+    <line x1="420" y1="37" x2="455" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="460" y="12" width="175" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="547" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">fal.ai (Kling 4.5)</text><text x="547" y="50" text-anchor="middle" fill="#f9d97e" font-size="11">Verified video rate</text>
+    <line x1="635" y1="37" x2="670" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="675" y="12" width="135" height="50" rx="8" fill="#2c2512" stroke="#ffd86a"/><text x="742" y="34" text-anchor="middle" fill="#ffd86a" font-size="12" font-weight="bold">Approval Gate</text><text x="742" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Server-side keys only</text>
+  </svg>
+</div>
 <style>.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.budget label{display:grid;gap:5px}.budget input{font:inherit;width:100%;padding:7px;background:#211a16;color:inherit;border:1px solid #94765e;border-radius:6px}</style>
 <form id="budget" class="budget">
 <label>Narration characters per pass<input id="characters" type="number" min="0" step="1" value="442" required></label>
@@ -45,6 +102,17 @@ article,section{border-color:var(--page-border)}button{background:var(--gold)}.f
 </section>
 <section><h2>Cost to reach the recall target</h2>
 <p>Budget one initial session and three delayed checks. The default is eight minutes of practice. Local replays and recall checks add no generation charges. Record the actual spend and total practice minutes when you reach seven words in order on two delayed attempts. If you revise a cue, count the additional render or narration charge and keep the new cut’s results under its own version.</p>
+<div class="arch-diag" aria-label="Cost per retained word architecture diagram">
+  <svg viewBox="0 0 820 76">
+    <rect x="10" y="12" width="180" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="100" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Practice (4 × 2m)</text><text x="100" y="50" text-anchor="middle" fill="#98f59b" font-size="11">8 mins · $0.00 replay</text>
+    <line x1="190" y1="37" x2="225" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="230" y="12" width="185" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="322" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Blinded Recall Checks</text><text x="322" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">0m · 10m · 24h · 72h</text>
+    <line x1="415" y1="37" x2="450" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="455" y="12" width="180" height="50" rx="8" fill="#2c2512" stroke="#74643a"/><text x="545" y="34" text-anchor="middle" fill="#faeee0" font-size="12" font-weight="bold">Targeted Revision</text><text x="545" y="50" text-anchor="middle" fill="#ffd86a" font-size="11">Log delta cost per ver</text>
+    <line x1="635" y1="37" x2="670" y2="37" stroke="#f9d97e" stroke-width="2" marker-end="url(#a1)"/>
+    <rect x="675" y="12" width="135" height="50" rx="8" fill="#2c2512" stroke="#98f59b"/><text x="742" y="34" text-anchor="middle" fill="#98f59b" font-size="12" font-weight="bold">Cost / Retained Word</text><text x="742" y="50" text-anchor="middle" fill="#c6b4a3" font-size="11">Total $ ÷ 7 words</text>
+  </svg>
+</div>
 </section>
 <script>
 const form = document.querySelector("#budget");
