@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Production architecture · Semblance</title><style>
+:root{color-scheme:dark;--ink:#faeee0;--muted:#c6b4a3;--gold:#ffc681}
+*{box-sizing:border-box}body{margin:0;background:#161311;color:var(--ink);font:16px/1.55 system-ui}
+main,nav{max-width:1050px;margin:auto;padding:24px}nav{display:flex;gap:18px;flex-wrap:wrap}
+a{color:var(--gold)}h1,h2,h3{line-height:1.12}h1{font:clamp(3rem,8vw,6rem)/1 Georgia;margin:.2em 0}h2{font:2rem Georgia}header{padding:28px 0 38px}
+small,.muted,figcaption{color:var(--muted)}article,section{border-top:1px solid #584335;margin:25px 0;padding:20px 0}.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0}.frame{overflow:hidden;height:145px;position:relative;background:linear-gradient(125deg,var(--wall),#171314 85%);border:1px solid #765640;border-radius:10px;isolation:isolate}
+.frame:before{content:'';position:absolute;inset:73% -12% -25%;background:repeating-linear-gradient(96deg,#624534 0 2px,#3d2a23 2px 54px);transform:perspective(130px) rotateX(34deg);z-index:-1}
+.prop{position:absolute;left:32%;top:48%;transform:translate(-50%,-50%);font-size:55px;filter:drop-shadow(0 5px 5px #100a07)}.pedestal{position:absolute;left:13%;width:39%;height:15%;top:67%;background:var(--surface);border-radius:10px 5px 2px 2px;z-index:-1}
+.frame b{position:absolute;left:10px;top:8px;font-size:.8rem}.cue{position:absolute;right:8%;bottom:22%;text-align:right;color:#ffda9e;font-size:.75rem;max-width:45%}.cue span{display:block;font-size:1.35rem}figcaption{padding-top:8px}
+textarea{width:100%;min-height:92px;background:#211a16;color:inherit;border:1px solid #94765e;border-radius:6px;padding:10px;font:inherit}button{background:#ffcb89;border:0;border-radius:5px;padding:9px 14px;color:#21170d;font:inherit;cursor:pointer}details{padding:10px 0}summary{cursor:pointer;color:var(--gold)}@media(max-width:530px){.pairs{grid-template-columns:1fr}}
+</style><nav aria-label="Pages"><a href="semblance.html">🏠 Semblance</a><a href="architecture.html" aria-current="page">🗺️ Architecture</a><a href="script-feedback.html">✍️ Script feedback</a><a href="storyboard-feedback.html">🖼️ Storyboard feedback</a><a href="video-feedback.html">🎬 Video feedback</a><a href="costs.html">💰 Costs</a><a href="self-learning.html">🧠 Self-learning</a><a href="stages.html">🪜 Stages</a></nav><main><header><small>3D MEMORY PALACE · REVISION BRIEF</small><h1>Production architecture</h1></header>
+<p>Use this map to review the design before commissioning frames, narration or a movie. Each row opens the page where you can leave feedback for that stage.</p>
+<style>
+.flow{max-width:780px;margin:auto}.node{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px;border:1px solid #765640;border-radius:12px;background:#241b16}.node h2{margin:0 0 10px}.node p{margin:0}.review{padding-left:16px;border-left:1px solid #765640}.arrow{padding:7px 0;text-align:center;color:var(--gold)}.loop{padding:16px;margin-top:16px;border:1px dashed #ffc681;border-radius:12px}.node:target{outline:2px solid var(--gold)}@media(max-width:600px){.node{grid-template-columns:1fr}.review{padding:10px 0 0;border-left:0;border-top:1px solid #765640}}.checklist label{display:block;margin:8px 0}
+</style>
+<div class="flow" aria-label="Production and feedback diagram">
+<div class="node" id="script"><div><h2>Script</h2><p>Seven spoken beats, each with a word, fixed location and cue to the next location.</p></div><div class="review"><a href="script-feedback.html">Give script feedback</a><p>Check wording, the physical anchor and the story connection.</p></div></div>
+<div class="arrow">↓ Same beat number, narration and outgoing cue</div>
+<div class="node" id="storyboard"><div><h2>Storyboard</h2><p>Seven start/end pairs. Show entry, object reveal and the direction of travel.</p></div><div class="review"><a href="storyboard-feedback.html">Give storyboard feedback</a><p>Check whether the end frame leads into the next start frame.</p></div></div>
+<div class="arrow">↓ Reviewed frame pairs and narration timing</div>
+<div class="node" id="approval"><div><h2>✅ Approval before generation</h2><p>Review each image, narration, draft or final video batch in chat. Include beat numbers, version, provider and model, quantity or seconds, maximum spend, and the specific recall cue being tested.</p></div><div class="review"><a href="costs.html">💰 Price the proposed batch</a><p>Start only after explicit approval for that batch. Collect fresh approval for each retry or changed batch.</p></div></div>
+<div class="arrow">↓ Explicit approval for the proposed batch</div>
+<div class="node" id="assets"><div><h2>3D assets and narration</h2><p>Reuse the seven room anchors. Render paired stills from the same scene and generate one Kokoro clip per approved line.</p></div><div class="review"><a href="costs.html">Check costs</a><p>Agree on the render method and budget before generating assets.</p></div></div>
+<div class="arrow">↓ 3D camera path, stills and timed narration</div>
+<div class="node" id="video"><div><h2>Video cut</h2><p>Start with a silent preview of beats 4–6. After approving the storyboard and video batch, make a 45-second Kling 4.5 Preview final with the reviewed frames as shot boundaries. Review the cut with narration.</p></div><div class="review"><a href="video-feedback.html">Give video feedback</a><p>Record cut version, beat, timestamp and the change you want.</p></div></div>
+<div class="arrow">↓ Close the movie and recall all seven locations in order</div>
+<div class="node" id="recall"><div><h2>Recall test</h2><p>Score words in order immediately and after a delay. Record which anchor or object was missed.</p></div><div class="review"><a href="video-feedback.html">Log recall results</a><p>Check whether the kitchen island now brings the teapot to mind. <a href="self-learning.html">🧠 Learn from the result</a>.</p></div></div>
+<div class="loop"><strong>↶ Feed the result back into the next version.</strong> Route a wording change to the <a href="#script">script</a>, a weak location cue to the <a href="#storyboard">storyboard</a>, and a timing or mix change to the <a href="#video">video</a>. Carry the beat number through affected pages and regenerate the affected lines, frames or shots. Run the same recall test on the new cut.</div>
+</div>
+<section><h2>Seven beats across the workflow</h2>
+<table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Beat</th><th>Word</th><th>Physical anchor</th><th>End of shot leads to</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>Compass</strong></td><td>Foyer · walnut console</td><td>Fireplace</td></tr><tr><td>2</td><td><strong>Lantern</strong></td><td>Fireplace · mantel</td><td>North window</td></tr><tr><td>3</td><td><strong>Telescope</strong></td><td>North window · tripod</td><td>Dining room</td></tr><tr><td>4</td><td><strong>Hourglass</strong></td><td>Dining room · oak table</td><td>Kitchen</td></tr><tr><td>5</td><td><strong>Teapot</strong></td><td>Kitchen · marble island</td><td>Reading alcove</td></tr><tr><td>6</td><td><strong>Violin</strong></td><td>Reading alcove · bookshelf</td><td>Study</td></tr><tr><td>7</td><td><strong>Key</strong></td><td>Study · oak desk</td><td>Hold on key and desk</td></tr>
+</tbody></table></section>
+<section><h2>Send one feedback packet</h2>
+<p>Export feedback from the pages you reviewed and select those text files here. Add the version and your decision, then download the packet and attach it in this chat.</p>
+<label for="decision">Review decision and version</label>
+<textarea id="decision" placeholder="Example v1, revise beat 5. Keep the kettle-shaped teapot in view while the steam moves toward the bookshelf."></textarea>
+<label for="notes">Feedback exports</label> <input id="notes" type="file" accept=".txt,text/plain" multiple>
+<p><button id="packet">Download feedback packet</button> <output id="message" aria-live="polite"></output></p>
+<script>
+document.querySelector("#packet").onclick = async () => {
+  const status = document.querySelector("#message");
+  const decision = document.querySelector("#decision").value.trim();
+  const files = [...document.querySelector("#notes").files];
+  if (!decision && !files.length) {
+    status.textContent = "Enter a review decision or select an export.";
+    return;
+  }
+  try {
+    const parts = await Promise.all(files.map(async file => file.name + "\n" + await file.text()));
+    const url = URL.createObjectURL(new Blob([["Memory Palace review", decision, ...parts].filter(Boolean).join("\n\n")], {type:"text/plain"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "semblance-review.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "Packet ready to attach.";
+  } catch { status.textContent = "A feedback export could not be read. Select it again."; }
+};
+</script></section>
+</main></html>
