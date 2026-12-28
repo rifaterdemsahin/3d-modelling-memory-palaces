@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frame review · The Wolf &amp; the Girl</title>
+<title>Frame review v2.2 · The Wolf &amp; the Girl</title>
 <style>
 :root{color-scheme:dark;--paper:#f9ecda;--dim:#b5c7c7;--accent:#ffba66;--edge:#33454a}
 *{box-sizing:border-box}
@@ -55,16 +55,18 @@ td,th{padding:12px 6px}
 @media(max-width:610px){tbody tr{grid-template-columns:minmax(0,1fr)}.controls strong{width:100%}td:before{display:block;content:attr(data-edge);margin-bottom:8px;color:var(--accent);font-weight:bold}}
 .pack{padding:10px 14px;border-radius:8px;text-decoration:none}
 .flow{min-height:240px;font-size:.9rem;line-height:1.45;margin:8px 0}
+.files{white-space:pre-line;overflow-wrap:anywhere;font: .85rem/1.6 monospace;color:var(--accent);margin:10px 0 0}
 .flowbox{margin-top:14px}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="wolf-and-girl.html">← The Wolf &amp; the Girl</a><a href="#feedback">Collect all feedback ↓</a></nav>
-<h1>Frame review · v2.1</h1>
-<p>Key start now shows a single wolf mouth. Use the version menu under each image to compare it with v1. Edit the spoken line under each frame. Compare each ending to the next opening. Select an image to zoom. Mark individual frames for edits, then collect the notes to send back for revision.</p>
-<div class="tools"><a class="primary pack" href="wolf-and-girl-flow.zip" download>📦 Download all assets · ZIP</a><button id="saveFlow" disabled>Save edited prompts &amp; narration</button></div>
-<p class="hint">The ZIP contains 14 published PNGs, seven Google Flow prompts, narration and image prompts. Save local edits separately. Pair each folder’s start and end images with its prompt. Video requires separate approval.</p>
+<h1>Frame review · v2.2</h1>
+<p>Use the version menu under each image to compare it with v1. Edit the spoken line under each frame. Compare each ending to the next opening. Select an image to zoom. Mark individual frames for edits, then collect the notes to send back for revision.</p>
+<div class="tools"><a class="primary pack" href="wolf-and-girl-flow-v2.2.zip" download>📦 Download all assets · One folder ZIP</a><button id="saveFlow" disabled>Save edited prompts &amp; narration</button></div>
+<p class="hint">Extract all 37 files together. Open <strong>Google-Flow.txt</strong> for all seven shots, or use each scene’s prompt below. Match the start and end filenames when selecting images in Google Flow. The ZIP contains published defaults. Save local edits separately. Video requires separate approval.</p>
+<p class="hint"><a download href="wolf-and-girl-flow.zip">Previous ZIP · v2.1 with scene folders</a></p>
 <div class="bar"><strong id="score"></strong><div class="tools"><button id="edits">Show scenes needing edits</button><button class="primary" id="collect">Collect all feedback</button></div></div>
 <p class="hint">Notes and uploaded versions stay in this browser. Add a revision to keep the previous image and its notes. The latest version counts toward approval.</p>
 <output aria-live="polite" id="notice"></output>
@@ -226,7 +228,7 @@ function fillPacket() {
   const lines = selected.map(frame => {
     const v = latest(frame);
     return [frame.title+' · v'+frame.versions.length+' · '+v.name,frame.scene.place,v.decision,
-      'Voiceover: ' + (v.voice ?? frame.scene[frame.edge].voice),v.note || (frame.versions.length===1 ? frame.scene[frame.edge].feedback : 'No notes'),frame.scene[frame.edge].nextPrompt,frame.scene[frame.edge].correction || '',frame.edge==='start' ? frame.scene.flow : ''].join('\n');
+      'Voiceover: ' + (v.voice ?? frame.scene[frame.edge].voice),v.note || (frame.versions.length===1 ? frame.scene[frame.edge].feedback : 'No notes'),frame.scene[frame.edge].nextPrompt,frame.scene[frame.edge].correction || '',frame.edge==='start' ? flowPrompt(frame.scene) : ''].join('\n');
   });
   get('packet').value = selected.length ? [header,comic.nextStyle,...lines].join('\n\n') : 'No frames marked Needs edit.';
 }
@@ -260,6 +262,13 @@ get('download').onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),5000);
 };
+function frameFiles(scene) {
+  const stem = String(comic.scenes.indexOf(scene)+1).padStart(2,'0')+'-'+scene.word.toLowerCase();
+  return 'Start frame: '+stem+'-start.png\nEnd frame: '+stem+'-end.png';
+}
+function flowPrompt(scene) {
+  return frameFiles(scene)+'\n\n'+scene.flow;
+}
 function addFlow(heading,scene) {
   const box = make('details');
   box.className = 'flowbox';
@@ -277,17 +286,28 @@ function addFlow(heading,scene) {
   const copy = make('button','Copy prompt');
   copy.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(field.value);
+      await navigator.clipboard.writeText(flowPrompt(scene));
       copy.textContent = 'Copied ✓';
       setTimeout(()=>copy.textContent='Copy prompt',1600);
-    } catch { field.select(); copy.textContent='Press ⌘C or Ctrl+C'; }
+    } catch {
+      const manual = box.querySelector('.manual') || make('textarea');
+      manual.className = 'manual';
+      manual.readOnly = true;
+      manual.setAttribute('aria-label','Prompt with both filenames');
+      manual.value = flowPrompt(scene);
+      box.append(manual);
+      manual.select();
+      copy.textContent='Press ⌘C or Ctrl+C';
+    }
   };
-  box.append(make('summary','🎬 Google Flow prompt'),field,copy);
+  const files = make('p',frameFiles(scene));
+  files.className = 'files';
+  box.append(make('summary','🎬 Google Flow prompt'),files,field,copy);
   heading.append(box);
 }
 get('saveFlow').onclick = () => {
   const text = comic.scenes.map((scene,i) => [
-    (i+1)+'. '+scene.word,scene.flow,'',
+    (i+1)+'. '+scene.word,flowPrompt(scene),'',
     ...reviews.filter(f=>f.scene===scene).map(f=>f.edge+' — '+(latest(f).voice ?? scene[f.edge].voice))
   ].join('\n')).join('\n\n');
   const link = make('a');

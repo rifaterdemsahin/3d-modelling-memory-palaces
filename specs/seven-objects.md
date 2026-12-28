@@ -106,3 +106,7 @@ The v1 archive contains 14 PNG originals, 14 WebP copies and a checksum manifest
 ### 🔑 Key correction and Google Flow
 
 All 14 v2 PNGs and the checksum manifest were verified in the private v2 archive before correcting Key start. Its third version removes the extra mouth. The other 13 frames remain unchanged. The published ZIP pairs numbered start and end PNGs with default motion prompts, still prompts and narration. Save edited prompts and narration separately. Verify both downloads and compare Key history after deployment. No video has been authorized.
+
+### 📦 Frame review v2.2
+
+Keep the 37 published files at the ZIP root. Give each scene a numbered filename prefix. List its exact start and end PNG filenames in Google-Flow.txt, the scene motion prompt, the copy action and the edited prompt export. Preserve the v2.1 download and browser edits.
