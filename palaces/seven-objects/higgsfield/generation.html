@@ -57,7 +57,30 @@ a{color:#9becdc}
   </section>
 
   <section>
-    <h2>2. 🧩 All Elements One by One (9 References)</h2>
+    <h2>2. ☁️ Upload Generated Pictures to Azure Storage</h2>
+    <div class="box">
+      <p style="margin-top:0">Upload or paste (<code>⌘V</code>) generated Higgsfield pictures directly to Azure Blob Storage (<code>dpprojects / memory-palace-screenshots</code>, credentialed via <code>dp-kv-deliverypilot</code> Key Vault).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0">
+        <select id="up-element" style="background:#091017;color:#fdf0d8;border:1px solid #3c5468;border-radius:7px;padding:7px 10px;font:inherit">
+          <option value="wolf-girl">🐺👧 Wolf Girl</option>
+          <option value="01-compass">🧭 01 Compass</option>
+          <option value="02-lantern">🏮 02 Lantern</option>
+          <option value="03-telescope">🔭 03 Telescope</option>
+          <option value="04-hourglass">⏳ 04 Hourglass</option>
+          <option value="05-teapot">🫖 05 Teapot</option>
+          <option value="06-violin">🎻 06 Violin</option>
+          <option value="07-key">🔑 07 Key</option>
+          <option value="home">🏡 Home</option>
+        </select>
+        <input id="up-files" type="file" accept="image/*" multiple style="font:inherit">
+        <span id="up-status" style="color:#9becdc;font-size:13px"></span>
+      </div>
+      <div id="up-gallery" class="elem-grid" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 🧩 All Elements One by One (9 References)</h2>
     <div class="elem-grid">
       <div class="box"><a href="character-1.jpg" download><img src="character-1.jpg" alt="Wolf Girl"></a><strong>🐺👧 Wolf Girl</strong></div>
       <div class="box"><a href="01-compass-start.jpg" download><img src="01-compass-start.jpg" alt="Compass"></a><strong>🧭 Compass</strong></div>
@@ -72,7 +95,7 @@ a{color:#9becdc}
   </section>
 
   <section>
-    <h2>3. 🎬 7 Shot Pairs (Start → Middle → End + Prompts)</h2>
+    <h2>4. 🎬 7 Shot Pairs (Start → Middle → End + Prompts)</h2>
     <div id="shots-list"></div>
   </section>
 </main>
@@ -112,6 +135,81 @@ SHOTS.forEach(s => {
   `;
   list.append(box);
 });
+
+// Azure Storage Uploader for Higgsfield pictures
+const UP_KEY = 'higgsfield_azure_uploads_v1';
+const upGallery = document.getElementById('up-gallery');
+const upStatus = document.getElementById('up-status');
+let uploads = [];
+try { uploads = JSON.parse(localStorage.getItem(UP_KEY) || '[]'); } catch {}
+
+function renderUploads() {
+  upGallery.replaceChildren();
+  for (const u of [...uploads].reverse()) {
+    const card = document.createElement('div');
+    card.className = 'box';
+    card.innerHTML = `
+      <a href="${u.url}" target="_blank"><img src="${u.url}" alt="${u.element}"></a>
+      <strong style="display:block;font-size:12px;margin-bottom:4px">${u.element} · ${u.name}</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn-copy-url">📋 Copy URL</button>
+        <a href="${u.url}" target="_blank" style="font-size:12px;align-self:center">Open ↗</a>
+      </div>
+    `;
+    card.querySelector('.btn-copy-url').onclick = btn => {
+      navigator.clipboard?.writeText(u.url);
+      btn.target.textContent = '✓ Copied';
+      setTimeout(() => btn.target.textContent = '📋 Copy URL', 1200);
+    };
+    upGallery.append(card);
+  }
+}
+
+async function uploadImageToAzure(file) {
+  const el = document.getElementById('up-element').value;
+  upStatus.textContent = `Uploading ${file.name} to Azure...`;
+  const dataUrl = await new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+  try {
+    const res = await fetch('/api/upload-screenshot', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        filename: `higgsfield-${el}-${file.name || 'image.png'}`,
+        contentType: file.type || 'image/png',
+        dataBase64: dataUrl
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    uploads.push({ element: el, name: file.name, url: json.url, uploadedAt: new Date().toISOString() });
+    localStorage.setItem(UP_KEY, JSON.stringify(uploads));
+    upStatus.innerHTML = `Uploaded to Azure ✓ <a href="${json.url}" target="_blank">View</a>`;
+    renderUploads();
+  } catch (err) {
+    upStatus.textContent = 'Upload failed (' + err.message + ').';
+  }
+}
+
+document.getElementById('up-files').addEventListener('change', async e => {
+  for (const f of (e.target.files || [])) await uploadImageToAzure(f);
+  e.target.value = '';
+});
+
+window.addEventListener('paste', async e => {
+  for (const it of (e.clipboardData?.items || [])) {
+    if (it.type.startsWith('image/')) {
+      const f = it.getAsFile();
+      if (f) await uploadImageToAzure(f);
+    }
+  }
+});
+
+renderUploads();
 </script>
 </body>
 </html>
