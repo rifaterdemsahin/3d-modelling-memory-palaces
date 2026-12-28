@@ -136,3 +136,7 @@ When the film changes, refresh the review timeline, dialogue and draft storage k
 ### 💬 Pause and comment
 
 Pausing the film or reaching a chapter boundary focuses the comment field and displays the playback time and chapter. Pausing to edit narration leaves the cursor in the editor. Comments keep their original timestamp, even while reviewing a lead-in. Save on input and support multiple comments at one time. Verify that both collection buttons include the last typed note, timestamps sort by film time, and local drafts survive reload. Resume followed by a rapid pause can interrupt the browser play promise. Handle that interruption without losing the draft.
+
+### 🐺 Guided v2 reference pack
+
+The review requested a highlighted Remember, animated chapter emoji, clearer Compass and Hourglass narration, corrected Telescope and Violin action, tighter framing to exclude the wolf’s limbs, and an ordered recall challenge before asking viewers to write. For each source clip extract the first, middle and last story frames. Use reverse picture order in the reference sequence for Telescope and Violin. Keep the girl's speech forward. Pair the references by filename and inspect cropped limbs, focus and continuity. Include the four character views, story prompts, Flow replacement directions and proposed narration in the ZIP. The prompt panel does not call a generation service.

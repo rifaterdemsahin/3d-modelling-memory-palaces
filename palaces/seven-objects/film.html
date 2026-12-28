@@ -17,7 +17,7 @@ details{border-block:1px solid #355056;margin:20px 0;padding:15px 0}summary{curs
 #shots button{background:#152a30;border:1px solid #34515a;color:inherit;padding:6px;cursor:pointer;text-align:left;border-radius:8px;font:inherit;font-size:.89rem}#shots button:hover,#shots button[aria-current]{border-color:#ffca79}
 img{width:100%;display:block;margin-bottom:6px;border-radius:4px}time{display:block;color:#ffca79;font-size:.8rem;font-variant-numeric:tabular-nums}
 p{color:#bdcdcf}footer{justify-content:flex-start} @media(max-width:850px){#shots{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
-.mini{display:flex;gap:10px;justify-content:space-between}.mini button{padding:9px 14px;color:#ffda98;background:transparent;border:1px solid #45636a;border-radius:8px;font:inherit;cursor:pointer}.mini button:hover{background:#153036}#shots button{align-self:stretch}#shots span{display:block;font-size:.82rem;color:#d1d8d8;margin:4px 0}#shots button[aria-current]{background:#374039}</style></head>
+.mini{display:flex;gap:10px;justify-content:space-between}.mini button{padding:9px 14px;color:#ffda98;background:transparent;border:1px solid #45636a;border-radius:8px;font:inherit;cursor:pointer}.mini button:hover{background:#153036}#shots button{align-self:stretch}#shots span{display:block;font-size:.82rem;color:#d1d8d8;margin:4px 0}#shots button[aria-current]{background:#374039}</style><link rel="stylesheet" href="reference-panel.css"></head>
 <body><main>
 <header><div><small>🎙️ Guided edition · Seven objects</small><h1>The Wolf &amp; the Girl</h1></div><a href="original-film.html">▶ Original film · 28 sec</a></header>
 <video id="film" controls playsinline preload="metadata" poster="film-cover.jpg" src="wolf-guided-480.mp4" aria-label="The Wolf and the Girl, guided memory practice film"></video>
@@ -27,7 +27,7 @@ p{color:#bdcdcf}footer{justify-content:flex-start} @media(max-width:850px){#shot
 <details><summary>🎞️ Reveal the seven chapters and replay a scene</summary><div id="shots"></div>
 <p>Select a chapter to hear the clue and watch the scene. Try the original film when you’re ready to practice without the narrator.</p></details>
 <footer><a href="frame-review.html">🖼️ Frame review</a><a href="video-feedback.html">📝 Cut feedback</a><a href="../../index.html">🏠 All palaces</a></footer>
-</main><script>
+<section id="references"></section></main><script src="reference-panel.js"></script><script>
 const player=document.querySelector('#film'), shots=document.querySelector('#shots');
 const chapters = [
   {

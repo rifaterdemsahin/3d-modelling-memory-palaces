@@ -1,0 +1,11 @@
+#references{margin:32px auto 24px;border-top:1px solid #435255;padding:18px 0;color:#eee;max-width:1100px}
+#references h2{font:normal clamp(25px,4vw,38px) Georgia,serif;color:#ffcf89}
+#references a{color:#ffe0af;font-size:14px}
+#references .kit-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:16px 0}
+#references :is(button,select,textarea){font:inherit;padding:10px;border-radius:9px;background:#15232a;color:#fff;border:1px solid #53686a}
+#references button{background:#ffcb80;color:#16110a;font-weight:650;cursor:pointer}
+#references textarea{box-sizing:border-box;width:100%;margin-top:15px;resize:vertical;line-height:1.5}
+#references :is(.cast-images,.frame-pair){display:grid;grid-template-columns:1fr 1fr 2fr 2fr;gap:12px}
+#references .frame-pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+#references img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:4px}
+@media(max-width:580px){#references .cast-images{grid-template-columns:1fr 1fr}#references .frame-pair{gap:5px}}
