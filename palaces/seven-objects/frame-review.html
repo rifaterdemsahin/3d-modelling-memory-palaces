@@ -64,6 +64,7 @@ td,th{padding:12px 6px}
 .examples article{background:#10191e;border-radius:9px;padding:16px}
 .examples code{display:block;color:var(--accent);margin:10px 0;overflow-wrap:anywhere}
 .flowbox button{margin:4px 5px 4px 0}
+.generation,.effects{font-size:.9rem;line-height:1.5;min-height:13rem;resize:vertical;margin:6px 0}.flowbox details{margin-top:10px}.flowbox small{display:block;margin-top:8px}
 </style>
 </head>
 <body>
@@ -71,13 +72,13 @@ td,th{padding:12px 6px}
 <nav><a href="wolf-and-girl.html">← The Wolf &amp; the Girl</a><a href="#feedback">Collect all feedback ↓</a></nav>
 <h1>Frame review · v2.3</h1>
 <p>Use the version menu under each image to compare it with v1. Edit the spoken line under each frame. Compare each ending to the next opening. Select an image to zoom. Mark individual frames for edits, then collect the notes to send back for revision.</p>
-<div class="tools"><a class="primary pack" href="wolf-and-girl-flow-v2.3.zip" download>📦 Download all assets · One folder ZIP</a><button id="saveFlow" disabled>Save edited prompts &amp; narration</button></div>
+<div class="tools"><a class="primary pack" href="wolf-and-girl-flow-v2.3.zip" download>📦 Download all assets · One folder ZIP</a><a href="Google-Flow.txt" download>📄 Google-Flow.txt</a><button id="saveFlow" disabled>Save edited Flow prompts</button></div>
 <p class="hint">Extract all 37 files together. Read the guide in <strong>README.txt</strong>. Open <strong>Google-Flow.txt</strong> for all seven shots, or use each scene’s prompt below. Match the start and end filenames when selecting images in Google Flow. The ZIP contains published defaults. Save local edits separately. Video requires separate approval.</p>
 <p class="hint"><a download href="wolf-and-girl-flow.zip">Previous ZIP · v2.1 with scene folders</a></p>
 <section id="flow-guide" aria-labelledby="guide-title">
 <h2 id="guide-title">🎬 Google Flow guide · One pair, one prompt, one shot</h2>
 <p>Keep all 14 images together for planning. For each shot, select only its start and end PNGs. Six images in your library can cover three shots. Attaching all six to one request leaves the pairings unclear. A compass close-up also gives the wrong camera direction for raising a lantern. Working shot by shot makes changes in faces, props and lighting easier to spot and correct.</p>
-<p>Open <strong>🎬 Google Flow prompt</strong> in a scene. Select the named images as the first and last frames. Use <strong>Copy for Flow</strong> to paste just the motion and style text. Use <strong>Copy with filenames</strong> for your shot list.</p>
+<p>Each scene shows its full <strong>🎬 Google Flow prompt</strong>. Select the named images as the first and last frames. Use <strong>Copy for Flow</strong> to paste the visuals, narration and sound effects together. Use <strong>Copy with filenames</strong> for your shot list. Edit narration under the latest frames and adjust motion or effects in the scene. The prompt updates as you type.</p>
 <details><summary>📖 First three shots and editing checklist</summary>
 <div class="examples"><article><strong>Compass</strong><code>01-compass-start.png<br>→ 01-compass-end.png</code><p>Pull back as she bursts through the door. The wolf lunges. Tilt down to her fingers closing on the compass. Let the room go dark.</p></article><article><strong>Lantern</strong><code>02-lantern-start.png<br>→ 02-lantern-end.png</code><p>Start on the tiny wick in the dark. Rise with her hand as she lifts the lantern. Warm amber light reveals the wolf’s teeth and the north window.</p></article><article><strong>Telescope</strong><code>03-telescope-start.png<br>→ 03-telescope-end.png</code><p>Pan to the brass telescope by the window. Settle over her shoulder as the glowing hourglass comes into focus through the lens.</p></article></div>
 <p>Repeat for Hourglass, Teapot, Violin and Key.</p>
@@ -212,6 +213,7 @@ function showFrame(scene,index,edge,row,versions) {
     latest(frame).voice = voice.value;
     latest(frame).note = notes.value;
     latest(frame).decision = decision.dataset.state = decision.value;
+    scene.refresh?.();
     persist(frame);
     update();
   }
@@ -283,27 +285,63 @@ function frameFiles(scene) {
   const stem = String(comic.scenes.indexOf(scene)+1).padStart(2,'0')+'-'+scene.word.toLowerCase();
   return 'Start frame: '+stem+'-start.png\nEnd frame: '+stem+'-end.png';
 }
+const soundCues = {
+  "arrival": "Boots pound on wood. The door bangs, a low growl rushes closer, then the brass compass clicks in her palm. Cut to silence as the hall goes dark.",
+  "hearth": "Begin almost silent. A wick sputters beside her boot. The lantern handle creaks as she lifts it, followed by a soft flare and a steady flame.",
+  "window": "Footsteps slow. The tripod creaks and the brass focusing ring turns with a tiny ratchet. Fade into a fine hiss of falling sand as the hourglass comes into focus.",
+  "dining": "Boots skid to a stop beside the table. Bring the dry trickle of sand close. Let a slow exhale fill the pause as her shoulders drop.",
+  "kitchen": "Tea streams into porcelain. The pot settles on marble with a soft tap. A quiet sip, a cup clink and a faint chair creak follow.",
+  "alcove": "Wood brushes the shelf. The bow touches the strings and draws one sustained violin tone. As the golden ripples reach the wolf, add a tiny nasal twitch.",
+  "study": "The sustained tone resolves into a metallic key chime. A muffled snort builds into one comical puff of air. Finish with a soft grass landing and night crickets."
+};
+const voiceDirection = "Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.";
+function generationPrompt(scene) {
+  const lines = ['start','end'].map((edge,i) => {
+    const frame = reviews.find(f=>f.scene===scene && f.edge===edge);
+    const words = (frame ? latest(frame).voice : undefined) ?? scene[edge].voice;
+    return (i ? 'End' : 'Start')+' — '+(words.trim() ? '“'+words+'”' : 'Silent');
+  });
+  return [scene.flow,'Narration — '+voiceDirection+'\n'+lines.join('\n'),'Sound effects — '+scene.fx].join('\n\n');
+}
 function flowPrompt(scene) {
-  return frameFiles(scene)+'\n\n'+scene.flow;
+  return frameFiles(scene)+'\n\n'+generationPrompt(scene);
 }
 function addFlow(heading,scene) {
-  const box = make('details');
+  const box = make('section');
   box.className = 'flowbox';
   const field = make('textarea');
   field.className = 'flow';
-  field.setAttribute('aria-label',scene.word+' Google Flow prompt');
+  field.setAttribute('aria-label',scene.word+' motion and style');
   const key = 'wolf-girl-flow-v21-'+scene.id;
   try { scene.flow = localStorage.getItem(key) ?? scene.flow; } catch { warn(); }
   field.value = scene.flow;
-  field.oninput = () => {
-    scene.flow = field.value;
-    try { localStorage.setItem(key,scene.flow); } catch { warn(); }
-    if (!get('export').hidden) fillPacket();
+  const fxKey = 'wolf-girl-fx-v23-'+scene.id;
+  scene.fx = soundCues[scene.id];
+  try { scene.fx = localStorage.getItem(fxKey) ?? scene.fx; } catch { warn(); }
+  const fx = make('textarea');
+  fx.value = scene.fx;
+  fx.className = 'effects';
+  fx.setAttribute('aria-label',scene.word+' sound effects');
+  const preview = make('textarea');
+  preview.className = 'generation';
+  preview.readOnly = true;
+  preview.setAttribute('aria-label',scene.word+' complete Google Flow prompt');
+  scene.refresh = () => {
+    preview.value = generationPrompt(scene);
+    box.querySelector('.manual')?.remove();
   };
+  for (const [input,prop,storage] of [[field,'flow',key],[fx,'fx',fxKey]]) {
+    input.oninput = () => {
+      scene[prop] = input.value;
+      try { localStorage.setItem(storage,input.value); } catch { warn(); }
+      scene.refresh();
+      if (!get('export').hidden) fillPacket();
+    };
+  }
   function copyButton(label,withFiles) {
     const button = make('button',label);
     button.onclick = async () => {
-      const text = withFiles ? flowPrompt(scene) : scene.flow;
+      const text = withFiles ? flowPrompt(scene) : generationPrompt(scene);
       box.querySelector('.manual')?.remove();
       try {
         await navigator.clipboard.writeText(text);
@@ -324,17 +362,27 @@ function addFlow(heading,scene) {
   }
   const files = make('p',frameFiles(scene));
   files.className = 'files';
-  box.append(make('summary','🎬 Google Flow prompt'),files,field,copyButton('Copy for Flow',false),copyButton('Copy with filenames',true));
+  const editor = make('details');
+  editor.append(make('summary','Edit motion & sound effects'),make('small','Motion and style'),field,make('small','Sound effects'),fx);
+  const copy = copyButton('Copy for Flow',false);
+  copy.className = 'primary';
+  box.append(make('strong','🎬 Google Flow prompt'),files,preview,copy,copyButton('Copy with filenames',true),editor);
+  scene.refresh();
   heading.append(box);
 }
+if (location.protocol === 'file:') {
+  const offlineText = "Google Flow · The Wolf & the Girl · v2.3 · Narration and sound effects\nSelect the two named images for one shot. Paste the text below the filenames, including narration and sound effects. Get approval before generating any video or retry.\n\n01-compass\nStart frame: 01-compass-start.png\nEnd frame: 01-compass-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Track backward as she bursts through the door, cape whipping behind her. The wolf lunges. Tilt down to her fingers closing on the brass compass on the walnut console. Let its needle snap into focus as the hall darkens. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “A wolf at my heels!”\nEnd — “The compass! I grab it.”\n\nSound effects — Boots pound on wood. The door bangs, a low growl rushes closer, then the brass compass clicks in her palm. Cut to silence as the hall goes dark.\n\n02-lantern\nStart frame: 02-lantern-start.png\nEnd frame: 02-lantern-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Begin in darkness on a flickering wick beside her boot. Rise with her hand as she lifts the lantern from the hearth. Its expanding amber light reveals the teeth framing the room, then the north window. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “Darkness. A lantern by my boot.”\nEnd — “I lift it. The room appears.”\n\nSound effects — Begin almost silent. A wick sputters beside her boot. The lantern handle creaks as she lifts it, followed by a soft flare and a steady flame.\n\n03-telescope\nStart frame: 03-telescope-start.png\nEnd frame: 03-telescope-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Follow her to the brass telescope. She steadies the tripod and puts one eye to the eyepiece. Push over her shoulder as the round lens resolves into a view of falling sand in the distant hourglass. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “A telescope! A way out?”\nEnd — “I look closer. Oh no.”\n\nSound effects — Footsteps slow. The tripod creaks and the brass focusing ring turns with a tiny ratchet. Fade into a fine hiss of falling sand as the hourglass comes into focus.\n\n04-hourglass\nStart frame: 04-hourglass-start.png\nEnd frame: 04-hourglass-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Track her sprint toward the oak dining table. Ease to a stop as she leans in, watching sand slip through the hourglass. Her shoulders settle. Hold the red chair and marble island in the background. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “I race to the hourglass.”\nEnd — “Almost empty. I need to breathe.”\n\nSound effects — Boots skid to a stop beside the table. Bring the dry trickle of sand close. Let a slow exhale fill the pause as her shoulders drop.\n\n05-teapot\nStart frame: 05-teapot-start.png\nEnd frame: 05-teapot-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Follow a ribbon of tea from the copper teapot to the white cup. She sets the pot down, settles into the chair and takes a thoughtful sip. Drift toward her gaze at the bookshelf as steam curls away. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “I smile and pour from the teapot.”\nEnd — “One sip. Now I can think.”\n\nSound effects — Tea streams into porcelain. The pot settles on marble with a soft tap. A quiet sip, a cup clink and a faint chair creak follow.\n\n06-violin\nStart frame: 06-violin-start.png\nEnd frame: 06-violin-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Pan from her thoughtful face to the violin on the shelf. She lifts it to her chin and draws the bow. Golden vibrations curl up toward the wolf’s nose. His muzzle twitches with each stroke. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “A violin! If I must go…”\nEnd — “I’ll go in style.”\n\nSound effects — Wood brushes the shelf. The bow touches the strings and draws one sustained violin tone. As the golden ripples reach the wolf, add a tiny nasal twitch.\n\n07-key\nStart frame: 07-key-start.png\nEnd frame: 07-key-end.png\n\nOne continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Start tight on the vibrating violin-key above the study desk. The strings merge into the golden shaft until only a small key remains. Pull back through the same jaw into the moonlit meadow as the tickled wolf gives one comic heave and spits her gently onto soft grass. She lands laughing with the key raised. No second muzzle, gore or liquid. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.\n\nNarration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.\nStart — “My violin becomes a key!”\nEnd — “It tickles him. He spits me out!”\n\nSound effects — The sustained tone resolves into a metallic key chime. A muffled snort builds into one comical puff of air. Finish with a soft grass landing and night crickets.";
+  const textLink = document.querySelector('a[href="Google-Flow.txt"]');
+  textLink.download = 'Google-Flow.txt';
+  textLink.href = URL.createObjectURL(new Blob([offlineText],{type:'text/plain;charset=utf-8'}));
+}
 get('saveFlow').onclick = () => {
-  const text = comic.scenes.map((scene,i) => [
-    (i+1)+'. '+scene.word,flowPrompt(scene),'',
-    ...reviews.filter(f=>f.scene===scene).map(f=>f.edge+' — '+(latest(f).voice ?? scene[f.edge].voice))
-  ].join('\n')).join('\n\n');
+  const text = comic.scenes.map((scene,i) =>
+    (i+1)+'. '+scene.word+'\n'+flowPrompt(scene)
+  ).join('\n\n');
   const link = make('a');
   link.href = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  link.download = 'flow-prompts-and-narration.txt';
+  link.download = 'Google-Flow-edited.txt';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),5000);
 };
@@ -348,7 +396,6 @@ async function start() {
     const story = make('p',scene.story);
     story.className = 'story';
     heading.append(make('h2',(index+1)+'. '+scene.word),make('small',scene.place),story);
-    addFlow(heading,scene);
     row.append(heading);
     for (const edge of ['start','end']) {
       let versions;
@@ -365,6 +412,7 @@ async function start() {
       }
       showFrame(scene,index,edge,row,versions);
     }
+    addFlow(heading,scene);
   }
   get('saveFlow').disabled = false;
   update();

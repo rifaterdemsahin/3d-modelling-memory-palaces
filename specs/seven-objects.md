@@ -114,3 +114,7 @@ Keep the 37 published files at the ZIP root. Give each scene a numbered filename
 ### 🎬 Google Flow guide v2.3
 
 Use Google-Flow.txt as the shot list. Attach one start and end pair at a time. Copy for Flow includes the scene’s editable style and motion text. Copy with filenames includes the file mapping too. Keep the guide in README.txt and on Frame Review. Separate approval is required for video and retries.
+
+### 🎙️ Flow narration and sound effects
+
+Each complete prompt includes the camera action, the latest two spoken lines in order, and scene-specific effects mixed below the voice. Copy for Flow omits filenames. Copy with filenames and the edited download retain both names. The published Google-Flow.txt and ZIP contain the same defaults. Check all seven previews against the text, edit a spoken line and an effect, reload and verify the edited export. Test local and hosted downloads. These are text instructions only.

@@ -1,0 +1,86 @@
+Google Flow · The Wolf & the Girl · v2.3 · Narration and sound effects
+Select the two named images for one shot. Paste the text below the filenames, including narration and sound effects. Get approval before generating any video or retry.
+
+01-compass
+Start frame: 01-compass-start.png
+End frame: 01-compass-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Track backward as she bursts through the door, cape whipping behind her. The wolf lunges. Tilt down to her fingers closing on the brass compass on the walnut console. Let its needle snap into focus as the hall darkens. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “A wolf at my heels!”
+End — “The compass! I grab it.”
+
+Sound effects — Boots pound on wood. The door bangs, a low growl rushes closer, then the brass compass clicks in her palm. Cut to silence as the hall goes dark.
+
+02-lantern
+Start frame: 02-lantern-start.png
+End frame: 02-lantern-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Begin in darkness on a flickering wick beside her boot. Rise with her hand as she lifts the lantern from the hearth. Its expanding amber light reveals the teeth framing the room, then the north window. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “Darkness. A lantern by my boot.”
+End — “I lift it. The room appears.”
+
+Sound effects — Begin almost silent. A wick sputters beside her boot. The lantern handle creaks as she lifts it, followed by a soft flare and a steady flame.
+
+03-telescope
+Start frame: 03-telescope-start.png
+End frame: 03-telescope-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Follow her to the brass telescope. She steadies the tripod and puts one eye to the eyepiece. Push over her shoulder as the round lens resolves into a view of falling sand in the distant hourglass. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “A telescope! A way out?”
+End — “I look closer. Oh no.”
+
+Sound effects — Footsteps slow. The tripod creaks and the brass focusing ring turns with a tiny ratchet. Fade into a fine hiss of falling sand as the hourglass comes into focus.
+
+04-hourglass
+Start frame: 04-hourglass-start.png
+End frame: 04-hourglass-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Track her sprint toward the oak dining table. Ease to a stop as she leans in, watching sand slip through the hourglass. Her shoulders settle. Hold the red chair and marble island in the background. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “I race to the hourglass.”
+End — “Almost empty. I need to breathe.”
+
+Sound effects — Boots skid to a stop beside the table. Bring the dry trickle of sand close. Let a slow exhale fill the pause as her shoulders drop.
+
+05-teapot
+Start frame: 05-teapot-start.png
+End frame: 05-teapot-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Follow a ribbon of tea from the copper teapot to the white cup. She sets the pot down, settles into the chair and takes a thoughtful sip. Drift toward her gaze at the bookshelf as steam curls away. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “I smile and pour from the teapot.”
+End — “One sip. Now I can think.”
+
+Sound effects — Tea streams into porcelain. The pot settles on marble with a soft tap. A quiet sip, a cup clink and a faint chair creak follow.
+
+06-violin
+Start frame: 06-violin-start.png
+End frame: 06-violin-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Pan from her thoughtful face to the violin on the shelf. She lifts it to her chin and draws the bow. Golden vibrations curl up toward the wolf’s nose. His muzzle twitches with each stroke. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “A violin! If I must go…”
+End — “I’ll go in style.”
+
+Sound effects — Wood brushes the shelf. The bow touches the strings and draws one sustained violin tone. As the golden ripples reach the wolf, add a tiny nasal twitch.
+
+07-key
+Start frame: 07-key-start.png
+End frame: 07-key-end.png
+
+One continuous 16:9 comic shot. Match the supplied first and last frames exactly. Preserve the girl’s two black braids, red hood, cream shirt and ochre boots. One charcoal wolf with a single head and a single mouth. Bold ink, fine halftones, midnight teal shadows and amber highlights. Start tight on the vibrating violin-key above the study desk. The strings merge into the golden shaft until only a small key remains. Pull back through the same jaw into the moonlit meadow as the tickled wolf gives one comic heave and spits her gently onto soft grass. She lands laughing with the key raised. No second muzzle, gore or liquid. Keep the same character designs and screen direction. No cuts, extra characters, lettering or captions.
+
+Narration — Use the same clear, youthful English voice for the girl’s first-person voiceover. Speak only the quoted lines, in order. Keep the effects below the voice. No subtitles or background score.
+Start — “My violin becomes a key!”
+End — “It tickles him. He spits me out!”
+
+Sound effects — The sustained tone resolves into a metallic key chime. A muffled snort builds into one comical puff of air. Finish with a soft grass landing and night crickets.
