@@ -102,3 +102,7 @@ Use fal Muse Image 2 for seven frame pairs ($0.14 per pass, $0.56 for 56 candida
 All 14 still prompts were approved. Each new start and end frame begins in review. Compare with v1 in the version menu and check the extra mouth in the Key opening before approving video. Carry forward edited narration. Keep notes and decisions with their image version. Collect feedback before requesting any retries or 480p practice video.
 
 The v1 archive contains 14 PNG originals, 14 WebP copies and a checksum manifest under memory-palace-frames/seven-objects/wolf-and-girl/v1/. Azure returned 403 until Storage Blob Data Contributor access propagated at the container scope. Use a short-lived container credential through Key Vault. Verify each download against the source bytes and preserve previous version paths.
+
+### 🔑 Key correction and Google Flow
+
+All 14 v2 PNGs and the checksum manifest were verified in the private v2 archive before correcting Key start. Its third version removes the extra mouth. The other 13 frames remain unchanged. The published ZIP pairs numbered start and end PNGs with default motion prompts, still prompts and narration. Save edited prompts and narration separately. Verify both downloads and compare Key history after deployment. No video has been authorized.
