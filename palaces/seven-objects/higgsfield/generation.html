@@ -63,12 +63,13 @@ a{color:#9becdc}
   <section>
     <h2>🧬 Continuity Is Key: Inspect All 5 Layers Before Generating</h2>
     <div class="box" style="border-color:#ffc775">
-      <p style="margin-top:0"><strong>Continuity is the key to making a Memory Palace work.</strong> If the character's outfit, room lighting, or exit direction breaks between Beat N and Beat N+1, the brain loses the spatial bridge and forgets the next word. Inspect every layer below and leave feedback <em>before</em> starting any Higgsfield / Google Flow generation.</p>
+      <p style="margin-top:0"><strong>Continuity is the key to making a Memory Palace work.</strong> Generate and verify <strong>one layer at a time in iterations</strong>. Inspect each layer below, click <strong>🔄 Iterate</strong> to log feedback and advance to the next iteration, or click <strong>✅ Approve Layer</strong> when it works.</p>
       <table>
-        <thead><tr><th>Layer</th><th>What to Verify for Continuity</th><th>Jump</th><th>Pre-Generation Feedback</th></tr></thead>
+        <thead><tr><th>Layer &amp; Iteration</th><th>What to Verify for Continuity</th><th>Jump</th><th>Feedback &amp; Layer Approval</th></tr></thead>
         <tbody id="layers-tbody"></tbody>
       </table>
       <p id="layer-fb-status" style="margin:8px 0 0;color:#98f59b;font-size:13px"></p>
+      <div id="layer-history" style="margin-top:12px;font-size:12.5px;color:#c6b4a3"></div>
     </div>
   </section>
 
@@ -413,7 +414,7 @@ cbs.forEach(cb => {
 });
 updateSanity();
 
-// 5-Layer Continuity Inspector & Pre-Generation Feedback
+// 5-Layer Continuity Inspector & Iterative Approval Workflow
 const LAYERS = [
   { id: 'L1-spatial', name: 'Layer 1 · 🏡 3D Spatial Route', check: 'Continuous room-to-room path & [x,y,z] anchors match.', href: '#palace-anchors' },
   { id: 'L2-character', name: 'Layer 2 · 🐺👧 Character & 9 Elements', check: 'Same girl (braids/vermilion cloak/satchel) & single wolf jaw.', href: '#master-prompt' },
@@ -421,45 +422,70 @@ const LAYERS = [
   { id: 'L4-cards', name: 'Layer 4 · ⬛ Black Cards & Emojis', check: 'Underlined Remember, fade emojis on 1–7, animated 7-emoji Closing.', href: '#cards-list' },
   { id: 'L5-audio', name: 'Layer 5 · 🎙️ Narration & Girl Voice', check: 'Kokoro bm_george @ 0.96 + Girl cues + SFX below voice.', href: '#cards-list' }
 ];
+const LAYER_KEY = 'higgsfield_layer_iterations_v1';
+let layerState = { versions: {}, history: [] };
+try {
+  const s = JSON.parse(localStorage.getItem(LAYER_KEY) || 'null');
+  if (s && s.versions) layerState = s;
+} catch {}
+
 const layersTbody = document.getElementById('layers-tbody');
 const layerFbStatus = document.getElementById('layer-fb-status');
-LAYERS.forEach(l => {
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><strong>${l.name}</strong></td>
-    <td>${l.check}</td>
-    <td><a href="${l.href}">Inspect ↓</a></td>
-    <td>
-      <div style="display:flex;gap:6px;align-items:center">
-        <input type="text" placeholder="Feedback on ${l.name}..." style="flex:1;min-width:160px;background:#091017;color:#fdf0d8;border:1px solid #3c5468;border-radius:6px;padding:5px 8px;font:inherit;font-size:12.5px">
-        <button type="button" style="padding:5px 9px;font-size:12px">Save &amp; Copy</button>
-      </div>
-    </td>
-  `;
-  const inp = tr.querySelector('input');
-  tr.querySelector('button').onclick = () => {
-    const note = inp.value.trim();
-    if (!note) { layerFbStatus.textContent = `Enter feedback for ${l.name} first.`; return; }
-    const reviews = JSON.parse(localStorage.getItem('memory-palace-review-v1') || '[]');
-    reviews.push({
-      id: 'layer-' + Date.now(),
-      page: location.pathname,
-      source: location.href,
-      title: l.name,
-      target: l.name,
-      quote: l.check,
-      note,
-      status: 'open',
-      createdAt: new Date().toISOString()
-    });
-    localStorage.setItem('memory-palace-review-v1', JSON.stringify(reviews));
-    const prompt = `Layer: ${l.name}\nContinuity check: ${l.check}\nRequested change: ${note}\nPage: ${location.href}`;
-    navigator.clipboard?.writeText(prompt).catch(() => {});
-    inp.value = '';
-    layerFbStatus.textContent = `Saved & copied feedback for ${l.name}!`;
-  };
-  layersTbody.append(tr);
-});
+const layerHistoryEl = document.getElementById('layer-history');
+
+function renderLayers() {
+  layersTbody.replaceChildren();
+  LAYERS.forEach(l => {
+    const st = layerState.versions[l.id] || { iter: 1, status: 'Pending Review' };
+    const tr = document.createElement('tr');
+    const badgeColor = st.status === 'Approved' ? '#98f59b' : (st.status === 'Needs Revision' ? '#ff9e90' : '#ffc775');
+    tr.innerHTML = `
+      <td><strong>${l.name}</strong><br><span class="badge" style="border-color:${badgeColor};color:${badgeColor}">Iter #${st.iter} · ${st.status}</span></td>
+      <td>${l.check}</td>
+      <td><a href="${l.href}">Inspect ↓</a></td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <input type="text" placeholder="Feedback for Iter #${st.iter}..." style="flex:1;min-width:160px;background:#091017;color:#fdf0d8;border:1px solid #3c5468;border-radius:6px;padding:5px 8px;font:inherit;font-size:12.5px">
+          <button type="button" class="btn-iter" style="padding:5px 9px;font-size:12px">🔄 Iterate</button>
+          <button type="button" class="btn-approve" style="padding:5px 9px;font-size:12px;background:#98f59b;color:#0c141c">✅ Approve</button>
+        </div>
+      </td>
+    `;
+    const inp = tr.querySelector('input');
+    tr.querySelector('.btn-iter').onclick = () => {
+      const note = inp.value.trim();
+      if (!note) { layerFbStatus.textContent = `Enter feedback for ${l.name} Iter #${st.iter} first.`; return; }
+      const nextIter = st.iter + 1;
+      layerState.versions[l.id] = { iter: nextIter, status: 'Needs Revision' };
+      layerState.history.unshift({ layer: l.name, iter: st.iter, action: 'Iterate → #' + nextIter, note, at: new Date().toISOString() });
+      localStorage.setItem(LAYER_KEY, JSON.stringify(layerState));
+
+      const reviews = JSON.parse(localStorage.getItem('memory-palace-review-v1') || '[]');
+      reviews.push({ id: 'layer-' + Date.now(), page: location.pathname, source: location.href, title: `${l.name} (Iter #${st.iter})`, target: l.name, quote: l.check, note, status: 'open', createdAt: new Date().toISOString() });
+      localStorage.setItem('memory-palace-review-v1', JSON.stringify(reviews));
+
+      const prompt = `Layer: ${l.name} (Iter #${st.iter} → #${nextIter})\nContinuity check: ${l.check}\nRequested change: ${note}\nPage: ${location.href}`;
+      navigator.clipboard?.writeText(prompt).catch(() => {});
+      layerFbStatus.textContent = `Logged Iter #${st.iter} feedback → bumped to Iter #${nextIter} & copied prompt!`;
+      renderLayers();
+    };
+    tr.querySelector('.btn-approve').onclick = () => {
+      layerState.versions[l.id] = { iter: st.iter, status: 'Approved' };
+      layerState.history.unshift({ layer: l.name, iter: st.iter, action: '✅ Approved', note: inp.value.trim() || 'Works as expected', at: new Date().toISOString() });
+      localStorage.setItem(LAYER_KEY, JSON.stringify(layerState));
+      layerFbStatus.textContent = `✅ Approved ${l.name} at Iter #${st.iter}!`;
+      renderLayers();
+    };
+    layersTbody.append(tr);
+  });
+
+  if (layerState.history.length) {
+    layerHistoryEl.innerHTML = '<strong>Iteration Log:</strong><ul style="margin:6px 0 0;padding-left:18px">' +
+      layerState.history.slice(0, 8).map(h => `<li><strong>${h.layer}</strong> (Iter #${h.iter}) · ${h.action} — ${h.note}</li>`).join('') +
+      '</ul>';
+  }
+}
+renderLayers();
 </script>
 </body>
 </html>
