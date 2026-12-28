@@ -1,0 +1,2 @@
+# 🐺 Seven objects
+The editable HyperFrames composition expects local assets/01.mp4 through assets/07.mp4 in Compass, Lantern, Telescope, Hourglass, Teapot, Violin, Key order and assets/gsap.min.js (3.14.2). Each clip is 96 frames with its own sound. Source files remain local. Run HyperFrames 0.10.80 check, then render at 24 fps with high quality. Use the original 720p dimensions for the master and downscale to 854 × 480 for practice. Check 672 frames, AAC audio and the Lantern pickup at four seconds.

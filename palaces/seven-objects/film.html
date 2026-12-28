@@ -19,19 +19,19 @@ img{width:100%;display:block;margin-bottom:6px;border-radius:4px}time{display:bl
 p{color:#bdcdcf}footer{justify-content:flex-start} @media(max-width:850px){#shots{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 </style></head>
 <body><main>
-<header><div><small>Memory palace · Seven objects</small><h1>The Wolf &amp; the Girl</h1></div><a href="wolf-720.mp4" download>↓ Download 720p master</a></header>
-<video id="film" controls playsinline preload="metadata" poster="film-cover.jpg" src="wolf-480.mp4" aria-label="The Wolf and the Girl, 28-second memory practice film"></video>
-<div class="actions"><span>00:28 · 480p practice cut · 24 fps</span><a href="wolf-480.mp4" download>↓ Save 480p</a><a class="cta" href="recall-test.html">🧠 Test my recall →</a></div>
+<header><div><small>Memory palace · Seven objects</small><h1>The Wolf &amp; the Girl</h1></div><a href="wolf-720.mp4?v=7" download>↓ Download 720p master</a></header>
+<video id="film" controls playsinline preload="metadata" poster="film-cover.jpg" src="wolf-480.mp4?v=7" aria-label="The Wolf and the Girl, 28-second memory practice film"></video>
+<div class="actions"><span>00:28 · 480p practice cut · 24 fps</span><a href="wolf-480.mp4?v=7" download>↓ Save 480p</a><a class="cta" href="recall-test.html">🧠 Test my recall →</a></div>
 <p>Watch once, then name all seven objects in order before opening the chapters.</p>
 <details><summary>🎞️ Reveal the seven chapters and replay a scene</summary><div id="shots"></div>
-<p>Six Google Flow clips and two storyboard stills. The Lantern scene at 00:04–00:08 is silent until its video is available.</p></details>
+<p>Seven Google Flow clips with original sound, assembled in HyperFrames. Each chapter lasts four seconds.</p></details>
 <footer><a href="frame-review.html">🖼️ Frame review</a><a href="video-feedback.html">📝 Cut feedback</a><a href="../../index.html">🏠 All palaces</a></footer>
 </main><script>
 const player=document.querySelector('#film'), shots=document.querySelector('#shots');
 ['Compass','Lantern','Telescope','Hourglass','Teapot','Violin','Key'].forEach((word,i)=>{
   const button=document.createElement('button');
   const image=new Image(),time=document.createElement('time');
-  image.alt='';image.src='shot-'+(i+1)+'.jpg';
+  image.alt='';image.src='shot-'+(i+1)+'.jpg?v=7';
   time.textContent='00:'+String(i*4).padStart(2,'0');
   button.append(image,time,word);
   button.onclick=()=>{player.currentTime=4*i;player.play();player.scrollIntoView({block:'center'})};
