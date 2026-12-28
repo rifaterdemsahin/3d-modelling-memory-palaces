@@ -118,3 +118,7 @@ Use Google-Flow.txt as the shot list. Attach one start and end pair at a time. C
 ### 🎙️ Flow narration and sound effects
 
 Each complete prompt includes the camera action, the latest two spoken lines in order, and scene-specific effects mixed below the voice. Copy for Flow omits filenames. Copy with filenames and the edited download retain both names. The published Google-Flow.txt and ZIP contain the same defaults. Check all seven previews against the text, edit a spoken line and an effect, reload and verify the edited export. Test local and hosted downloads. These are text instructions only.
+
+### 🎥 First practice cut
+
+HyperFrames 0.10.80 assembled the supplied Google Flow footage at 24 fps. Seven 4-second chapters run in recall order. At 00:04–00:08 two existing Lantern storyboard stills each hold for 48 frames without audio because the Lantern video was missing. Replace these with a 96-frame clip when available. Telescope and Violin arrive in reverse storyboard order. Preserve their playback direction and recorded audio. The page defaults to 480p and offers the source-resolution 720p master. Check the film before revealing chapter names.
