@@ -188,6 +188,22 @@ Style: Stylized 3D animated short film (Pixar/Arcane tactile lighting), warm amb
       <p style="margin-bottom:0"><small>Note: If using Higgsfield MCP with a subscription, runs consume monthly plan credits instead of per-second USD API balance. Explicit approval is required before running any paid batch.</small></p>
     </div>
   </section>
+
+  <section>
+    <h2>9. ✅ Pre-Generation Sanity Check</h2>
+    <div class="box">
+      <p style="margin-top:0">Verify every gate below before spending credits or triggering a Higgsfield / Google Flow batch:</p>
+      <div id="sanity-list" style="display:grid;gap:8px;margin:10px 0">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s1"> <span><strong>3D Room Continuity:</strong> All 7 beats walk inside the 10m × 8m cottage without teleporting.</span></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s2"> <span><strong>9 Elements Staged:</strong> Wolf Girl + 7 objects + Home cottage references loaded.</span></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s3"> <span><strong>Defect Prompts Locked:</strong> No dog feet (Shot 3), no wolf arms in mouth (Shot 5), Violin find → play (Shot 6).</span></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s4"> <span><strong>9 Cards &amp; Narration Ready:</strong> Opening underlines <u>Remember</u>, emojis fade on 1–7, Closing animates all 7 in order.</span></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s5"> <span><strong>480p Draft First:</strong> Test Telescope + Violin (~$0.39–$0.53) or 480p draft (~$1.51–$2.13) before 1080p.</span></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s6"> <span><strong>Recall Goal Clear:</strong> Audience can picture each room anchor and write down all 7 words in order.</span></label>
+      </div>
+      <p id="sanity-status" style="margin:8px 0 0;font-weight:700;color:#ffc775">Sanity Check: 0 / 6 verified</p>
+    </div>
+  </section>
 </main>
 <script>
 const PALACE_ANCHORS = [
@@ -360,6 +376,29 @@ window.addEventListener('paste', async e => {
 });
 
 renderUploads();
+
+// Interactive Sanity Check persistence
+const SANITY_KEY = 'higgsfield_sanity_v1';
+const cbs = [...document.querySelectorAll('.sanity-cb')];
+const sanityStatus = document.getElementById('sanity-status');
+let sanityState = {};
+try { sanityState = JSON.parse(localStorage.getItem(SANITY_KEY) || '{}'); } catch {}
+function updateSanity() {
+  const done = cbs.filter(c => c.checked).length;
+  sanityStatus.textContent = done === cbs.length
+    ? `✅ Ready to Generate (${done}/${cbs.length} verified)`
+    : `Sanity Check: ${done} / ${cbs.length} verified`;
+  sanityStatus.style.color = done === cbs.length ? '#98f59b' : '#ffc775';
+}
+cbs.forEach(cb => {
+  cb.checked = Boolean(sanityState[cb.dataset.id]);
+  cb.addEventListener('change', () => {
+    sanityState[cb.dataset.id] = cb.checked;
+    try { localStorage.setItem(SANITY_KEY, JSON.stringify(sanityState)); } catch {}
+    updateSanity();
+  });
+});
+updateSanity();
 </script>
 </body>
 </html>
