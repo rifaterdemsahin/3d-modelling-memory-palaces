@@ -147,6 +147,47 @@ a{color:#9becdc}
       </tbody>
     </table>
   </section>
+
+  <section>
+    <h2>8. 🎬 Polished Inside-the-House 3D Movie Draft, Higgsfield MCP Steps &amp; Cost Estimate</h2>
+    <div class="box">
+      <h3>1) Why Upgrade from Draft to an Inside-the-House 3D Movie</h3>
+      <p>The current 480p cut is a functional draft. For a polished 3D movie that maximizes recall, every shot should use a <strong>continuous first-person Steadicam/dolly move inside the 10m × 8m cottage</strong> so the viewer physically feels the transition from room to room (Walnut Console → Limestone Hearth → North Window → Oak Dining Table → White Marble Kitchen Island → Mahogany Bookshelf → Oak Study Desk).</p>
+      <pre id="draft-3d-prompt">INSIDE-THE-HOUSE 3D MOVIE DRAFT (Higgsfield · 7 × 4s @ 24fps, 16:9):
+Style: Stylized 3D animated short film (Pixar/Arcane tactile lighting), warm amber interior practicals, cool north window daylight, continuous Steadicam first-person walkthrough inside one cohesive 10m × 8m cottage.
+01 Compass: Dolly through oak front door to walnut console; brass compass needle snaps toward fireplace.
+02 Lantern: Glide to limestone hearth; amber lantern ignites, casting warm beam onto north window tripod.
+03 Telescope (Regen): Smooth push-in to north window brass telescope; look through lens to reveal oak dining table hourglass (NO dog feet).
+04 Hourglass: Sweep across dining room onto solid oak table; final golden grains fall as kettle whistle pulls camera toward kitchen.
+05 Teapot (Clean): Cross threshold onto bright white Carrara marble island; copper teapot whistles with curling white steam toward bookshelf (NO wolf arms/limbs).
+06 Violin (Regen): Follow steam to mahogany bookshelf; girl discovers violin, lifts it, and bows a glowing golden note toward study desk.
+07 Key: Track golden sound ripple popping open study desk drawer; golden key rises and gleams on oak desk.</pre>
+      <button type="button" onclick="copyText('draft-3d-prompt', this)">📋 Copy 3D Inside-the-House Draft Pack</button>
+    </div>
+
+    <div class="box">
+      <h3>2) Steps to Run This via Higgsfield MCP</h3>
+      <ol>
+        <li><strong>Connect Higgsfield MCP:</strong> Configure the official Higgsfield MCP server in your MCP client (requires an active Higgsfield paid plan; MCP draws from monthly subscription credits, or use the Higgsfield API with a prepaid USD balance).</li>
+        <li><strong>Stage References:</strong> Pass the 9 element images from Section 5 (<code>Wolf Girl</code>, <code>01-compass</code> … <code>07-key</code>, <code>Home</code>) as character/object consistency references.</li>
+        <li><strong>Generate Draft Shots First:</strong> Run <strong>03 Telescope</strong> and <strong>06 Violin</strong> first at 480p/draft quality to verify the reversals, clean framing (no dog feet / no wolf arms), and 3D room continuity.</li>
+        <li><strong>Generate Full 7-Shot 3D Pass:</strong> Once the draft matches your expectation, generate all 7 continuous inside-the-house 4s shots, assemble with the 9 black-screen emoji cards + Kokoro narration, and verify recall before any 1080p upscale.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>3) Estimated Generation Cost (USD · Before Taxes)</h3>
+      <table>
+        <thead><tr><th>Tier / Scope</th><th>Video Seconds &amp; Model</th><th>Images &amp; Narration</th><th>Estimated Cost</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Targeted Draft Fix (2 shots)</strong></td><td>8s (Telescope + Violin @ Kling 4.5 $0.049–$0.066/s)</td><td>Reuses existing frames &amp; Kokoro audio ($0.00)</td><td><strong>~$0.39 – $0.53</strong></td></tr>
+          <tr><td><strong>Full 7-Shot 480p Draft</strong></td><td>28s (7 × 4s @ Kling 4.5 $0.049–$0.066/s)</td><td>14–21 frames (~$0.14–$0.28) + Kokoro (~$0.001)</td><td><strong>~$1.51 – $2.13</strong></td></tr>
+          <tr><td><strong>Polished 3D Inside-the-House (1080p)</strong></td><td>45s @ 1080p (Kling 4.5 / Seedance 2.6 Flash $0.12–$0.25/s)</td><td>2 image rounds ($0.28) + Kokoro ($0.001)</td><td><strong>~$5.68 – $11.53</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:0"><small>Note: If using Higgsfield MCP with a subscription, runs consume monthly plan credits instead of per-second USD API balance. Explicit approval is required before running any paid batch.</small></p>
+    </div>
+  </section>
 </main>
 <script>
 const PALACE_ANCHORS = [
