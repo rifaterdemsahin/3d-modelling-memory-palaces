@@ -4,7 +4,7 @@ const film = {
   "chapters": [
     {
       "number": 0,
-      "title": "Remember seven words",
+      "title": "🐺👧 Remember seven words",
       "place": "The Wolf & the Girl",
       "line": "Help the little girl escape the wolf. Remember seven words, in order.",
       "start": 0,
@@ -12,7 +12,7 @@ const film = {
     },
     {
       "number": 1,
-      "title": "Compass",
+      "title": "🧭 Compass",
       "place": "Entrance · Walnut console",
       "line": "Which way out? The compass on the hall table points the way.",
       "start": 137,
@@ -20,7 +20,7 @@ const film = {
     },
     {
       "number": 2,
-      "title": "Lantern",
+      "title": "🏮 Lantern",
       "place": "Fireplace · Stone hearth",
       "line": "The needle points into darkness. She needs the lantern by the fire.",
       "start": 344,
@@ -28,7 +28,7 @@ const film = {
     },
     {
       "number": 3,
-      "title": "Telescope",
+      "title": "🔭 Telescope",
       "place": "North window · Tripod",
       "line": "In its light, she spots a telescope. Can she see a way out?",
       "start": 567,
@@ -36,7 +36,7 @@ const film = {
     },
     {
       "number": 4,
-      "title": "Hourglass",
+      "title": "⏳ Hourglass",
       "place": "Dining room · Oak table",
       "line": "Through the lens, an hourglass. The last grains are falling.",
       "start": 779,
@@ -44,7 +44,7 @@ const film = {
     },
     {
       "number": 5,
-      "title": "Teapot",
+      "title": "🫖 Teapot",
       "place": "Kitchen · Marble island",
       "line": "She needs a breath. The teapot gives her a moment to think.",
       "start": 994,
@@ -52,7 +52,7 @@ const film = {
     },
     {
       "number": 6,
-      "title": "Violin",
+      "title": "🎻 Violin",
       "place": "Reading alcove · Bookshelf",
       "line": "Now she has an idea. Could the violin tickle the wolf?",
       "start": 1205,
@@ -60,7 +60,7 @@ const film = {
     },
     {
       "number": 7,
-      "title": "Key",
+      "title": "🔑 Key",
       "place": "Study · Writing desk",
       "line": "One note makes him twitch. The music is her key to freedom.",
       "start": 1414,
@@ -68,7 +68,7 @@ const film = {
     },
     {
       "number": 8,
-      "title": "Can you recall all seven?",
+      "title": "🧠 Can you recall all seven?",
       "place": "Your turn",
       "line": "She’s free! Can you name all seven words in order?",
       "start": 1628,
