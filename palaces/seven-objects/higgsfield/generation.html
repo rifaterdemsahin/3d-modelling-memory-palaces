@@ -35,6 +35,13 @@ pre{white-space:pre-wrap;background:#091017;border:1px solid #3c5468;padding:12p
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:8px;border-bottom:1px solid #2b3f52;text-align:left;vertical-align:top}
 a{color:#9becdc}
+.item-iter-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #2b3f52}
+.item-iter-bar input{flex:1;min-width:140px;background:#091017;color:#fdf0d8;border:1px solid #3c5468;border-radius:6px;padding:5px 8px;font:inherit;font-size:12.5px}
+.img-modal{position:fixed;inset:0;z-index:4500;background:rgba(8,12,18,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.img-modal.open{display:flex}
+.img-dialog{max-width:min(960px,96vw);max-height:92vh;background:#131f2b;border:1px solid #ffc775;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.img-dialog img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:8px;background:#000}
+img.zoomable{cursor:zoom-in}
 @media(max-width:600px){.frames{grid-template-columns:1fr}}
 </style>
 </head>
@@ -119,17 +126,7 @@ a{color:#9becdc}
 
   <section>
     <h2>5. 🧩 All Elements One by One (9 References)</h2>
-    <div class="elem-grid">
-      <div class="box"><a href="character-1.jpg" download><img src="character-1.jpg" alt="Wolf Girl"></a><strong>🐺👧 Wolf Girl</strong></div>
-      <div class="box"><a href="01-compass-start.jpg" download><img src="01-compass-start.jpg" alt="Compass"></a><strong>🧭 Compass</strong></div>
-      <div class="box"><a href="02-lantern-middle.jpg" download><img src="02-lantern-middle.jpg" alt="Lantern"></a><strong>🏮 Lantern</strong></div>
-      <div class="box"><a href="03-telescope-start.jpg" download><img src="03-telescope-start.jpg" alt="Telescope"></a><strong>🔭 Telescope</strong></div>
-      <div class="box"><a href="04-hourglass-middle.jpg" download><img src="04-hourglass-middle.jpg" alt="Hourglass"></a><strong>⏳ Hourglass</strong></div>
-      <div class="box"><a href="05-teapot-middle.jpg" download><img src="05-teapot-middle.jpg" alt="Teapot"></a><strong>🫖 Teapot</strong></div>
-      <div class="box"><a href="06-violin-middle.jpg" download><img src="06-violin-middle.jpg" alt="Violin"></a><strong>🎻 Violin</strong></div>
-      <div class="box"><a href="07-key-end.jpg" download><img src="07-key-end.jpg" alt="Key"></a><strong>🔑 Key</strong></div>
-      <div class="box"><a href="../shot-1.jpg" download><img src="../shot-1.jpg" alt="Home"></a><strong>🏡 Home</strong></div>
-    </div>
+    <div id="elements-grid" class="elem-grid"></div>
   </section>
 
   <section>
@@ -219,6 +216,18 @@ Style: Stylized 3D animated short film (Pixar/Arcane tactile lighting), warm amb
     </div>
   </section>
 </main>
+<div id="img-modal" class="img-modal" role="dialog" aria-modal="true" aria-label="Image Preview">
+  <div class="img-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <strong id="img-modal-cap" style="color:#ffc775">Image Preview</strong>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a id="img-modal-dl" href="#" download style="font-size:13px">⬇ Download</a>
+        <button type="button" id="img-modal-close">✕ Close</button>
+      </div>
+    </div>
+    <img id="img-modal-src" src="" alt="">
+  </div>
+</div>
 <script>
 const PALACE_ANCHORS = [
   { n: 1, word: 'Compass', emoji: '🧭', room: 'Entry Foyer', anchor: 'Walnut Console Table', coords: '[-3400, 905, 2700]' },
@@ -231,10 +240,50 @@ const PALACE_ANCHORS = [
 ];
 
 const anchorsEl = document.getElementById('palace-anchors');
+const ITEM_KEY = 'higgsfield_item_iterations_v1';
+let itemState = {};
+try { itemState = JSON.parse(localStorage.getItem(ITEM_KEY) || '{}'); } catch {}
+
+function attachItemControls(container, itemId, itemLabel) {
+  const bar = document.createElement('div');
+  bar.className = 'item-iter-bar';
+  function draw() {
+    const st = itemState[itemId] || { iter: 1, status: 'Pending' };
+    const col = st.status === 'Approved' ? '#98f59b' : (st.status === 'Needs Revision' ? '#ff9e90' : '#ffc775');
+    bar.innerHTML = `
+      <span class="badge" style="border-color:${col};color:${col}">Iter #${st.iter} · ${st.status}</span>
+      <input type="text" placeholder="Feedback for ${itemLabel}...">
+      <button type="button" class="btn-i-iter" style="padding:5px 8px;font-size:12px">🔄 Iterate</button>
+      <button type="button" class="btn-i-app" style="padding:5px 8px;font-size:12px;background:#98f59b;color:#0c141c">✅ Approve</button>
+    `;
+    const inp = bar.querySelector('input');
+    bar.querySelector('.btn-i-iter').onclick = () => {
+      const note = inp.value.trim();
+      if (!note) { inp.placeholder = 'Write feedback first...'; return; }
+      const next = st.iter + 1;
+      itemState[itemId] = { iter: next, status: 'Needs Revision' };
+      localStorage.setItem(ITEM_KEY, JSON.stringify(itemState));
+      const reviews = JSON.parse(localStorage.getItem('memory-palace-review-v1') || '[]');
+      reviews.push({ id: 'item-' + Date.now(), page: location.pathname, source: location.href, title: `${itemLabel} (Iter #${st.iter})`, target: itemLabel, quote: '', note, status: 'open', createdAt: new Date().toISOString() });
+      localStorage.setItem('memory-palace-review-v1', JSON.stringify(reviews));
+      navigator.clipboard?.writeText(`Item: ${itemLabel} (Iter #${st.iter} → #${next})\nRequested change: ${note}\nPage: ${location.href}`).catch(() => {});
+      draw();
+    };
+    bar.querySelector('.btn-i-app').onclick = () => {
+      itemState[itemId] = { iter: st.iter, status: 'Approved' };
+      localStorage.setItem(ITEM_KEY, JSON.stringify(itemState));
+      draw();
+    };
+  }
+  draw();
+  container.append(bar);
+}
+
 PALACE_ANCHORS.forEach(a => {
   const d = document.createElement('div');
   d.className = 'box';
   d.innerHTML = `<strong>${a.emoji} ${a.n}. ${a.word}</strong><br><small>${a.room} · ${a.anchor}</small><br><code>${a.coords}</code><br><a href="../palace.html?stage=${a.n}">Open in 3D Palace →</a>`;
+  attachItemControls(d, `anchor-${a.n}`, `Anchor ${a.n}: ${a.word}`);
   anchorsEl.append(d);
 });
 
@@ -269,6 +318,7 @@ CARDS.forEach(c => {
       <p style="margin:0;color:#d8e6f3">${c.narration}</p>
     </div>
   `;
+  attachItemControls(wrap, `card-${c.n}`, `Card ${c.n}`);
   cardsEl.append(wrap);
 });
 
@@ -298,6 +348,26 @@ function copyText(id, btn) {
   });
 }
 
+const ELEMENTS = [
+  { id: 'el-wolf', src: 'character-1.jpg', label: '🐺👧 Wolf Girl' },
+  { id: 'el-compass', src: '01-compass-start.jpg', label: '🧭 Compass' },
+  { id: 'el-lantern', src: '02-lantern-middle.jpg', label: '🏮 Lantern' },
+  { id: 'el-telescope', src: '03-telescope-start.jpg', label: '🔭 Telescope' },
+  { id: 'el-hourglass', src: '04-hourglass-middle.jpg', label: '⏳ Hourglass' },
+  { id: 'el-teapot', src: '05-teapot-middle.jpg', label: '🫖 Teapot' },
+  { id: 'el-violin', src: '06-violin-middle.jpg', label: '🎻 Violin' },
+  { id: 'el-key', src: '07-key-end.jpg', label: '🔑 Key' },
+  { id: 'el-home', src: '../shot-1.jpg', label: '🏡 Home' }
+];
+const elemGrid = document.getElementById('elements-grid');
+ELEMENTS.forEach(e => {
+  const d = document.createElement('div');
+  d.className = 'box';
+  d.innerHTML = `<img class="zoomable" src="${e.src}" alt="${e.label}"><strong>${e.label}</strong>`;
+  attachItemControls(d, e.id, e.label);
+  elemGrid.append(d);
+});
+
 const list = document.getElementById('shots-list');
 SHOTS.forEach(s => {
   const box = document.createElement('div');
@@ -306,15 +376,34 @@ SHOTS.forEach(s => {
   box.innerHTML = `
     <h3>${s.emoji} ${s.n} · ${s.title} ${s.regen ? '<span class="badge regen">Google Flow Regen Needed</span>' : ''}</h3>
     <div class="frames">
-      <a href="${s.n}-${s.slug}-start.jpg" download><img loading="lazy" src="${s.n}-${s.slug}-start.jpg" alt="Start"><span>↓ Start</span></a>
-      <a href="${s.n}-${s.slug}-middle.jpg" download><img loading="lazy" src="${s.n}-${s.slug}-middle.jpg" alt="Middle"><span>↓ Middle</span></a>
-      <a href="${s.n}-${s.slug}-end.jpg" download><img loading="lazy" src="${s.n}-${s.slug}-end.jpg" alt="End"><span>↓ End</span></a>
+      <div><img class="zoomable" loading="lazy" src="${s.n}-${s.slug}-start.jpg" alt="${s.title} Start"><span>Start</span></div>
+      <div><img class="zoomable" loading="lazy" src="${s.n}-${s.slug}-middle.jpg" alt="${s.title} Middle"><span>Middle</span></div>
+      <div><img class="zoomable" loading="lazy" src="${s.n}-${s.slug}-end.jpg" alt="${s.title} End"><span>End</span></div>
     </div>
     <pre id="${pid}">${s.n}-${s.slug}-start.jpg → ${s.n}-${s.slug}-end.jpg\n${s.prompt}\nGirl — “${s.girl}”</pre>
     <button type="button" onclick="copyText('${pid}', this)">📋 Copy Shot ${s.n} Prompt</button>
   `;
+  attachItemControls(box, `shot-${s.n}`, `Shot ${s.n}: ${s.title}`);
   list.append(box);
 });
+
+// Modal popup for all images
+const imgModal = document.getElementById('img-modal');
+const imgModalSrc = document.getElementById('img-modal-src');
+const imgModalCap = document.getElementById('img-modal-cap');
+const imgModalDl = document.getElementById('img-modal-dl');
+document.addEventListener('click', e => {
+  const img = e.target.closest('img');
+  if (!img || imgModal.contains(img)) return;
+  if (e.target.closest('a')) e.preventDefault();
+  imgModalSrc.src = img.src;
+  imgModalCap.textContent = img.alt || 'Image Preview';
+  imgModalDl.href = img.src;
+  imgModal.classList.add('open');
+});
+document.getElementById('img-modal-close').onclick = () => imgModal.classList.remove('open');
+imgModal.addEventListener('click', e => { if (e.target === imgModal) imgModal.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') imgModal.classList.remove('open'); });
 
 // Azure Storage Uploader for Higgsfield pictures
 const UP_KEY = 'higgsfield_azure_uploads_v1';
