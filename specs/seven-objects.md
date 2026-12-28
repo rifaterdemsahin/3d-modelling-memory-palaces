@@ -122,3 +122,7 @@ Each complete prompt includes the camera action, the latest two spoken lines in 
 ### 🎥 Seven-clip practice cut
 
 HyperFrames 0.10.80 assembled the supplied Google Flow footage at 24 fps. Seven 4-second chapters run in recall order. The first assembly used two temporary Lantern stills. The complete release uses Girl_lifting_lantern_in_room_6097fcdc.mp4 at 00:04–00:08 with original audio. Telescope and Violin arrive in reverse storyboard order. Preserve their playback direction and recorded audio. The page defaults to 480p and offers the source-resolution 720p master. Check the film before revealing chapter names.
+
+### 🎙️ Guided recall edition
+
+Use the existing footage and the nine approved lines in edits/seven-objects/guided. George (HyperFrames Kokoro bm_george, en-GB, speed 0.96) reads the opening, one explanation per location and the closing question. The original Flow speech ends mid-phrase in Lantern, Hourglass, Teapot, Violin and Key. Fade these audio tails before the fragments and keep all 96 picture frames per shot. The two voices take turns. The player and MP4 use the same chapter starts. Preserve original-film.html for practice without hints. Future media changes require approval.

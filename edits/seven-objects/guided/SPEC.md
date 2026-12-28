@@ -1,0 +1,1 @@
+Guide the listener through seven locations. Nine monochrome cards with spoken rationale. 854 × 480 at 24 fps. Preserve all seven four-second clips. Separate the voices with clean cuts, fade incomplete speech and add no score.

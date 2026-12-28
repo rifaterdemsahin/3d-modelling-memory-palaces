@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wolf &amp; the Girl · Seven Objects</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/navigation.js"></script>
+<script defer src="../../assets/review.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#153036,transparent 60%),#091215;color:#fff2db;font:16px/1.5 system-ui}
+main{width:min(1100px,93%);margin:28px auto 110px}a{color:#ffd18c;text-underline-offset:4px}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{margin:16px 0 22px}h1{font:normal clamp(2.3rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.045em;margin:8px 0}
+small{color:#e8ba76;font-weight:650;letter-spacing:.14em;text-transform:uppercase}video{display:block;width:100%;max-height:67vh;aspect-ratio:16/9;background:#000;border-radius:12px}
+.actions{margin:18px 0}.cta{background:#ffca79;color:#1e1711;font-weight:700;padding:10px 17px;text-decoration:none;border-radius:9px}
+details{border-block:1px solid #355056;margin:20px 0;padding:15px 0}summary{cursor:pointer;font-weight:600}#shots{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+#shots button{background:#152a30;border:1px solid #34515a;color:inherit;padding:6px;cursor:pointer;text-align:left;border-radius:8px;font:inherit;font-size:.89rem}#shots button:hover,#shots button[aria-current]{border-color:#ffca79}
+img{width:100%;display:block;margin-bottom:6px;border-radius:4px}time{display:block;color:#ffca79;font-size:.8rem;font-variant-numeric:tabular-nums}
+p{color:#bdcdcf}footer{justify-content:flex-start} @media(max-width:850px){#shots{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+</style></head>
+<body><main>
+<header><div><small>Memory palace · Seven objects</small><h1>The Wolf &amp; the Girl</h1></div><a href="wolf-720.mp4?v=7" download>↓ Download 720p master</a></header>
+<video id="film" controls playsinline preload="metadata" poster="film-cover.jpg" src="wolf-480.mp4?v=7" aria-label="The Wolf and the Girl, 28-second memory practice film"></video>
+<div class="actions"><span>00:28 · 480p practice cut · 24 fps</span><a href="wolf-480.mp4?v=7" download>↓ Save 480p</a><a class="cta" href="recall-test.html">🧠 Test my recall →</a></div>
+<p>Watch once, then name all seven objects in order before opening the chapters.</p>
+<details><summary>🎞️ Reveal the seven chapters and replay a scene</summary><div id="shots"></div>
+<p>Seven Google Flow clips with original sound, assembled in HyperFrames. Each chapter lasts four seconds.</p></details>
+<footer><a href="film.html">🎙️ Guided edition</a><a href="frame-review.html">🖼️ Frame review</a><a href="video-feedback.html">📝 Cut feedback</a><a href="../../index.html">🏠 All palaces</a></footer>
+</main><script>
+const player=document.querySelector('#film'), shots=document.querySelector('#shots');
+['Compass','Lantern','Telescope','Hourglass','Teapot','Violin','Key'].forEach((word,i)=>{
+  const button=document.createElement('button');
+  const image=new Image(),time=document.createElement('time');
+  image.alt='';image.src='shot-'+(i+1)+'.jpg?v=7';
+  time.textContent='00:'+String(i*4).padStart(2,'0');
+  button.append(image,time,word);
+  button.onclick=()=>{player.currentTime=4*i;player.play();player.scrollIntoView({block:'center'})};
+  shots.append(button);
+});
+player.ontimeupdate=()=>Array.from(shots.children).forEach((b,i)=>{
+  if(i===Math.min(6,Math.floor(player.currentTime/4))) b.setAttribute('aria-current','true');
+  else b.removeAttribute('aria-current');
+});
+</script></body></html>

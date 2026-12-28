@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Wolf &amp; the Girl · Seven Objects</title>
+<title>Guided film · The Wolf &amp; the Girl · Seven Objects</title>
 <link rel="stylesheet" href="../../assets/review.css">
 <script defer src="../../assets/navigation.js"></script>
 <script defer src="../../assets/review.js"></script>
@@ -17,28 +17,114 @@ details{border-block:1px solid #355056;margin:20px 0;padding:15px 0}summary{curs
 #shots button{background:#152a30;border:1px solid #34515a;color:inherit;padding:6px;cursor:pointer;text-align:left;border-radius:8px;font:inherit;font-size:.89rem}#shots button:hover,#shots button[aria-current]{border-color:#ffca79}
 img{width:100%;display:block;margin-bottom:6px;border-radius:4px}time{display:block;color:#ffca79;font-size:.8rem;font-variant-numeric:tabular-nums}
 p{color:#bdcdcf}footer{justify-content:flex-start} @media(max-width:850px){#shots{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
-</style></head>
+.mini{display:flex;gap:10px;justify-content:space-between}.mini button{padding:9px 14px;color:#ffda98;background:transparent;border:1px solid #45636a;border-radius:8px;font:inherit;cursor:pointer}.mini button:hover{background:#153036}#shots button{align-self:stretch}#shots span{display:block;font-size:.82rem;color:#d1d8d8;margin:4px 0}#shots button[aria-current]{background:#374039}</style></head>
 <body><main>
-<header><div><small>Memory palace · Seven objects</small><h1>The Wolf &amp; the Girl</h1></div><a href="wolf-720.mp4?v=7" download>↓ Download 720p master</a></header>
-<video id="film" controls playsinline preload="metadata" poster="film-cover.jpg" src="wolf-480.mp4?v=7" aria-label="The Wolf and the Girl, 28-second memory practice film"></video>
-<div class="actions"><span>00:28 · 480p practice cut · 24 fps</span><a href="wolf-480.mp4?v=7" download>↓ Save 480p</a><a class="cta" href="recall-test.html">🧠 Test my recall →</a></div>
-<p>Watch once, then name all seven objects in order before opening the chapters.</p>
+<header><div><small>🎙️ Guided edition · Seven objects</small><h1>The Wolf &amp; the Girl</h1></div><a href="original-film.html">▶ Original film · 28 sec</a></header>
+<video id="film" controls playsinline preload="metadata" poster="film-cover.jpg" src="wolf-guided-480.mp4" aria-label="The Wolf and the Girl, guided memory practice film"></video>
+<div class="actions"><span>01:13 · Guided 480p · 24 fps</span><a href="wolf-guided-480.mp4" download>↓ Save narrated MP4</a><a class="cta" href="recall-test.html">🧠 Test my recall →</a></div>
+<p>Help the little girl escape the wolf. Remember the seven words in order, then try the recall test without opening the chapters.</p>
+<div class="mini"><button id="intro">↺ Opening</button><button id="finish">Recall question →</button></div>
 <details><summary>🎞️ Reveal the seven chapters and replay a scene</summary><div id="shots"></div>
-<p>Seven Google Flow clips with original sound, assembled in HyperFrames. Each chapter lasts four seconds.</p></details>
+<p>Select a chapter to hear the clue and watch the scene. Try the original film when you’re ready to practice without the narrator.</p></details>
 <footer><a href="frame-review.html">🖼️ Frame review</a><a href="video-feedback.html">📝 Cut feedback</a><a href="../../index.html">🏠 All palaces</a></footer>
 </main><script>
 const player=document.querySelector('#film'), shots=document.querySelector('#shots');
-['Compass','Lantern','Telescope','Hourglass','Teapot','Violin','Key'].forEach((word,i)=>{
+const chapters = [
+  {
+    "number": 0,
+    "title": "Remember seven words",
+    "place": "The Wolf & the Girl",
+    "line": "Help the little girl escape the wolf. Remember seven words, in order.",
+    "start": 0,
+    "scene": null
+  },
+  {
+    "number": 1,
+    "title": "Compass",
+    "place": "Entrance · Walnut console",
+    "line": "Which way out? The compass on the hall table points the way.",
+    "start": 137,
+    "scene": 248
+  },
+  {
+    "number": 2,
+    "title": "Lantern",
+    "place": "Fireplace · Stone hearth",
+    "line": "The needle points into darkness. She needs the lantern by the fire.",
+    "start": 344,
+    "scene": 471
+  },
+  {
+    "number": 3,
+    "title": "Telescope",
+    "place": "North window · Tripod",
+    "line": "In its light, she spots a telescope. Can she see a way out?",
+    "start": 567,
+    "scene": 683
+  },
+  {
+    "number": 4,
+    "title": "Hourglass",
+    "place": "Dining room · Oak table",
+    "line": "Through the lens, an hourglass. The last grains are falling.",
+    "start": 779,
+    "scene": 898
+  },
+  {
+    "number": 5,
+    "title": "Teapot",
+    "place": "Kitchen · Marble island",
+    "line": "She needs a breath. The teapot gives her a moment to think.",
+    "start": 994,
+    "scene": 1109
+  },
+  {
+    "number": 6,
+    "title": "Violin",
+    "place": "Reading alcove · Bookshelf",
+    "line": "Now she has an idea. Could the violin tickle the wolf?",
+    "start": 1205,
+    "scene": 1318
+  },
+  {
+    "number": 7,
+    "title": "Key",
+    "place": "Study · Writing desk",
+    "line": "One note makes him twitch. The music is her key to freedom.",
+    "start": 1414,
+    "scene": 1532
+  },
+  {
+    "number": 8,
+    "title": "Can you recall all seven?",
+    "place": "Your turn",
+    "line": "She’s free! Can you name all seven words in order?",
+    "start": 1628,
+    "scene": null
+  }
+];
+function replay(entry) {
+  player.currentTime=entry.start/24;
+  player.play();
+  player.scrollIntoView({block:'center'});
+}
+document.getElementById('intro').onclick=()=>replay(chapters[0]);
+document.getElementById('finish').onclick=()=>replay(chapters[8]);
+chapters.slice(1,8).forEach((entry,i)=>{
   const button=document.createElement('button');
-  const image=new Image(),time=document.createElement('time');
+  const image=new Image(),time=document.createElement('time'),place=document.createElement('span');
   image.alt='';image.src='shot-'+(i+1)+'.jpg?v=7';
-  time.textContent='00:'+String(i*4).padStart(2,'0');
-  button.append(image,time,word);
-  button.onclick=()=>{player.currentTime=4*i;player.play();player.scrollIntoView({block:'center'})};
+  const seconds=Math.floor(entry.start/24);
+  time.textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  place.textContent=entry.place;
+  button.title=entry.line;
+  button.append(image,time,entry.number+'. '+entry.title,place);
+  button.onclick=()=>replay(entry);
   shots.append(button);
 });
 player.ontimeupdate=()=>Array.from(shots.children).forEach((b,i)=>{
-  if(i===Math.min(6,Math.floor(player.currentTime/4))) b.setAttribute('aria-current','true');
+  const frame=Math.round(player.currentTime*24);
+  if(frame>=chapters[i+1].start && frame<chapters[i+2].start) b.setAttribute('aria-current','true');
   else b.removeAttribute('aria-current');
 });
 </script></body></html>
