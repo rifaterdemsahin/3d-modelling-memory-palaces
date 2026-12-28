@@ -61,6 +61,18 @@ a{color:#9becdc}
   </header>
 
   <section>
+    <h2>🧬 Continuity Is Key: Inspect All 5 Layers Before Generating</h2>
+    <div class="box" style="border-color:#ffc775">
+      <p style="margin-top:0"><strong>Continuity is the key to making a Memory Palace work.</strong> If the character's outfit, room lighting, or exit direction breaks between Beat N and Beat N+1, the brain loses the spatial bridge and forgets the next word. Inspect every layer below and leave feedback <em>before</em> starting any Higgsfield / Google Flow generation.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>What to Verify for Continuity</th><th>Jump</th><th>Pre-Generation Feedback</th></tr></thead>
+        <tbody id="layers-tbody"></tbody>
+      </table>
+      <p id="layer-fb-status" style="margin:8px 0 0;color:#98f59b;font-size:13px"></p>
+    </div>
+  </section>
+
+  <section>
     <h2>1. 🏡 3D Memory Palace System &amp; Spatial Anchors</h2>
     <p>Each video shot is permanently anchored to a physical room and millimeter 3D coordinate in <a href="../palace.json">palace.json</a> so learners can remember by walking the house rather than relying on story alone.</p>
     <div id="palace-anchors" class="palace-grid"></div>
@@ -200,8 +212,9 @@ Style: Stylized 3D animated short film (Pixar/Arcane tactile lighting), warm amb
         <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s4"> <span><strong>9 Cards &amp; Narration Ready:</strong> Opening underlines <u>Remember</u>, emojis fade on 1–7, Closing animates all 7 in order.</span></label>
         <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s5"> <span><strong>480p Draft First:</strong> Test Telescope + Violin (~$0.39–$0.53) or 480p draft (~$1.51–$2.13) before 1080p.</span></label>
         <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s6"> <span><strong>Recall Goal Clear:</strong> Audience can picture each room anchor and write down all 7 words in order.</span></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="sanity-cb" data-id="s7"> <span><strong>Continuity &amp; All 5 Layers Approved:</strong> Spatial, character, frames, cards, and audio layers reviewed before generating.</span></label>
       </div>
-      <p id="sanity-status" style="margin:8px 0 0;font-weight:700;color:#ffc775">Sanity Check: 0 / 6 verified</p>
+      <p id="sanity-status" style="margin:8px 0 0;font-weight:700;color:#ffc775">Sanity Check: 0 / 7 verified</p>
     </div>
   </section>
 </main>
@@ -399,6 +412,54 @@ cbs.forEach(cb => {
   });
 });
 updateSanity();
+
+// 5-Layer Continuity Inspector & Pre-Generation Feedback
+const LAYERS = [
+  { id: 'L1-spatial', name: 'Layer 1 · 🏡 3D Spatial Route', check: 'Continuous room-to-room path & [x,y,z] anchors match.', href: '#palace-anchors' },
+  { id: 'L2-character', name: 'Layer 2 · 🐺👧 Character & 9 Elements', check: 'Same girl (braids/vermilion cloak/satchel) & single wolf jaw.', href: '#master-prompt' },
+  { id: 'L3-frames', name: 'Layer 3 · 🖼️ Start / Middle / End Frames', check: 'End of shot N leads into Start of shot N+1; no dog feet / wolf arms.', href: '#shots-list' },
+  { id: 'L4-cards', name: 'Layer 4 · ⬛ Black Cards & Emojis', check: 'Underlined Remember, fade emojis on 1–7, animated 7-emoji Closing.', href: '#cards-list' },
+  { id: 'L5-audio', name: 'Layer 5 · 🎙️ Narration & Girl Voice', check: 'Kokoro bm_george @ 0.96 + Girl cues + SFX below voice.', href: '#cards-list' }
+];
+const layersTbody = document.getElementById('layers-tbody');
+const layerFbStatus = document.getElementById('layer-fb-status');
+LAYERS.forEach(l => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><strong>${l.name}</strong></td>
+    <td>${l.check}</td>
+    <td><a href="${l.href}">Inspect ↓</a></td>
+    <td>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input type="text" placeholder="Feedback on ${l.name}..." style="flex:1;min-width:160px;background:#091017;color:#fdf0d8;border:1px solid #3c5468;border-radius:6px;padding:5px 8px;font:inherit;font-size:12.5px">
+        <button type="button" style="padding:5px 9px;font-size:12px">Save &amp; Copy</button>
+      </div>
+    </td>
+  `;
+  const inp = tr.querySelector('input');
+  tr.querySelector('button').onclick = () => {
+    const note = inp.value.trim();
+    if (!note) { layerFbStatus.textContent = `Enter feedback for ${l.name} first.`; return; }
+    const reviews = JSON.parse(localStorage.getItem('memory-palace-review-v1') || '[]');
+    reviews.push({
+      id: 'layer-' + Date.now(),
+      page: location.pathname,
+      source: location.href,
+      title: l.name,
+      target: l.name,
+      quote: l.check,
+      note,
+      status: 'open',
+      createdAt: new Date().toISOString()
+    });
+    localStorage.setItem('memory-palace-review-v1', JSON.stringify(reviews));
+    const prompt = `Layer: ${l.name}\nContinuity check: ${l.check}\nRequested change: ${note}\nPage: ${location.href}`;
+    navigator.clipboard?.writeText(prompt).catch(() => {});
+    inp.value = '';
+    layerFbStatus.textContent = `Saved & copied feedback for ${l.name}!`;
+  };
+  layersTbody.append(tr);
+});
 </script>
 </body>
 </html>
