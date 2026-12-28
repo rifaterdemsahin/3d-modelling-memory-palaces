@@ -3,27 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>⚡ Higgsfield Generation Kit · The Wolf &amp; the Girl</title>
+<title>⚡ Higgsfield &amp; 3D Memory Palace Generation Kit · The Wolf &amp; the Girl</title>
 <link rel="stylesheet" href="../../../assets/review.css">
 <script defer src="../../../assets/review.js"></script>
 <style>
 *{box-sizing:border-box}
 body{color:#fdf0d8;background:#0c141c;font:16px/1.6 system-ui;margin:0;padding:24px 18px 80px}
-main,nav{width:min(1120px,96%);margin:0 auto}
+main,nav{width:min(1140px,96%);margin:0 auto}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 nav a{color:#9becdc;border:1px solid #3c5468;padding:5px 10px;border-radius:6px;text-decoration:none;font-size:14px}
 nav a[aria-current="page"]{background:#ffc775;color:#0c141c;font-weight:700;border-color:#ffc775}
-h1,h2,h3{font:normal 1.9rem Georgia,serif;color:#ffc775;margin:.3em 0}
+h1,h2,h3{font:normal 1.85rem Georgia,serif;color:#ffc775;margin:.3em 0}
 h1{font-size:clamp(2.2rem,5vw,3.4rem)}
-section{border-top:1px solid #3c5468;margin:24px 0;padding:20px 0}
+section{border-top:1px solid #3c5468;margin:26px 0;padding:20px 0}
 .box{background:#131f2b;border:1px solid #3c5468;border-radius:10px;padding:16px;margin:12px 0}
 .frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .frames img{width:100%;display:block;border-radius:8px}
-.elem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.elem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
 .elem-grid .box{padding:10px;margin:0}
 .elem-grid img{width:100%;border-radius:6px;display:block;margin-bottom:6px}
+.palace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.screen-card{background:#000;color:#fff;border:1px solid #4d677e;border-radius:10px;padding:18px;text-align:center;margin:10px 0}
+.screen-card .kicker{font:600 12px/1.4 system-ui;letter-spacing:2px;text-transform:uppercase;color:#9becdc}
+.screen-card .big-emoji{font-size:2.4rem;display:inline-block;animation:emojiPulse 2.4s ease-in-out infinite}
+@keyframes emojiPulse{0%,100%{opacity:.25;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+.seq-anim span{display:inline-block;margin:0 4px;animation:emojiPulse 2.8s ease-in-out infinite}
+.badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid #3c5468;margin-right:6px}
+.badge.regen{border-color:#ff8a7a;color:#ff9e90}
 button{background:#ffc775;color:#0c141c;border:0;border-radius:7px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 pre{white-space:pre-wrap;background:#091017;border:1px solid #3c5468;padding:12px;border-radius:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px;border-bottom:1px solid #2b3f52;text-align:left;vertical-align:top}
 a{color:#9becdc}
 @media(max-width:600px){.frames{grid-template-columns:1fr}}
 </style>
@@ -31,35 +41,42 @@ a{color:#9becdc}
 <body>
 <nav aria-label="Higgsfield">
   <a href="../../../index.html">🏘️ Dashboard</a>
+  <a href="../palace.html">🏡 3D Palace</a>
   <a href="../guided-review.html">🎬 Guided Review (v2)</a>
   <a href="character-sheet.html">🐺👧 Character Sheet</a>
   <a href="generation.html" aria-current="page">⚡ Higgsfield Generation Kit</a>
 </nav>
 <main>
   <header>
-    <small style="color:#9becdc;letter-spacing:.08em;text-transform:uppercase">Complete Production Pack · Prompts + Frames + Characters + Audio</small>
-    <h1>⚡ Higgsfield Generation Kit</h1>
-    <p>Everything needed to generate and assemble <strong>The Wolf &amp; the Girl</strong> in Higgsfield on one page: master continuity style prompt, all 9 element references, all 21 start/middle/end frames, 4s @ 24fps shot prompts, and narration.</p>
+    <small style="color:#9becdc;letter-spacing:.08em;text-transform:uppercase">Complete Video &amp; 3D Memory Palace Production Pack</small>
+    <h1>⚡ Higgsfield &amp; 3D Generation Kit</h1>
+    <p>Everything needed to recreate the guided 480p video and 3D Memory Palace in one place: <strong>3D spatial anchors</strong>, <strong>9 black-screen cards &amp; male narration</strong>, <strong>Azure picture uploader</strong>, <strong>9 element references</strong>, <strong>21 frames</strong>, and <strong>all 15 timestamped feedback revisions</strong>.</p>
     <p style="display:flex;gap:12px;flex-wrap:wrap">
-      <a href="Higgsfield.txt" download>⬇ Download Higgsfield.txt</a>
-      <a href="Flow-replacements.txt" download>⬇ Download Flow-replacements.txt</a>
-      <a href="narration.txt" download>⬇ Download narration.txt</a>
-      <a href="../higgsfield-kit.zip" download>⬇ Download Full ZIP Kit</a>
+      <a href="Higgsfield.txt" download>⬇ Higgsfield.txt</a>
+      <a href="Flow-replacements.txt" download>⬇ Flow-replacements.txt</a>
+      <a href="narration.txt" download>⬇ narration.txt</a>
+      <a href="../higgsfield-kit.zip" download>⬇ Full ZIP Kit</a>
+      <a href="../../../edits/seven-objects/guided/compose.py" download>⬇ HyperFrames compose.py</a>
     </p>
   </header>
 
   <section>
-    <h2>1. 🎨 Master Continuity &amp; Style Prompt</h2>
-    <div class="box">
-      <pre id="master-prompt">One 16:9 full-bleed comic shot per pair. Match the two numbered frame references exactly in order. Use fine engraved black lines, warm amber highlights, dark teal shadows, halftone shading and restrained parallax. Keep the girl's face, freckles, brown skin, two long black braids, vermilion hood and cape, cream blouse, brown trousers, cross-body leather satchel and ochre boots consistent. The same giant charcoal wolf has amber eyes, a dark nose, one head and one continuous jaw. His teeth frame the cottage like an arch. Keep wolf paws and limbs outside the mouth. Preserve the girl's natural hands and arms. Keep one glowing focus at a time. No second face, extra fingers, added props, lettering, captions, emblems or cuts. Keep this a playful, bloodless escape. Use a four-second shot at 24 fps for each pair.</pre>
-      <button type="button" onclick="copyText('master-prompt', this)">📋 Copy Master Prompt</button>
-    </div>
+    <h2>1. 🏡 3D Memory Palace System &amp; Spatial Anchors</h2>
+    <p>Each video shot is permanently anchored to a physical room and millimeter 3D coordinate in <a href="../palace.json">palace.json</a> so learners can remember by walking the house rather than relying on story alone.</p>
+    <div id="palace-anchors" class="palace-grid"></div>
   </section>
 
   <section>
-    <h2>2. ☁️ Upload Generated Pictures to Azure Storage</h2>
+    <h2>2. 🎙️ Male Narrator &amp; ⬛ Black Screen Title Cards (9 Cards + Audio)</h2>
+    <p>Complete assets for the man's reading (<code>hexgrad/Kokoro-82M</code> / <code>bm_george @ 0.96</code>) and the 9 black-screen cards with animated fade-in/out emojis and all timestamped feedback applied.</p>
+    <p><button type="button" onclick="copyAllCards(this)">📋 Copy All 9 Cards &amp; Revised Narration</button> · <a href="https://dpprojects.blob.core.windows.net/memory-palace-audio/full-story.mp3" target="_blank">🔊 Listen Full Story (Azure MP3)</a></p>
+    <div id="cards-list"></div>
+  </section>
+
+  <section>
+    <h2>3. ☁️ Upload Generated Pictures to Azure Storage</h2>
     <div class="box">
-      <p style="margin-top:0">Upload or paste (<code>⌘V</code>) generated Higgsfield pictures directly to Azure Blob Storage (<code>dpprojects / memory-palace-screenshots</code>, credentialed via <code>dp-kv-deliverypilot</code> Key Vault).</p>
+      <p style="margin-top:0">Upload or paste (<code>⌘V</code>) generated Higgsfield / Google Flow pictures directly to Azure Blob Storage (<code>dpprojects / memory-palace-screenshots</code>, credentialed via <code>dp-kv-deliverypilot</code> Key Vault).</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0">
         <select id="up-element" style="background:#091017;color:#fdf0d8;border:1px solid #3c5468;border-radius:7px;padding:7px 10px;font:inherit">
           <option value="wolf-girl">🐺👧 Wolf Girl</option>
@@ -80,7 +97,15 @@ a{color:#9becdc}
   </section>
 
   <section>
-    <h2>3. 🧩 All Elements One by One (9 References)</h2>
+    <h2>4. 🎨 Master Continuity &amp; Style Prompt</h2>
+    <div class="box">
+      <pre id="master-prompt">One 16:9 full-bleed comic shot per pair. Match the two numbered frame references exactly in order. Use fine engraved black lines, warm amber highlights, dark teal shadows, halftone shading and restrained parallax. Keep the girl's face, freckles, brown skin, two long black braids, vermilion hood and cape, cream blouse, brown trousers, cross-body leather satchel and ochre boots consistent. The same giant charcoal wolf has amber eyes, a dark nose, one head and one continuous jaw. His teeth frame the cottage like an arch. Keep wolf paws and limbs outside the mouth. Preserve the girl's natural hands and arms. Keep one glowing focus at a time. No second face, extra fingers, added props, lettering, captions, emblems or cuts. Keep this a playful, bloodless escape. Use a four-second shot at 24 fps for each pair.</pre>
+      <button type="button" onclick="copyText('master-prompt', this)">📋 Copy Master Prompt</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. 🧩 All Elements One by One (9 References)</h2>
     <div class="elem-grid">
       <div class="box"><a href="character-1.jpg" download><img src="character-1.jpg" alt="Wolf Girl"></a><strong>🐺👧 Wolf Girl</strong></div>
       <div class="box"><a href="01-compass-start.jpg" download><img src="01-compass-start.jpg" alt="Compass"></a><strong>🧭 Compass</strong></div>
@@ -95,19 +120,103 @@ a{color:#9becdc}
   </section>
 
   <section>
-    <h2>4. 🎬 7 Shot Pairs (Start → Middle → End + Prompts)</h2>
+    <h2>6. 🎬 7 Shot Pairs (Start → Middle → End + Prompts + Feedback Fixes)</h2>
     <div id="shots-list"></div>
+  </section>
+
+  <section>
+    <h2>7. 📋 Timestamped Feedback Applied (15/15)</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Beat</th><th>Feedback &amp; Action</th></tr></thead>
+      <tbody>
+        <tr><td>00:02.64</td><td>Opening</td><td>Highlight &amp; underline <u>Remember</u> on the opening card.</td></tr>
+        <tr><td>00:06.82</td><td>1. 🧭 Compass</td><td>Animated fade-in/out emoji on card.</td></tr>
+        <tr><td>00:09.89</td><td>1. 🧭 Compass</td><td>Revised narration: <em>"As the girl runs away from the wolf, the compass on the hall table points the way."</em> (continuity).</td></tr>
+        <tr><td>00:19.09</td><td>2. 🏮 Lantern</td><td>Fade-in/out 🏮 emoji on card.</td></tr>
+        <tr><td>00:29.64</td><td>3. 🔭 Telescope</td><td><strong>Google Flow regeneration needed:</strong> after she finds the telescope and looks through it, she sees the hourglass.</td></tr>
+        <tr><td>00:31.90</td><td>3. 🔭 Telescope</td><td>Remove dog/wolf feet at bottom-left (cropped in v2 &amp; flagged in prompt).</td></tr>
+        <tr><td>00:35.45</td><td>4. ⏳ Hourglass</td><td>Fade-in/out ⏳ emoji on card.</td></tr>
+        <tr><td>00:38.81</td><td>4. ⏳ Hourglass</td><td>Revised narration: <em>"Through the lens, an hourglass—the last grains are falling, her time is running out."</em></td></tr>
+        <tr><td>00:43.55</td><td>5. 🫖 Teapot</td><td>Fade-in/out 🫖 emoji on card.</td></tr>
+        <tr><td>00:47.99</td><td>5. 🫖 Teapot</td><td>Remove wolf arms inside the mouth (cropped in v2 &amp; enforced in prompt).</td></tr>
+        <tr><td>00:51.30</td><td>6. 🎻 Violin</td><td>Violin 🎻 emoji fade-in/out on card.</td></tr>
+        <tr><td>00:55.53</td><td>6. 🎻 Violin</td><td><strong>Google Flow regeneration needed:</strong> first find the violin, second start playing the violin.</td></tr>
+        <tr><td>01:03.07</td><td>7. 🔑 Key</td><td>Fade-in/out 🔑 emoji on card.</td></tr>
+        <tr><td>01:08.31</td><td>Closing</td><td>Place all 7 in order with emojis animated one by one, then ask: <em>"Please remember to save her."</em></td></tr>
+        <tr><td>01:12.94</td><td>Closing</td><td>Add: <em>"Now your turn — write down all seven words in order."</em></td></tr>
+      </tbody>
+    </table>
   </section>
 </main>
 <script>
+const PALACE_ANCHORS = [
+  { n: 1, word: 'Compass', emoji: '🧭', room: 'Entry Foyer', anchor: 'Walnut Console Table', coords: '[-3400, 905, 2700]' },
+  { n: 2, word: 'Lantern', emoji: '🏮', room: 'Living Room', anchor: 'Oak Fireplace Mantel', coords: '[-4200, 1710, -1500]' },
+  { n: 3, word: 'Telescope', emoji: '🔭', room: 'North Window Nook', anchor: 'Tripod & Window Bench', coords: '[-300, 715, -2750]' },
+  { n: 4, word: 'Hourglass', emoji: '⏳', room: 'Dining Room', anchor: 'Solid Oak Dining Table', coords: '[200, 1020, 200]' },
+  { n: 5, word: 'Teapot', emoji: '🫖', room: 'Kitchen', anchor: 'White Carrara Marble Island', coords: '[3100, 1120, -2200]' },
+  { n: 6, word: 'Violin', emoji: '🎻', room: 'Reading Alcove', anchor: 'Tall Mahogany Bookshelf', coords: '[3950, 790, 1400]' },
+  { n: 7, word: 'Key', emoji: '🔑', room: 'Study Corner', anchor: "Writer's Oak Desk", coords: '[1800, 835, 2900]' }
+];
+
+const anchorsEl = document.getElementById('palace-anchors');
+PALACE_ANCHORS.forEach(a => {
+  const d = document.createElement('div');
+  d.className = 'box';
+  d.innerHTML = `<strong>${a.emoji} ${a.n}. ${a.word}</strong><br><small>${a.room} · ${a.anchor}</small><br><code>${a.coords}</code><br><a href="../palace.html?stage=${a.n}">Open in 3D Palace →</a>`;
+  anchorsEl.append(d);
+});
+
+const CARDS = [
+  { n: 0, time: '00:00.00', emoji: '🐺👧', label: 'The Wolf & the Girl', titleHtml: '<u>Remember</u> seven words', narration: 'Help the little girl escape the wolf. Remember seven words, in order.', audio: null },
+  { n: 1, time: '00:05.71', emoji: '🧭', label: '01 / 07 · Entrance · Walnut console', titleHtml: 'Compass', narration: 'As the girl runs away from the wolf, the compass on the hall table points the way.', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-1-compass.mp3' },
+  { n: 2, time: '00:14.33', emoji: '🏮', label: '02 / 07 · Fireplace · Stone hearth', titleHtml: 'Lantern', narration: 'The needle points into darkness. She needs the lantern by the fire.', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-2-lantern.mp3' },
+  { n: 3, time: '00:23.62', emoji: '🔭', label: '03 / 07 · North window · Tripod', titleHtml: 'Telescope', narration: 'In its light, she spots a telescope. Looking through it, she sees the hourglass.', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-3-telescope.mp3' },
+  { n: 4, time: '00:32.46', emoji: '⏳', label: '04 / 07 · Dining room · Oak table', titleHtml: 'Hourglass', narration: 'Through the lens, an hourglass—the last grains are falling, her time is running out.', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-4-hourglass.mp3' },
+  { n: 5, time: '00:41.42', emoji: '🫖', label: '05 / 07 · Kitchen · Marble island', titleHtml: 'Teapot', narration: 'She needs a breath. On the white marble island, the teapot gives her a moment to think.', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-5-teapot.mp3' },
+  { n: 6, time: '00:50.21', emoji: '🎻', label: '06 / 07 · Reading alcove · Bookshelf', titleHtml: 'Violin', narration: 'First she finds the violin beside the bookshelf, then begins to play—could it tickle the wolf?', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-6-violin.mp3' },
+  { n: 7, time: '00:58.92', emoji: '🔑', label: '07 / 07 · Study · Writing desk', titleHtml: 'Key', narration: 'One note makes him twitch. The music becomes her golden key to freedom.', audio: 'https://dpprojects.blob.core.windows.net/memory-palace-audio/stage-7-key.mp3' },
+  { n: 8, time: '01:07.83', emoji: '🧭 🏮 🔭 ⏳ 🫖 🎻 🔑', label: 'Your turn · All 7 in order', titleHtml: 'Please <u>remember</u> to save her', narration: 'Please remember to save her. Now your turn—write down all seven words in order.', audio: null, closingSeq: true }
+];
+
+const cardsEl = document.getElementById('cards-list');
+CARDS.forEach(c => {
+  const wrap = document.createElement('div');
+  wrap.className = 'box';
+  const seqHtml = c.closingSeq
+    ? `<div class="seq-anim" style="font-size:1.5rem;margin:6px 0">${['1.🧭','2.🏮','3.🔭','4.⏳','5.🫖','6.🎻','7.🔑'].map((x, idx) => `<span style="animation-delay:${idx * 0.25}s">${x}</span>`).join('')}</div>`
+    : `<span class="big-emoji">${c.emoji}</span>`;
+  wrap.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <strong>Card ${c.n} · ${c.time}</strong>
+      ${c.audio ? `<audio controls preload="none" src="${c.audio}" style="height:32px"></audio>` : '<small>Narrator: Kokoro-82M (bm_george @ 0.96)</small>'}
+    </div>
+    <div class="screen-card">
+      <div class="kicker">${c.label}</div>
+      ${seqHtml}
+      <h3 style="color:#fff;margin:6px 0">${c.titleHtml}</h3>
+      <p style="margin:0;color:#d8e6f3">${c.narration}</p>
+    </div>
+  `;
+  cardsEl.append(wrap);
+});
+
+function copyAllCards(btn) {
+  const txt = CARDS.map(c => `[${c.time}] Card ${c.n} (${c.emoji}) — ${c.label}\nNarration: ${c.narration}`).join('\n\n');
+  navigator.clipboard?.writeText(txt).then(() => {
+    btn.textContent = '✓ Copied All 9 Cards & Narration';
+    setTimeout(() => btn.textContent = '📋 Copy All 9 Cards & Revised Narration', 1500);
+  });
+}
+
 const SHOTS = [
-  { n: '01', slug: 'compass', emoji: '🧭', title: 'Compass', prompt: 'Track backward through the open doorway as the girl outruns the wolf. Tilt to the brass compass on the walnut hall table. Her fingers close over it as his single jaw surrounds the room. Boots, door thump, brass click.', girl: 'A wolf at my heels! The compass! I grab it.' },
-  { n: '02', slug: 'lantern', emoji: '🏮', title: 'Lantern', prompt: 'Start in darkness on the tiny wick at the stone hearth. She reaches down and raises the lantern. Warm light spreads to the north window. Wick sputter and handle creak.', girl: 'Darkness. A lantern by my boot. I lift it.' },
-  { n: '03', slug: 'telescope', emoji: '🔭', title: 'Telescope (Reversed v2 · Crop Wolf Feet)', prompt: 'Start wide at the north window. The girl discovers the brass telescope on its tripod, braces it, then leans into the eyepiece. Push toward the round lens. Only then reveal the upright hourglass inside the lens. Hold it for the last half second. Never pull her away from the eyepiece. No wolf feet at the bottom left. Brass focusing click, soft falling sand.', girl: 'A telescope! A way out? I look closer.' },
-  { n: '04', slug: 'hourglass', emoji: '⏳', title: 'Hourglass', prompt: 'Cut from the circular view to the matching hourglass on the oak dining table. She rushes forward, watches the last few grains fall, then takes a breath. Footsteps slow, sand hisses.', girl: 'I race to the hourglass. Almost empty.' },
-  { n: '05', slug: 'teapot', emoji: '🫖', title: 'Teapot (Crop Wolf Limbs)', prompt: 'At the marble kitchen island she pours tea into one cup, sets the copper teapot down, then sips and thinks. Frame her and the island tightly. Keep the wolf’s forelegs and paws out of the room. Pour, porcelain tap, sip.', girl: 'I smile and pour from the teapot. One sip.' },
-  { n: '06', slug: 'violin', emoji: '🎻', title: 'Violin (Reversed v2)', prompt: 'Begin with the seated girl noticing the untouched violin by the bookshelf. She reaches for it, lifts it under her chin, then bows a single sustained note. End with the bow touching the strings as gold vibrations curl toward the wolf’s nose. Never start with her playing or end with the instrument back on the shelf.', girl: 'A violin! If I must go…' },
-  { n: '07', slug: 'key', emoji: '🔑', title: 'Key', prompt: 'Above the study desk the vibrating violin becomes one golden key. The tickled wolf gives a comic puff, sending the girl safely onto moonlit grass. End with her smiling, key in hand. Single wolf muzzle, no liquid. Key chime, puff of air, soft landing.', girl: 'My violin becomes a key! It tickles him!' }
+  { n: '01', slug: 'compass', emoji: '🧭', regen: false, title: 'Compass · Entry Foyer', prompt: 'Track backward through the open doorway as the girl outruns the wolf. Tilt to the brass compass on the walnut hall table. Her fingers close over it as his single jaw surrounds the room. Boots, door thump, brass click.', girl: 'A wolf at my heels! The compass! I grab it.' },
+  { n: '02', slug: 'lantern', emoji: '🏮', regen: false, title: 'Lantern · Fireplace Hearth', prompt: 'Start in darkness on the tiny wick at the stone hearth. She reaches down and raises the lantern. Warm light spreads to the north window. Wick sputter and handle creak.', girl: 'Darkness. A lantern by my boot. I lift it.' },
+  { n: '03', slug: 'telescope', emoji: '🔭', regen: true, title: 'Telescope · North Window (Regen in Google Flow + Remove Dog Feet)', prompt: 'Start wide at the north window. The girl discovers the brass telescope on its tripod, braces it, then leans into the eyepiece. Push toward the round lens. Only then reveal the upright hourglass inside the lens. Hold it for the last half second. Never pull her away from the eyepiece. STRICT: No dog/wolf feet at the bottom left. Brass focusing click, soft falling sand.', girl: 'A telescope! A way out? I look closer.' },
+  { n: '04', slug: 'hourglass', emoji: '⏳', regen: false, title: 'Hourglass · Oak Dining Table', prompt: 'Cut from the circular view to the matching hourglass on the oak dining table. She rushes forward, watches the last few grains fall, then takes a breath. Footsteps slow, sand hisses.', girl: 'I race to the hourglass. Almost empty.' },
+  { n: '05', slug: 'teapot', emoji: '🫖', regen: false, title: 'Teapot · White Marble Kitchen Island (Remove Wolf Arms Inside Mouth)', prompt: 'At the marble kitchen island she pours tea into one cup, sets the copper teapot down, then sips and thinks. Frame her and the island tightly. STRICT: Remove all wolf arms/forelegs/paws inside the mouth and room. Pour, porcelain tap, sip.', girl: 'I smile and pour from the teapot. One sip.' },
+  { n: '06', slug: 'violin', emoji: '🎻', regen: true, title: 'Violin · Reading Alcove Bookshelf (Regen in Google Flow: Find → Play)', prompt: 'TWO-BEAT ACTION: First, begin with the seated girl noticing and finding the untouched violin by the bookshelf. Second, she reaches for it, lifts it under her chin, and starts playing a single sustained note as gold vibrations curl toward the wolf’s nose. Never start with her already playing or end with the instrument back on the shelf.', girl: 'A violin! If I must go…' },
+  { n: '07', slug: 'key', emoji: '🔑', regen: false, title: 'Key · Study Desk', prompt: 'Above the study desk the vibrating violin becomes one golden key. The tickled wolf gives a comic puff, sending the girl safely onto moonlit grass. End with her smiling, key in hand. Single wolf muzzle, no liquid. Key chime, puff of air, soft landing.', girl: 'My violin becomes a key! It tickles him!' }
 ];
 
 function copyText(id, btn) {
@@ -124,7 +233,7 @@ SHOTS.forEach(s => {
   box.className = 'box';
   const pid = 'p-' + s.n;
   box.innerHTML = `
-    <h3>${s.emoji} ${s.n} · ${s.title}</h3>
+    <h3>${s.emoji} ${s.n} · ${s.title} ${s.regen ? '<span class="badge regen">Google Flow Regen Needed</span>' : ''}</h3>
     <div class="frames">
       <a href="${s.n}-${s.slug}-start.jpg" download><img loading="lazy" src="${s.n}-${s.slug}-start.jpg" alt="Start"><span>↓ Start</span></a>
       <a href="${s.n}-${s.slug}-middle.jpg" download><img loading="lazy" src="${s.n}-${s.slug}-middle.jpg" alt="Middle"><span>↓ Middle</span></a>
