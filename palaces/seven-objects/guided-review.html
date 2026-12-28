@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guided film review · The Wolf &amp; the Girl</title>
+<link rel="stylesheet" href="../../assets/review.css">
+<script defer src="../../assets/navigation.js"></script>
+<script defer src="../../assets/review.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1016;--line:#2d3946;--ink:#f6f2e9;--dim:#aabbcc;--mint:#88dfd0;--gold:#ffcb83}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top left,#163039,transparent 55%),var(--bg);font:15px/1.5 system-ui}
+main{width:min(1420px,95%);margin:24px auto 115px}
+main a{color:var(--mint);text-underline-offset:4px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.split{justify-content:space-between}
+h1,h2,p{margin:0}h1{font:clamp(32px,4vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:7px 0}
+h2{font:30px Georgia,serif}small,.hint{font-size:13px;color:var(--dim)}
+.kicker{font-weight:700;letter-spacing:2px;color:var(--gold);font-size:11px;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:1.18fr 1fr;gap:20px;align-items:start;margin:20px 0}
+.panel{min-width:0;background:#121c26;border:1px solid var(--line);border-radius:16px;padding:18px}
+#screen{position:sticky;top:66px}video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:9px;margin:10px 0}
+main :is(input,textarea,button,select){font:inherit;border:1px solid #405161;border-radius:8px;padding:8px 11px;color:var(--ink);background:#1e2c38;max-width:100%;min-width:0}
+main :is(button,select){cursor:pointer;font-weight:600;font-size:13px}
+main button:hover{border-color:var(--mint)}main button:disabled{opacity:.4;cursor:default}main :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+main button.primary{color:#171511;background:var(--gold);border-color:transparent;padding:10px 16px}
+main :is(input,textarea){background:#0b131c;width:100%;display:block;margin:5px 0 0;font-weight:400;resize:vertical}
+label{display:block;font-size:14px;font-weight:650;margin-top:13px}
+#clock,#range{font-variant-numeric:tabular-nums;color:var(--mint)}
+#rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+#rail button{position:relative;text-align:left;padding:7px 9px;overflow-wrap:anywhere}
+#rail button[aria-current]{border-color:var(--mint);background:#183939;color:#cafff6}
+#rail small{display:block;font-size:11px;font-variant-numeric:tabular-nums}
+#rail i{float:right;color:var(--gold);font-style:normal}
+#rail i[data-state="Approved"]{color:var(--mint)}
+.divider{border-top:1px solid var(--line);margin:16px 0 0;padding-top:14px}
+#context{margin:14px 0;padding:12px 14px;background:#10292f;border-left:3px solid var(--mint);border-radius:6px;white-space:pre-line;color:#d8f5ef;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#card{margin-top:10px;border-radius:9px;background:black;color:white;text-align:center;padding:22px 10%;overflow-wrap:anywhere;white-space:pre-wrap;container-type:inline-size}
+#card div{font:600 clamp(10px,2.7cqw,14px) system-ui;text-transform:uppercase;letter-spacing:.12em}
+#card strong{display:block;font:normal clamp(24px,8cqw,46px) Georgia,serif;margin:6px auto}
+#card strong:after{content:"";display:block;width:38px;height:1px;background:white;margin:10px auto}
+#card p{font-size:clamp(14px,3.6cqw,20px);text-wrap:balance}
+details{margin-top:14px}summary{cursor:pointer;color:var(--mint)}#before{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim);margin-top:8px}
+#export{margin-top:16px}#packet{font:14px/1.55 ui-monospace,monospace;margin:12px 0}
+@media(max-width:920px){.layout{grid-template-columns:1fr}#screen{position:static}.panel{padding:13px}#rail{grid-template-columns:repeat(3,minmax(0,1fr))}main{max-width:720px}.fields{grid-template-columns:1fr;gap:0}}
+@media(max-width:440px){#rail button{font-size:12px;padding:6px}#rail i{float:none}main button{padding:8px}}
+@media(max-height:810px) and (min-width:921px){#screen{position:static}}
+#extras{width:min(1420px,95%);margin:10px auto 0;justify-content:flex-end}
+#extras details{margin:0}
+#extras details:not([open]){position:static;width:auto;box-shadow:none}
+#extras summary{padding:6px 10px;font-size:12px}
+#extras #palace-review summary{gap:10px}
+#rail i:not(:empty){margin-right:3px}
+@media(max-width:920px){#extras{justify-content:space-between}#extras summary{padding:6px}main{margin-top:12px}}
+</style>
+</head>
+<body><div id="extras" class="row"></div><main>
+<header class="row split"><div><a href="film.html">← The Wolf &amp; the Girl</a><h1>Guided film review</h1>
+<p class="hint">Edit the script and cards here. The player always shows the published cut.</p></div>
+<div class="row"><span id="saved" class="hint" role="status"></span><button class="primary collect">📋 Collect all feedback</button></div></header>
+<div class="layout">
+<section id="screen" class="panel" aria-label="Published film">
+<div class="row split"><span class="kicker">Published · 480p · 24 fps</span><span id="clock">00:00.00 / 01:13.29</span></div>
+<video id="player" controls playsinline preload="metadata" src="wolf-guided-480.mp4" poster="film-cover.jpg" aria-label="Guided film"></video>
+<div class="row">
+<button id="replay" class="primary">▶ Play chapter</button><button id="handoff">↺ Play with lead-in</button>
+<button data-step="-1" aria-label="Back one frame">−1 frame</button><button data-step="1" aria-label="Forward one frame">+1 frame</button>
+</div>
+<p id="playInfo" class="hint" role="status"></p>
+<div class="row split divider"><b>Jump to a chapter</b><small id="progress"></small></div>
+<div id="rail"></div>
+<p class="hint">J / L skip 5 seconds · K pauses or plays · , / . step one frame</p>
+<p class="hint">● Edited or noted &nbsp; ✓ Approved &nbsp; ! Needs edit</p>
+</section>
+<section class="panel" id="editor" aria-label="Chapter editor">
+<div class="row split"><div><span id="range" class="hint"></span><h2 id="title"></h2></div>
+<select id="decision" aria-label="Chapter decision"><option>In review</option><option>Needs edit</option><option>Approved</option></select></div>
+<div id="context"></div>
+<label>🎙️ Male narration<textarea id="narration" rows="3"></textarea></label>
+<div class="row split divider"><b>⬛ Black screen text</b><button id="sync">Use narration as caption</button></div>
+<div class="fields"><label>Number and location<input id="label"></label><label>Title or word<input id="word"></label></div>
+<label>On-screen explanation<textarea id="caption" rows="2"></textarea></label>
+<div id="card" aria-label="Draft card preview"><div></div><strong></strong><p></p></div>
+<p class="hint">Draft preview · Text and narration are independent.</p>
+<label>Continuity with the girl<textarea id="notes" rows="3" placeholder="Does the clue lead into her words and actions? What should change in the timing or transition?"></textarea></label>
+<div class="row split"><button id="stamp">＋ Insert timestamp</button><small>Editing pauses playback</small></div>
+<details><summary>Compare with the published script</summary><p id="before"></p></details>
+<div class="row split divider"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</section></div>
+<section class="panel"><label style="margin-top:0">Overall feedback<textarea rows="2" id="overall" placeholder="Voice, pace, story logic or recall results across the whole film…"></textarea></label>
+<div class="row split divider"><small>Drafts stay in this browser. Collect and copy them to share.</small><button class="primary collect">📋 Collect all feedback</button></div>
+<div id="export" hidden><textarea id="packet" aria-label="Collected feedback" rows="15" readonly></textarea>
+<div class="row"><button id="copy">Copy all</button><button id="download">Download text</button><output id="result"></output></div></div>
+</section>
+<footer class="row divider"><a href="film.html">🎥 Guided film</a><a href="frame-review.html">🖼️ Frame review</a><a href="video-feedback.html">📝 Recall notes</a></footer>
+</main>
+<script src="guided-review.js"></script></body></html>

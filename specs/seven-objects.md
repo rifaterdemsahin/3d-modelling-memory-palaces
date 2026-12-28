@@ -126,3 +126,9 @@ HyperFrames 0.10.80 assembled the supplied Google Flow footage at 24 fps. Seven 
 ### 🎙️ Guided recall edition
 
 Use the existing footage and the nine approved lines in edits/seven-objects/guided. George (HyperFrames Kokoro bm_george, en-GB, speed 0.96) reads the opening, one explanation per location and the closing question. The original Flow speech ends mid-phrase in Lantern, Hourglass, Teapot, Violin and Key. Fade these audio tails before the fragments and keep all 96 picture frames per shot. The two voices take turns. The player and MP4 use the same chapter starts. Preserve original-film.html for practice without hints. Future media changes require approval.
+
+### 📝 Guided review
+
+The guided review belongs to film revision 9f31643. Use the chapter starts in edits/seven-objects/guided/chapters.json and the audible girl lines from the finished cut. Compare the previous cue, the new narrator line and the girl's reply. Edits stay in browser storage. Collect all feedback includes nine sections, original wording for changed fields, timestamped notes, overall comments and saved page highlights. A chapter decision never triggers media generation.
+
+When the film changes, refresh the review timeline, dialogue and draft storage key together. Verify all nine seeks, the transition into Lantern, independent narration and caption edits, persistence on reload, mobile width and copy/download parity.

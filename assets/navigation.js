@@ -6,7 +6,7 @@
     ['🪜 Stages', 'stages'], ['🧠 Self-learning', 'self-learning'], ['🧪 Recall test', 'recall-test'],
     ['🏡 3D palace', 'palace'], ['✨ Generative AI', 'generative-ai', 'Muse image video prompts'],
     ['🗺️ Architecture', 'architecture'], ['✍️ Script', 'script-feedback'], ['🖼️ Storyboard', 'storyboard-feedback'],
-    ['🎥 Watch the film', 'film', 'wolf girl render movie'], ['🎬 Video review', 'video-feedback'], ['💰 Costs', 'costs', 'budget pricing Muse'],
+    ['🎥 Watch the film', 'film', 'wolf girl render movie'], ['🎙️ Guided review', 'guided-review', 'male narration black card continuity girl feedback'], ['🎬 Video review', 'video-feedback'], ['💰 Costs', 'costs', 'budget pricing Muse'],
     ['📝 Feedback', 'feedback'], ['📦 Artifacts', 'artifacts'], ['🤖 Agent', 'agent'],
     ['🎞️ Review comic frames', 'frame-review', 'wolf girl storyboard feedback'],
     ['🐺 The Wolf & the Girl', 'wolf-and-girl', 'storyboard'],
