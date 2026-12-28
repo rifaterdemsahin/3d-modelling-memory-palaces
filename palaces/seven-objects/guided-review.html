@@ -51,6 +51,15 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mint)}#before{white-s
 #extras #palace-review summary{gap:10px}
 #rail i:not(:empty){margin-right:3px}
 @media(max-width:920px){#extras{justify-content:space-between}#extras summary{padding:6px}main{margin-top:12px}}
+#commentTime{color:var(--mint);font-variant-numeric:tabular-nums}
+#comment{margin:6px 0;scroll-margin-block:90px}
+#commentList{padding:0;list-style:none}
+#commentList li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+#commentList p{white-space:pre-wrap;overflow-wrap:anywhere}
+#commentList button:first-child{color:var(--mint)}
+#commentsText{margin:12px 0}
+#comments{margin-top:18px}
+@media(max-width:640px){#commentList li{grid-template-columns:1fr auto}#commentList p{grid-row:2;grid-column:1/-1}#comment{font-size:16px}}
 </style>
 </head>
 <body><div id="extras" class="row"></div><main>
@@ -62,10 +71,13 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mint)}#before{white-s
 <div class="row split"><span class="kicker">Published · 480p · 24 fps</span><span id="clock">00:00.00 / 01:13.29</span></div>
 <video id="player" controls playsinline preload="metadata" src="wolf-guided-480.mp4" poster="film-cover.jpg" aria-label="Guided film"></video>
 <div class="row">
-<button id="replay" class="primary">▶ Play chapter</button><button id="handoff">↺ Play with lead-in</button>
+<button id="pauseComment" class="primary">⏸ Pause &amp; comment</button><button id="replay">▶ Play chapter</button><button id="handoff">↺ Play with lead-in</button>
 <button data-step="-1" aria-label="Back one frame">−1 frame</button><button data-step="1" aria-label="Forward one frame">+1 frame</button>
 </div>
 <p id="playInfo" class="hint" role="status"></p>
+<label class="row split" for="comment">💬 Comment <span id="commentTime" aria-live="polite"></span></label>
+<textarea id="comment" rows="2" placeholder="What should change at this moment?"></textarea>
+<div class="row"><button id="addComment">＋ Add comment</button><button id="resume">▶ Resume</button><small>Autosaved as you type · ⌘/Ctrl + Enter for another</small></div>
 <div class="row split divider"><b>Jump to a chapter</b><small id="progress"></small></div>
 <div id="rail"></div>
 <p class="hint">J / L skip 5 seconds · K pauses or plays · , / . step one frame</p>
@@ -91,6 +103,15 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--mint)}#before{white-s
 <div id="export" hidden><textarea id="packet" aria-label="Collected feedback" rows="15" readonly></textarea>
 <div class="row"><button id="copy">Copy all</button><button id="download">Download text</button><output id="result"></output></div></div>
 </section>
+<section id="comments" class="panel">
+<div class="row split"><h2>Timestamped comments</h2><span id="count"></span></div>
+<p class="hint">Select a time to jump back to that moment. Comments are also included in all feedback.</p>
+<ol id="commentList"></ol>
+<button id="collectComments" class="primary">📋 Collect all comments</button>
+<div id="commentsExport" hidden>
+<textarea id="commentsText" rows="8" aria-label="Collected comments" readonly placeholder="Pause the film to add a comment."></textarea>
+<div class="row"><button id="copyComments">Copy comments</button><button id="downloadComments">Download comments</button><output id="commentsResult"></output></div>
+</div></section>
 <footer class="row divider"><a href="film.html">🎥 Guided film</a><a href="frame-review.html">🖼️ Frame review</a><a href="video-feedback.html">📝 Recall notes</a></footer>
 </main>
-<script src="guided-review.js"></script></body></html>
+<script src="guided-review.js?v=2"></script></body></html>

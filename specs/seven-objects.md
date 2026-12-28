@@ -132,3 +132,7 @@ Use the existing footage and the nine approved lines in edits/seven-objects/guid
 The guided review belongs to film revision 9f31643. Use the chapter starts in edits/seven-objects/guided/chapters.json and the audible girl lines from the finished cut. Compare the previous cue, the new narrator line and the girl's reply. Edits stay in browser storage. Collect all feedback includes nine sections, original wording for changed fields, timestamped notes, overall comments and saved page highlights. A chapter decision never triggers media generation.
 
 When the film changes, refresh the review timeline, dialogue and draft storage key together. Verify all nine seeks, the transition into Lantern, independent narration and caption edits, persistence on reload, mobile width and copy/download parity.
+
+### 💬 Pause and comment
+
+Pausing the film or reaching a chapter boundary focuses the comment field and displays the playback time and chapter. Pausing to edit narration leaves the cursor in the editor. Comments keep their original timestamp, even while reviewing a lead-in. Save on input and support multiple comments at one time. Verify that both collection buttons include the last typed note, timestamps sort by film time, and local drafts survive reload. Resume followed by a rapid pause can interrupt the browser play promise. Handle that interruption without losing the draft.

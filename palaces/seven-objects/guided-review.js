@@ -135,7 +135,7 @@ function refresh(){
 }
 function save(){
   try {
-    localStorage.setItem(key,JSON.stringify({drafts,overall:$('overall').value}));
+    localStorage.setItem(key,JSON.stringify({drafts,comments,overall:$('overall').value}));
     $('saved').textContent='Saved in this browser';
   } catch { $('saved').textContent='Unable to save. Download your feedback.'; }
   refresh();
@@ -158,7 +158,7 @@ function cancel(){
   $('playInfo').textContent='';
 }
 function go(i){
-  cancel();player.pause();select(i);
+  cancel();pauseQuietly();select(i);
   player.currentTime=start(i)+0.4;
 }
 function play(lead){
@@ -167,7 +167,15 @@ function play(lead){
   segment={from,end:start(i+1)};
   $('playInfo').textContent=(lead?'Including the previous cue · ':'Chapter · ')+stamp(from)+' – '+stamp(segment.end);
   player.currentTime=from;
-  player.play().catch(()=>{cancel();$('playInfo').textContent='Press play to start the film.';});
+  resumePlayback();
+}
+async function resumePlayback(){
+  try{await player.play();}
+  catch(error){
+    if(error.name==='AbortError')return;
+    cancel();
+    $('playInfo').textContent='Press play to start the film.';
+  }
 }
 function follow(){
   const t=player.currentTime;
@@ -179,7 +187,7 @@ function follow(){
     }
     return;
   }
-  const i=chapters.findLastIndex(c=>c.start<=t*24+.001);
+  const i=chapterAt(t);
   if(i>=0 && i!==active)select(i);
 }
 player.ontimeupdate=follow;
@@ -203,12 +211,12 @@ document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.
 document.addEventListener('keydown',event=>{
   if(event.ctrlKey||event.metaKey||event.altKey||event.target.closest('textarea,input,select,button,summary,video,[contenteditable]'))return;
   const k=event.key.toLowerCase();
-  if(k==='k'||k===' '){event.preventDefault();if(player.paused)player.play();else player.pause();}
+  if(k==='k'||k===' '){event.preventDefault();if(player.paused)resumePlayback();else player.pause();}
   if(['j','l',',','.'].includes(k))step({j:-5,l:5,',':-1/24,'.':1/24}[k]);
 });
 for(const f of fields){
   const control=$(f);
-  control.onfocus=()=>player.pause();
+  control.onfocus=pauseQuietly;
   control.oninput=()=>{
     const d=drafts[active];
     d[f]=control.value;
@@ -217,17 +225,119 @@ for(const f of fields){
   };
 }
 $('overall').oninput=save;
-$('sync').onclick=()=>{player.pause();$('caption').value=$('narration').value;$('caption').oninput();};
+$('sync').onclick=()=>{pauseQuietly();$('caption').value=$('narration').value;$('caption').oninput();};
 $('stamp').onclick=()=>{
   const box=$('notes');
   box.focus();
   box.setRangeText('['+stamp(player.currentTime)+'] ',box.selectionStart,box.selectionEnd,'end');
   box.oninput();
 };
+// A draft is already a saved comment. Keep its timestamp fixed while typing.
+const comments = Array.isArray(saved.comments) ? saved.comments : [];
+const box=$('comment');
+let current=null, quietPause=false;
+const chapterAt=t=>Math.max(0,chapters.findLastIndex(c=>c.start<=t*24+.001));
+const ordered=()=>comments.slice().sort((a,b)=>a.time-b.time);
+const commentLabel=t=>stamp(t)+' · '+name(chapterAt(t));
+const commentText=()=>ordered().map(c=>'['+stamp(c.time)+'] '+name(chapterAt(c.time))+' — '+c.text).join('\n\n');
+function showTime(){
+  $('commentTime').textContent=player.paused ? commentLabel(current?.time ?? player.currentTime) : 'Pause to timestamp';
+}
+function finishComment(){
+  current=null;
+  box.value='';
+  showTime();
+}
+function pauseQuietly(){
+  if(!player.paused){quietPause=true;player.pause();}
+}
+function focusComment(){
+  showTime();
+  box.focus({preventScroll:true});
+  box.scrollIntoView({block:'nearest'});
+}
+function pauseForComment(){
+  pauseQuietly();
+  if(current && Math.abs(current.time-player.currentTime)>1/48)finishComment();
+  focusComment();
+}
+function jumpToComment(c,edit){
+  cancel();
+  pauseQuietly();
+  finishComment();
+  player.currentTime=c.time;
+  select(chapterAt(c.time));
+  if(edit){current=c;box.value=c.text;focusComment();}
+  else player.scrollIntoView({block:'center'});
+}
+function renderComments(){
+  $('count').textContent=comments.length+' saved';
+  $('commentList').replaceChildren(...ordered().map(c=>{
+    const row=document.createElement('li');
+    const jump=document.createElement('button'),edit=document.createElement('button'),text=document.createElement('p');
+    jump.textContent=commentLabel(c.time);
+    jump.onclick=()=>jumpToComment(c,false);
+    text.textContent=c.text;
+    edit.textContent='Edit';
+    edit.onclick=()=>jumpToComment(c,true);
+    row.append(jump,text,edit);
+    return row;
+  }));
+  $('commentsText').value=commentText();
+  $('commentsResult').textContent='';
+  $('copyComments').disabled=$('downloadComments').disabled=!comments.length;
+}
+box.onfocus=pauseQuietly;
+box.oninput=()=>{
+  if(!current && box.value.trim()){
+    current={time:player.currentTime,text:''};
+    comments.push(current);
+  }
+  if(current){
+    current.text=box.value;
+    if(!current.text.trim()){comments.splice(comments.indexOf(current),1);current=null;}
+  }
+  showTime();
+  renderComments();
+  save();
+};
+box.onkeydown=e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();$('addComment').click();}
+};
+$('addComment').onclick=()=>{finishComment();focusComment();};
+$('pauseComment').onclick=pauseForComment;
+$('resume').onclick=()=>{finishComment();player.focus({preventScroll:true});resumePlayback();};
+player.addEventListener('pause',()=>{
+  if(quietPause){quietPause=false;showTime();return;}
+  if(player.paused)focusComment();
+});
+player.addEventListener('seeked',()=>{
+  if(current && Math.abs(current.time-player.currentTime)>1/48)finishComment();
+  showTime();
+});
+player.addEventListener('play',()=>{
+  finishComment();
+  if(document.activeElement===box)box.blur();
+});
+$('collectComments').onclick=()=>{
+  pauseQuietly();
+  renderComments();
+  $('commentsExport').hidden=false;
+  $('commentsExport').scrollIntoView({block:'center'});
+};
+$('copyComments').onclick=async()=>{
+  try{await navigator.clipboard.writeText(commentText());$('commentsResult').textContent='Copied ✓';}
+  catch{$('commentsText').select();$('commentsResult').textContent='Press ⌘C or Ctrl+C to copy.';}
+};
+$('downloadComments').onclick=()=>downloadText('guided-film-comments.txt',commentText());
+showTime();
+renderComments();
+
 function collect(scroll=true){
   const lines=['The Wolf & the Girl · Guided film review · 9f31643',
     'Review the proposed changes before generating any media.',
     $('progress').textContent,'Overall feedback — '+($('overall').value||'None')];
+  if(comments.length)lines.push('', 'Timestamped comments',commentText());
   drafts.forEach((row,i)=>{
     lines.push('',name(i)+' · '+range(i)+' · '+row.decision,context(i));
     labels.forEach((title,j)=>{
@@ -248,7 +358,7 @@ function collect(scroll=true){
   $('result').textContent='';
   if(scroll)$('export').scrollIntoView({block:'center'});
 }
-document.querySelectorAll('.collect').forEach(b=>b.onclick=()=>{player.pause();collect();});
+document.querySelectorAll('.collect').forEach(b=>b.onclick=()=>{pauseQuietly();collect();});
 $('copy').onclick=async()=>{
   collect(false);
   try{await navigator.clipboard.writeText($('packet').value);$('result').textContent='Copied ✓';}
@@ -256,9 +366,12 @@ $('copy').onclick=async()=>{
 };
 $('download').onclick=()=>{
   collect(false);
+  downloadText('guided-film-feedback.txt',$('packet').value);
+};
+function downloadText(filename,text){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([$('packet').value],{type:'text/plain;charset=utf-8'}));
-  a.download='guided-film-feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 // Keep the shared controls accessible without obscuring chapter buttons.
 document.addEventListener('DOMContentLoaded',()=>{
