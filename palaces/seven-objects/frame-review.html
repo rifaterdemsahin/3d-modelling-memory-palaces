@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frame review v2.2 · The Wolf &amp; the Girl</title>
+<title>Frame review v2.3 · The Wolf &amp; the Girl</title>
 <style>
 :root{color-scheme:dark;--paper:#f9ecda;--dim:#b5c7c7;--accent:#ffba66;--edge:#33454a}
 *{box-sizing:border-box}
@@ -57,16 +57,33 @@ td,th{padding:12px 6px}
 .flow{min-height:240px;font-size:.9rem;line-height:1.45;margin:8px 0}
 .files{white-space:pre-line;overflow-wrap:anywhere;font: .85rem/1.6 monospace;color:var(--accent);margin:10px 0 0}
 .flowbox{margin-top:14px}
+#flow-guide{background:#16272e;border:1px solid var(--edge);border-radius:12px;padding:clamp(14px,2vw,28px);margin:20px 0;scroll-margin-top:12px}
+#flow-guide p{max-width:98ch}
+#flow-guide strong{color:var(--paper)}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:16px 0}
+.examples article{background:#10191e;border-radius:9px;padding:16px}
+.examples code{display:block;color:var(--accent);margin:10px 0;overflow-wrap:anywhere}
+.flowbox button{margin:4px 5px 4px 0}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="wolf-and-girl.html">← The Wolf &amp; the Girl</a><a href="#feedback">Collect all feedback ↓</a></nav>
-<h1>Frame review · v2.2</h1>
+<h1>Frame review · v2.3</h1>
 <p>Use the version menu under each image to compare it with v1. Edit the spoken line under each frame. Compare each ending to the next opening. Select an image to zoom. Mark individual frames for edits, then collect the notes to send back for revision.</p>
-<div class="tools"><a class="primary pack" href="wolf-and-girl-flow-v2.2.zip" download>📦 Download all assets · One folder ZIP</a><button id="saveFlow" disabled>Save edited prompts &amp; narration</button></div>
-<p class="hint">Extract all 37 files together. Open <strong>Google-Flow.txt</strong> for all seven shots, or use each scene’s prompt below. Match the start and end filenames when selecting images in Google Flow. The ZIP contains published defaults. Save local edits separately. Video requires separate approval.</p>
+<div class="tools"><a class="primary pack" href="wolf-and-girl-flow-v2.3.zip" download>📦 Download all assets · One folder ZIP</a><button id="saveFlow" disabled>Save edited prompts &amp; narration</button></div>
+<p class="hint">Extract all 37 files together. Read the guide in <strong>README.txt</strong>. Open <strong>Google-Flow.txt</strong> for all seven shots, or use each scene’s prompt below. Match the start and end filenames when selecting images in Google Flow. The ZIP contains published defaults. Save local edits separately. Video requires separate approval.</p>
 <p class="hint"><a download href="wolf-and-girl-flow.zip">Previous ZIP · v2.1 with scene folders</a></p>
+<section id="flow-guide" aria-labelledby="guide-title">
+<h2 id="guide-title">🎬 Google Flow guide · One pair, one prompt, one shot</h2>
+<p>Keep all 14 images together for planning. For each shot, select only its start and end PNGs. Six images in your library can cover three shots. Attaching all six to one request leaves the pairings unclear. A compass close-up also gives the wrong camera direction for raising a lantern. Working shot by shot makes changes in faces, props and lighting easier to spot and correct.</p>
+<p>Open <strong>🎬 Google Flow prompt</strong> in a scene. Select the named images as the first and last frames. Use <strong>Copy for Flow</strong> to paste just the motion and style text. Use <strong>Copy with filenames</strong> for your shot list.</p>
+<details><summary>📖 First three shots and editing checklist</summary>
+<div class="examples"><article><strong>Compass</strong><code>01-compass-start.png<br>→ 01-compass-end.png</code><p>Pull back as she bursts through the door. The wolf lunges. Tilt down to her fingers closing on the compass. Let the room go dark.</p></article><article><strong>Lantern</strong><code>02-lantern-start.png<br>→ 02-lantern-end.png</code><p>Start on the tiny wick in the dark. Rise with her hand as she lifts the lantern. Warm amber light reveals the wolf’s teeth and the north window.</p></article><article><strong>Telescope</strong><code>03-telescope-start.png<br>→ 03-telescope-end.png</code><p>Pan to the brass telescope by the window. Settle over her shoulder as the glowing hourglass comes into focus through the lens.</p></article></div>
+<p>Repeat for Hourglass, Teapot, Violin and Key.</p>
+<p><strong>Keep the look consistent.</strong> Keep the opening style instructions in every prompt. Use 16:9 comic ink, fine halftones, midnight teal shadows and amber light. Keep the girl’s red hood and two braids, and one charcoal wolf with one head and one mouth. Change the action and camera movement for each shot.</p>
+<p><strong>Review and assemble.</strong> Before generating any clip or retry, get explicit approval. Plan a 480p practice cut first. Keep the aspect ratio and frame rate consistent. In your editor, line up each ending with the next opening, trim repeated frames, then add transitions and audio. Check that you can recall the seven objects in order.</p>
+</details></section>
 <div class="bar"><strong id="score"></strong><div class="tools"><button id="edits">Show scenes needing edits</button><button class="primary" id="collect">Collect all feedback</button></div></div>
 <p class="hint">Notes and uploaded versions stay in this browser. Add a revision to keep the previous image and its notes. The latest version counts toward approval.</p>
 <output aria-live="polite" id="notice"></output>
@@ -283,26 +300,31 @@ function addFlow(heading,scene) {
     try { localStorage.setItem(key,scene.flow); } catch { warn(); }
     if (!get('export').hidden) fillPacket();
   };
-  const copy = make('button','Copy prompt');
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(flowPrompt(scene));
-      copy.textContent = 'Copied ✓';
-      setTimeout(()=>copy.textContent='Copy prompt',1600);
-    } catch {
-      const manual = box.querySelector('.manual') || make('textarea');
-      manual.className = 'manual';
-      manual.readOnly = true;
-      manual.setAttribute('aria-label','Prompt with both filenames');
-      manual.value = flowPrompt(scene);
-      box.append(manual);
-      manual.select();
-      copy.textContent='Press ⌘C or Ctrl+C';
-    }
-  };
+  function copyButton(label,withFiles) {
+    const button = make('button',label);
+    button.onclick = async () => {
+      const text = withFiles ? flowPrompt(scene) : scene.flow;
+      box.querySelector('.manual')?.remove();
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied ✓';
+        setTimeout(()=>button.textContent=label,1600);
+      } catch {
+        const manual = make('textarea');
+        manual.className = 'manual';
+        manual.readOnly = true;
+        manual.setAttribute('aria-label',label);
+        manual.value = text;
+        box.append(manual);
+        manual.select();
+        button.textContent='Press ⌘C or Ctrl+C';
+      }
+    };
+    return button;
+  }
   const files = make('p',frameFiles(scene));
   files.className = 'files';
-  box.append(make('summary','🎬 Google Flow prompt'),files,field,copy);
+  box.append(make('summary','🎬 Google Flow prompt'),files,field,copyButton('Copy for Flow',false),copyButton('Copy with filenames',true));
   heading.append(box);
 }
 get('saveFlow').onclick = () => {

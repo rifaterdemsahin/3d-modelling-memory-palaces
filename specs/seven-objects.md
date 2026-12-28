@@ -110,3 +110,7 @@ All 14 v2 PNGs and the checksum manifest were verified in the private v2 archive
 ### 📦 Frame review v2.2
 
 Keep the 37 published files at the ZIP root. Give each scene a numbered filename prefix. List its exact start and end PNG filenames in Google-Flow.txt, the scene motion prompt, the copy action and the edited prompt export. Preserve the v2.1 download and browser edits.
+
+### 🎬 Google Flow guide v2.3
+
+Use Google-Flow.txt as the shot list. Attach one start and end pair at a time. Copy for Flow includes the scene’s editable style and motion text. Copy with filenames includes the file mapping too. Keep the guide in README.txt and on Frame Review. Separate approval is required for video and retries.
